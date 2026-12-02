@@ -1,7 +1,7 @@
 package it.niedermann.nextcloud.deck.ui.main
 
 import android.content.Intent
-import android.net.Uri
+import androidx.core.net.toUri
 import androidx.compose.animation.animateColorAsState
 import androidx.compose.foundation.border
 import androidx.activity.compose.BackHandler
@@ -300,12 +300,13 @@ private fun Notices(activity: MainActivity, state: BoardState) {
             Banner(stringResource(R.string.info_box_maintenance_mode), R.drawable.sym_info, Tone.info)
         }
         if (!account.serverDeckVersionAsObject.isSupported) {
+            val updateFragment = stringResource(R.string.url_fragment_update_deck)
             Banner(
                 stringResource(R.string.info_box_version_not_supported, account.serverDeckVersionAsObject, Version.minimumSupported().originalVersion),
                 R.drawable.sym_warning,
                 Tone.danger,
                 onClick = {
-                    context.startActivity(Intent(Intent.ACTION_VIEW).setData(Uri.parse(account.url + context.getString(R.string.url_fragment_update_deck))))
+                    context.startActivity(Intent(Intent.ACTION_VIEW).setData((account.url + updateFragment).toUri()))
                 },
             )
         }
@@ -512,11 +513,13 @@ private fun StackPage(
     val cards by remember(account.id, stack.localId, filter) {
         stackViewModel.getFullCardsForStack(account.id, stack.localId, filter)
     }.observeAsState()
+    val compactKey = stringResource(R.string.pref_key_compact)
+    val coverImagesKey = stringResource(R.string.pref_key_cover_images)
     val style = remember {
         val preferences = PreferenceManager.getDefaultSharedPreferences(context)
         CardStyle(
-            compact = preferences.getBoolean(context.getString(R.string.pref_key_compact), false),
-            coverImages = preferences.getBoolean(context.getString(R.string.pref_key_cover_images), true),
+            compact = preferences.getBoolean(compactKey, false),
+            coverImages = preferences.getBoolean(coverImagesKey, true),
         )
     }
 

@@ -68,7 +68,7 @@ class ScreenshotTest {
     @get:Rule
     val compose = createComposeRule()
 
-    private val account = Account(1L, "jan@cloud.example.com", "jan", "https://cloud.example.com")
+    private val account = Account(1L, "alex@cloud.example.com", "alex", "https://cloud.example.com")
 
     private fun capture(name: String, dark: Boolean, content: @Composable () -> Unit) {
         assumeTrue(System.getenv("DECK_SCREENSHOTS") != null)
@@ -146,21 +146,21 @@ class ScreenshotTest {
         Box(Modifier.fillMaxSize()) {
             Column(Modifier.fillMaxSize().padding(top = 24.dp)) {
                 BoardHeader(
-                    boardTitle = "Haushalt", boardColor = 0xFF3794AC.toInt(), overline = "Boards", subtitle = null,
+                    boardTitle = "Home", boardColor = 0xFF3794AC.toInt(), overline = "Boards", subtitle = null,
                     canSwitchBoard = true, showMenu = true, filterActive = true, searching = false,
                     onBoardSwitcher = {}, onSearch = {}, onFilter = {}, onMenu = {},
                 )
                 Row(Modifier.padding(horizontal = 16.dp, vertical = 8.dp), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                    SelectChip("Offen", selected = true, onClick = {})
-                    SelectChip("In Arbeit", selected = false, onClick = {})
-                    SelectChip("Erledigt", selected = false, onClick = {})
-                    SelectChip("Liste", selected = false, icon = R.drawable.sym_add, onClick = {})
+                    SelectChip("To do", selected = true, onClick = {})
+                    SelectChip("In progress", selected = false, onClick = {})
+                    SelectChip("Done", selected = false, onClick = {})
+                    SelectChip("List", selected = false, icon = R.drawable.sym_add, onClick = {})
                 }
                 Column(Modifier.padding(horizontal = 16.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
                     SampleData.cards().take(3).forEach { CardItem(it, account, onClick = {}, onToggleDone = {}) }
                 }
             }
-            Dock(MainTab.BOARDS, onSelect = {}, onAdd = {}, addLabel = "Karte hinzufügen", modifier = Modifier.align(Alignment.BottomCenter))
+            Dock(MainTab.BOARDS, onSelect = {}, onAdd = {}, addLabel = "Add card", modifier = Modifier.align(Alignment.BottomCenter))
         }
     }
 
@@ -168,21 +168,21 @@ class ScreenshotTest {
     private fun Today() {
         Box(Modifier.fillMaxSize()) {
             Column(Modifier.fillMaxSize().padding(start = 16.dp, end = 16.dp, top = 24.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
-                ScreenTitle("Heute", Modifier.padding(horizontal = 4.dp, vertical = 8.dp), subtitle = "Mittwoch, 2. Dezember")
+                ScreenTitle("Today", Modifier.padding(horizontal = 4.dp, vertical = 8.dp), subtitle = "Wednesday, December 2")
                 Text(
-                    "2 Karten brauchen deine Aufmerksamkeit",
+                    "2 cards need your attention",
                     style = MaterialTheme.typography.bodyMedium,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                     modifier = Modifier.padding(horizontal = 4.dp),
                 )
-                SectionHeader("Überfällig", Modifier.padding(horizontal = 4.dp), count = 1, color = Tone.danger)
+                SectionHeader("Overdue", Modifier.padding(horizontal = 4.dp), count = 1, color = Tone.danger)
                 CardItem(SampleData.cards()[1], account, onClick = {}, onToggleDone = {}, style = CardStyle(coverImages = false),
-                    context = { BoardContext("Haus & Garten", 0xFF6EA68F) })
-                SectionHeader("Morgen", Modifier.padding(horizontal = 4.dp), count = 1)
+                    context = { BoardContext("House & garden", 0xFF6EA68F) })
+                SectionHeader("Tomorrow", Modifier.padding(horizontal = 4.dp), count = 1)
                 CardItem(SampleData.cards()[0], account, onClick = {}, onToggleDone = {}, style = CardStyle(coverImages = false),
-                    context = { BoardContext("Haushalt", 0xFF3794AC) })
+                    context = { BoardContext("Home", 0xFF3794AC) })
             }
-            Dock(MainTab.TODAY, onSelect = {}, onAdd = {}, addLabel = "Karte hinzufügen", modifier = Modifier.align(Alignment.BottomCenter))
+            Dock(MainTab.TODAY, onSelect = {}, onAdd = {}, addLabel = "Add card", modifier = Modifier.align(Alignment.BottomCenter))
         }
     }
 
@@ -201,19 +201,19 @@ class ScreenshotTest {
             Spacer(Modifier.weight(1f))
             Surface(color = MaterialTheme.colorScheme.surfaceContainerLowest, shape = MaterialTheme.shapes.extraLarge) {
                 Column(Modifier.padding(top = 24.dp, bottom = 24.dp)) {
-                    SheetTitle("Neuen Fernseher kaufen", "Offen")
-                    SectionHeader("Verschieben nach", Modifier.padding(horizontal = 24.dp))
+                    SheetTitle("Buy a new TV", "To do")
+                    SectionHeader("Move to", Modifier.padding(horizontal = 24.dp))
                     Row(Modifier.padding(horizontal = 24.dp), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                        SelectChip("In Arbeit", selected = false, onClick = {})
-                        SelectChip("Erledigt", selected = false, onClick = {})
+                        SelectChip("In progress", selected = false, onClick = {})
+                        SelectChip("Done", selected = false, onClick = {})
                     }
                     Spacer(Modifier.height(8.dp))
-                    ActionRow(R.drawable.sym_drive_file_move, "In anderes Board verschieben …", onClick = {})
-                    ActionRow(R.drawable.sym_check_circle, "Als erledigt markieren", onClick = {})
-                    ActionRow(R.drawable.sym_person_add, "Karte mir zuweisen", onClick = {})
-                    ActionRow(R.drawable.sym_link, "Link teilen", onClick = {})
-                    ActionRow(R.drawable.sym_archive, "Karte archivieren", onClick = {})
-                    ActionRow(R.drawable.sym_delete, "Karte löschen", onClick = {}, tint = Tone.danger, textColor = Tone.danger)
+                    ActionRow(R.drawable.sym_drive_file_move, "Move to another board…", onClick = {})
+                    ActionRow(R.drawable.sym_check_circle, "Mark as done", onClick = {})
+                    ActionRow(R.drawable.sym_person_add, "Assign card to me", onClick = {})
+                    ActionRow(R.drawable.sym_link, "Share link", onClick = {})
+                    ActionRow(R.drawable.sym_archive, "Archive card", onClick = {})
+                    ActionRow(R.drawable.sym_delete, "Delete card", onClick = {}, tint = Tone.danger, textColor = Tone.danger)
                 }
             }
         }
@@ -256,21 +256,21 @@ object SampleData {
         val now = Instant.now()
         return listOf(
             card(
-                "Neuen Fernseher kaufen",
-                description = "- [x] Modelle vergleichen\n- [ ] Entscheiden\n- [ ] Bestellen",
+                "Buy a new TV",
+                description = "- [x] Compare models\n- [ ] Decide\n- [ ] Order",
                 due = now.plus(1, ChronoUnit.DAYS).truncatedTo(ChronoUnit.DAYS),
-                labels = listOf(label("Prüfen", 0xFF2D73BE), label("Haushalt", 0xFFDDCB55)),
-                users = listOf(user("jan", "Jan Becker"), user("anna", "Anna Schmidt")),
+                labels = listOf(label("To review", 0xFF2D73BE), label("Home", 0xFFDDCB55)),
+                users = listOf(user("alex", "Alex Miller"), user("sam", "Sam Taylor")),
                 comments = 2,
             ),
             card(
-                "Dach reparieren lassen",
+                "Get the roof fixed",
                 due = now.minus(2, ChronoUnit.DAYS),
-                labels = listOf(label("Haus", 0xFF4B4B4B), label("Später", 0xFF6EA68F)),
+                labels = listOf(label("House", 0xFF4B4B4B), label("Later", 0xFF6EA68F)),
                 color = 0xFFB6469D.toInt(),
             ),
-            card("Steuererklärung abgeben", done = now.minus(1, ChronoUnit.HOURS), users = listOf(user("jan", "Jan Becker"))),
-            card("Hausaufgaben"),
+            card("File the tax return", done = now.minus(1, ChronoUnit.HOURS), users = listOf(user("alex", "Alex Miller"))),
+            card("Homework"),
         )
     }
 }

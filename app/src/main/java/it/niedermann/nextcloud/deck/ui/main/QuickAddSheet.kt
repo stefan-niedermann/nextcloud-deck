@@ -27,6 +27,8 @@ import androidx.compose.material3.rememberDatePickerState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableIntStateOf
+import androidx.compose.runtime.mutableLongStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
@@ -37,6 +39,7 @@ import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.input.KeyboardCapitalization
@@ -61,11 +64,11 @@ fun QuickAddSheet(activity: MainActivity, target: QuickAddTarget, onDismiss: () 
     val account = target.account
     val board = target.board
     var title by rememberSaveable { mutableStateOf("") }
-    var stackId by rememberSaveable { mutableStateOf(target.stackLocalId) }
+    var stackId by rememberSaveable { mutableLongStateOf(target.stackLocalId) }
     var dueEpochDay by rememberSaveable { mutableStateOf<Long?>(null) }
     var assignToMe by rememberSaveable { mutableStateOf(false) }
     var pickDate by rememberSaveable { mutableStateOf(false) }
-    var added by rememberSaveable { mutableStateOf(0) }
+    var added by rememberSaveable { mutableIntStateOf(0) }
     val focusRequester = remember { FocusRequester() }
     val maxLength = account.serverDeckVersionAsObject.cardTitleMaxLength
 
@@ -94,7 +97,7 @@ fun QuickAddSheet(activity: MainActivity, target: QuickAddTarget, onDismiss: () 
             )
             if (added > 0) {
                 Text(
-                    context.resources.getQuantityString(R.plurals.cards_added, added, added),
+                    pluralStringResource(R.plurals.cards_added, added, added),
                     style = MaterialTheme.typography.labelMedium,
                     color = MaterialTheme.colorScheme.primary,
                 )

@@ -109,6 +109,7 @@
     <string name="url_license" translatable="false">https://github.com/stefan-niedermann/nextcloud-deck/blob/master/LICENSE</string>
     <string name="url_translations" translatable="false">https://app.transifex.com/nextcloud/nextcloud/</string>
     <string name="url_about_icons_disclaimer_mdi" translatable="false">https://materialdesignicons.com/</string>
+    <string name="url_about_font_license" translatable="false">https://openfontlicense.org/</string>
     <string name="url_fragment_update_deck" translatable="false">/index.php/settings/apps/installed/deck</string>
     <string name="url_fragment_install_deck" translatable="false">/index.php/settings/apps/organization/deck</string>
     <string name="url_fragment_server_logs" translatable="false">/index.php/settings/admin/logging</string>
@@ -453,4 +454,7 @@
     <string name="checklist">Checklist</string>
     <string name="add_task">Add a task</string>
     <string name="title_overflow_to_description">Everything after %1$d characters goes into the description</string>
+    <string name="about_font_title">Font</string>
+    <string name="about_font">Plus Jakarta Sans by Tokotype, licensed under the %1$s.</string>
+    <string name="about_font_license" translatable="false">SIL Open Font License 1.1</string>
 </resources>

@@ -24,6 +24,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
@@ -79,7 +80,7 @@ fun TodayScreen(activity: MainActivity, state: BoardState, onOpenBoards: () -> U
             )
             if (upcoming != null && openCount > 0) {
                 Text(
-                    context.resources.getQuantityString(R.plurals.cards_need_attention, openCount, openCount),
+                    pluralStringResource(R.plurals.cards_need_attention, openCount, openCount),
                     style = MaterialTheme.typography.bodyMedium,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                     modifier = Modifier.padding(horizontal = 4.dp),

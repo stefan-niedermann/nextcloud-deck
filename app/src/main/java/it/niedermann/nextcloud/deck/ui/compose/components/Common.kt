@@ -33,6 +33,7 @@ import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.dropShadow
 import androidx.compose.ui.graphics.Color
@@ -47,7 +48,6 @@ import androidx.compose.ui.unit.dp
 import it.niedermann.nextcloud.deck.ui.compose.theme.LocalDark
 import it.niedermann.nextcloud.deck.ui.compose.theme.readable
 import it.niedermann.nextcloud.deck.ui.compose.theme.soft
-import java.util.Locale
 
 // ---------------------------------------------------------------------------------------------------------------------
 // Icons
@@ -161,9 +161,10 @@ fun SectionHeader(
     action: String? = null,
     onAction: () -> Unit = {},
 ) {
+    val locale = LocalConfiguration.current.locales[0]
     Row(modifier.fillMaxWidth().padding(top = 18.dp, bottom = 8.dp), verticalAlignment = Alignment.CenterVertically) {
         Text(
-            title.uppercase(Locale.getDefault()),
+            title.uppercase(locale),
             style = MaterialTheme.typography.labelMedium.copy(letterSpacing = MaterialTheme.typography.labelMedium.fontSize * 0.08f),
             color = color,
         )

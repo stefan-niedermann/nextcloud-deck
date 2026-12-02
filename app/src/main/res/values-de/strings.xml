@@ -424,4 +424,6 @@
     <string name="checklist">Checkliste</string>
     <string name="add_task">Aufgabe hinzufügen</string>
     <string name="title_overflow_to_description">Alles nach %1$d Zeichen kommt in die Beschreibung</string>
+    <string name="about_font_title">Schrift</string>
+    <string name="about_font">Plus Jakarta Sans von Tokotype, lizenziert unter der %1$s.</string>
 </resources>

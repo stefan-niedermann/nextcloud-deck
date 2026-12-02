@@ -1,6 +1,6 @@
 package it.niedermann.nextcloud.deck.ui.main
 
-import android.net.Uri
+import androidx.core.net.toUri
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -98,7 +98,7 @@ private fun AccountRow(account: Account, selected: Boolean, onClick: (() -> Unit
             Text(name, style = MaterialTheme.typography.titleSmall, maxLines = 1, overflow = TextOverflow.Ellipsis)
             // The host helps to tell apart accounts with the same user name
             Text(
-                Uri.parse(account.url).host.orEmpty(),
+                account.url.toUri().host.orEmpty(),
                 style = MaterialTheme.typography.bodySmall,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
                 maxLines = 1,
