@@ -447,8 +447,6 @@ public class CardAttachmentsFragment extends Fragment implements AttachmentDelet
         final var utils = ThemeUtils.of(color, requireContext());
 
         utils.deck.themeEmptyContentView(binding.emptyContentView);
-        utils.material.themeFAB(binding.fab);
-        utils.platform.colorViewBackground(binding.bottomSheetParent, ColorRole.SURFACE);
         utils.material.themeDragHandleView(binding.dragHandle);
 
         adapter.applyTheme(color);

@@ -50,15 +50,15 @@ public class CardActivityViewHolder extends RecyclerView.ViewHolder {
 
     private void bindImageResource(@NonNull ActivityType type) {
         switch (type) {
-            case CHANGE -> binding.type.setImageResource(R.drawable.type_change_36dp);
-            case ADD -> binding.type.setImageResource(R.drawable.type_add_color_36dp);
-            case DELETE -> binding.type.setImageResource(R.drawable.type_delete_color_36dp);
-            case ARCHIVE -> binding.type.setImageResource(R.drawable.type_archive_36dp);
-            case TAGGED_WITH_LABEL -> binding.type.setImageResource(R.drawable.type_label_36dp);
-            case COMMENT -> binding.type.setImageResource(R.drawable.type_comment_36dp);
-            case FILES -> binding.type.setImageResource(R.drawable.type_file_36dp);
-            case HISTORY -> binding.type.setImageResource(R.drawable.type_history_36dp);
-            default -> binding.type.setImageResource(R.drawable.ic_app_logo);
+            case CHANGE -> binding.type.setImageResource(R.drawable.sym_edit);
+            case ADD -> binding.type.setImageResource(R.drawable.sym_add_circle);
+            case DELETE -> binding.type.setImageResource(R.drawable.sym_delete);
+            case ARCHIVE -> binding.type.setImageResource(R.drawable.sym_archive);
+            case TAGGED_WITH_LABEL -> binding.type.setImageResource(R.drawable.sym_label);
+            case COMMENT -> binding.type.setImageResource(R.drawable.sym_chat_bubble);
+            case FILES -> binding.type.setImageResource(R.drawable.sym_attach_file);
+            case HISTORY -> binding.type.setImageResource(R.drawable.sym_history);
+            default -> binding.type.setImageResource(R.drawable.sym_bolt);
         }
     }
 

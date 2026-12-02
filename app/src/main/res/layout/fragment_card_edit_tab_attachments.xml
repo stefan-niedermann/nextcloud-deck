@@ -24,7 +24,7 @@
         android:layout_height="match_parent"
         android:visibility="gone"
         app:description="@string/no_files_attached_to_this_card"
-        app:image="@drawable/ic_outline_attach_file_24"
+        app:image="@drawable/sym_attach_file"
         app:title="@string/attachments" />
 
     <com.google.android.material.floatingactionbutton.FloatingActionButton
@@ -35,7 +35,10 @@
         android:layout_margin="@dimen/fab_margin"
         android:contentDescription="@string/upload_a_new_attachment"
         android:visibility="gone"
-        app:srcCompat="@drawable/ic_outline_upload_24"
+        app:backgroundTint="?attr/colorPrimary"
+        app:shapeAppearanceOverlay="@style/ShapeAppearance.Deck.Circle"
+        app:srcCompat="@drawable/sym_add"
+        app:tint="?attr/colorOnPrimary"
         tools:visibility="visible" />
 
     <FrameLayout
@@ -49,6 +52,7 @@
         android:id="@+id/bottom_sheet_parent"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
+        android:background="@drawable/bg_bottom_sheet"
         android:gravity="center"
         android:orientation="vertical"
         app:elevation="@dimen/spacer_1x"

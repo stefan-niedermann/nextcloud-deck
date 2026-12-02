@@ -4,15 +4,18 @@
     xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
-    android:layout_height="match_parent">
+    android:layout_height="match_parent"
+    android:padding="3dp">
 
-    <androidx.appcompat.widget.AppCompatImageView
+    <com.google.android.material.imageview.ShapeableImageView
         android:id="@+id/preview"
         android:layout_width="match_parent"
         android:layout_height="match_parent"
         android:layout_gravity="center"
+        android:background="?attr/colorSurfaceVariant"
         android:scaleType="centerCrop"
-        app:srcCompat="@drawable/ic_outline_image_24" />
+        app:shapeAppearanceOverlay="@style/ShapeAppearance.Deck.Small"
+        app:srcCompat="@drawable/sym_image" />
 
     <androidx.appcompat.widget.AppCompatImageView
         android:id="@+id/not_synced_yet"
@@ -23,7 +26,7 @@
         android:translationX="-8dp"
         android:translationY="-8dp"
         android:visibility="gone"
-        app:srcCompat="@drawable/ic_sync_18dp"
+        app:srcCompat="@drawable/sym_sync"
         app:tint="?attr/colorPrimary"
         tools:visibility="visible" />
 </it.niedermann.nextcloud.deck.ui.view.SquareRelativeLayout>
