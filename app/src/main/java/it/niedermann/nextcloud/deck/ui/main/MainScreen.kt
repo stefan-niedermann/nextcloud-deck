@@ -88,7 +88,7 @@ data class QuickAddTarget(val account: Account, val board: FullBoard, val stacks
 
 @Composable
 fun MainScreen(activity: MainActivity, mainViewModel: MainViewModel) {
-    val account by mainViewModel.`getCurrentAccount$`().observeAsState()
+    val account by remember { mainViewModel.`getCurrentAccount$`() }.observeAsState()
     val currentAccount = account ?: return
 
     val boardsAndArchived by remember(currentAccount.id) { mainViewModel.getBoards(currentAccount.id) }.observeAsState()

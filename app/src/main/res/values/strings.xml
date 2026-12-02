@@ -437,4 +437,17 @@
         <item quantity="one">%d card needs your attention</item>
         <item quantity="other">%d cards need your attention</item>
     </plurals>
+    <string name="save_and_close">Save and close</string>
+    <string name="discard_changes">Discard changes</string>
+    <string name="add_tags">Add tags</string>
+    <string name="no_tags">No tags</string>
+    <string name="assigned_users">Assigned</string>
+    <string name="no_color">No color</string>
+    <string name="no_date">No date</string>
+    <string name="next_week">Next week</string>
+    <string name="preview">Preview</string>
+    <string name="add_description">Add a description, checklists or links</string>
+    <string name="no_dependent_cards">This card does not depend on other cards.</string>
+    <string name="search_or_create_tag">Search or create a tag</string>
+    <string name="create_tag">Create \"%1$s\"</string>
 </resources>

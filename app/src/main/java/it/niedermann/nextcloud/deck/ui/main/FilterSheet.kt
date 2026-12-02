@@ -51,7 +51,7 @@ fun FilterSheet(filterViewModel: FilterViewModel, account: Account, onDismiss: (
             draftCreated = true
         }
     }
-    val draft by filterViewModel.filterInformationDraft.observeAsState()
+    val draft by remember { filterViewModel.filterInformationDraft }.observeAsState()
     val labels by remember { filterViewModel.findProposalsForLabelsToAssign() }.observeAsState()
     val users by remember { filterViewModel.findProposalsForUsersToAssign() }.observeAsState()
     val current = draft ?: FilterInformation()

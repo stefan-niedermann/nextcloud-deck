@@ -2,7 +2,7 @@
 
     <style name="BaseTheme" parent="Theme.Material3.DayNight.NoActionBar">
 
-        <item name="background">@color/bg_default</item>
+        <item name="background">@color/background</item>
 
         <item name="colorError">@color/error</item>
         <item name="colorErrorContainer">@color/errorContainer</item>
@@ -39,7 +39,7 @@
         <item name="android:navigationBarColor">?attr/background</item>
         <item name="android:windowLightStatusBar">@bool/isDayMode</item>
         <item name="android:colorControlNormal">?attr/colorOnSurfaceVariant</item>
-        <item name="android:colorControlActivated">?attr/colorOnSurfaceVariant</item>
+        <item name="android:colorControlActivated">?attr/colorPrimary</item>
         <item name="android:textColorHighlight">?attr/colorSurfaceVariant</item>
 
         <!-- Workaround: Preferences Dialogs are using AlertDialogs instead of MaterialAlertDialogs. -->
@@ -52,6 +52,105 @@
         <item name="materialCardViewStyle">@style/materialCardViewStyle</item>
 
         <item name="textAppearanceHeadlineLarge">@style/textAppearanceHeadlineLarge</item>
+        <item name="textAppearanceHeadlineMedium">@style/TextAppearance.Deck.HeadlineMedium</item>
+        <item name="textAppearanceHeadlineSmall">@style/TextAppearance.Deck.HeadlineSmall</item>
+        <item name="textAppearanceTitleLarge">@style/TextAppearance.Deck.TitleLarge</item>
+        <item name="textAppearanceTitleMedium">@style/TextAppearance.Deck.TitleMedium</item>
+        <item name="textAppearanceTitleSmall">@style/TextAppearance.Deck.TitleSmall</item>
+        <item name="textAppearanceBodyLarge">@style/TextAppearance.Deck.BodyLarge</item>
+        <item name="textAppearanceBodyMedium">@style/TextAppearance.Deck.BodyMedium</item>
+        <item name="textAppearanceBodySmall">@style/TextAppearance.Deck.BodySmall</item>
+        <item name="textAppearanceLabelLarge">@style/TextAppearance.Deck.LabelLarge</item>
+        <item name="textAppearanceLabelMedium">@style/TextAppearance.Deck.LabelMedium</item>
+        <item name="textAppearanceLabelSmall">@style/TextAppearance.Deck.LabelSmall</item>
+
+        <!-- Plus Jakarta Sans also for views without an explicit text appearance -->
+        <item name="android:fontFamily">@font/jakarta_family</item>
+        <item name="fontFamily">@font/jakarta_family</item>
+
+        <!-- Shapes as in the Compose theme (ui/compose/theme/DeckTheme.kt) -->
+        <item name="shapeAppearanceCornerSmall">@style/ShapeAppearance.Deck.Small</item>
+        <item name="shapeAppearanceCornerMedium">@style/ShapeAppearance.Deck.Medium</item>
+        <item name="shapeAppearanceCornerLarge">@style/ShapeAppearance.Deck.Large</item>
+        <item name="shapeAppearanceCornerExtraLarge">@style/ShapeAppearance.Deck.ExtraLarge</item>
+    </style>
+
+    <style name="TextAppearance.Deck.HeadlineMedium" parent="TextAppearance.Material3.HeadlineMedium">
+        <item name="fontFamily">@font/jakarta_family</item>
+        <item name="android:fontFamily">@font/jakarta_family</item>
+        <item name="android:textStyle">bold</item>
+    </style>
+
+    <style name="TextAppearance.Deck.HeadlineSmall" parent="TextAppearance.Material3.HeadlineSmall">
+        <item name="fontFamily">@font/jakarta_family</item>
+        <item name="android:fontFamily">@font/jakarta_family</item>
+        <item name="android:textStyle">bold</item>
+    </style>
+
+    <style name="TextAppearance.Deck.TitleLarge" parent="TextAppearance.Material3.TitleLarge">
+        <item name="fontFamily">@font/jakarta_family</item>
+        <item name="android:fontFamily">@font/jakarta_family</item>
+        <item name="android:textStyle">bold</item>
+    </style>
+
+    <style name="TextAppearance.Deck.TitleMedium" parent="TextAppearance.Material3.TitleMedium">
+        <item name="fontFamily">@font/jakarta_family</item>
+        <item name="android:fontFamily">@font/jakarta_family</item>
+    </style>
+
+    <style name="TextAppearance.Deck.TitleSmall" parent="TextAppearance.Material3.TitleSmall">
+        <item name="fontFamily">@font/jakarta_family</item>
+        <item name="android:fontFamily">@font/jakarta_family</item>
+    </style>
+
+    <style name="TextAppearance.Deck.BodyLarge" parent="TextAppearance.Material3.BodyLarge">
+        <item name="fontFamily">@font/jakarta_family</item>
+        <item name="android:fontFamily">@font/jakarta_family</item>
+    </style>
+
+    <style name="TextAppearance.Deck.BodyMedium" parent="TextAppearance.Material3.BodyMedium">
+        <item name="fontFamily">@font/jakarta_family</item>
+        <item name="android:fontFamily">@font/jakarta_family</item>
+    </style>
+
+    <style name="TextAppearance.Deck.BodySmall" parent="TextAppearance.Material3.BodySmall">
+        <item name="fontFamily">@font/jakarta_family</item>
+        <item name="android:fontFamily">@font/jakarta_family</item>
+    </style>
+
+    <style name="TextAppearance.Deck.LabelLarge" parent="TextAppearance.Material3.LabelLarge">
+        <item name="fontFamily">@font/jakarta_family</item>
+        <item name="android:fontFamily">@font/jakarta_family</item>
+    </style>
+
+    <style name="TextAppearance.Deck.LabelMedium" parent="TextAppearance.Material3.LabelMedium">
+        <item name="fontFamily">@font/jakarta_family</item>
+        <item name="android:fontFamily">@font/jakarta_family</item>
+    </style>
+
+    <style name="TextAppearance.Deck.LabelSmall" parent="TextAppearance.Material3.LabelSmall">
+        <item name="fontFamily">@font/jakarta_family</item>
+        <item name="android:fontFamily">@font/jakarta_family</item>
+    </style>
+
+    <style name="ShapeAppearance.Deck.Small" parent="">
+        <item name="cornerFamily">rounded</item>
+        <item name="cornerSize">12dp</item>
+    </style>
+
+    <style name="ShapeAppearance.Deck.Medium" parent="">
+        <item name="cornerFamily">rounded</item>
+        <item name="cornerSize">16dp</item>
+    </style>
+
+    <style name="ShapeAppearance.Deck.Large" parent="">
+        <item name="cornerFamily">rounded</item>
+        <item name="cornerSize">22dp</item>
+    </style>
+
+    <style name="ShapeAppearance.Deck.ExtraLarge" parent="">
+        <item name="cornerFamily">rounded</item>
+        <item name="cornerSize">28dp</item>
     </style>
 
     <style name="AppTheme" parent="BaseTheme" />
@@ -71,21 +170,35 @@
         <item name="chipCornerRadius">40dp</item>
     </style>
 
+    <!-- Segmented look: the selected tab is a pill behind its label -->
     <style name="tabStyle" parent="Widget.Material3.TabLayout">
         <item name="backgroundColor">@android:color/transparent</item>
         <item name="itemBackground">@android:color/transparent</item>
-        <item name="tabIndicatorColor">?attr/colorSurfaceVariant</item>
-        <item name="tabTextColor">?attr/colorSurfaceVariant</item>
-        <item name="tabIconTint">?attr/colorPrimary</item>
+        <item name="tabIndicator">@drawable/tab_indicator_pill</item>
+        <item name="tabIndicatorGravity">stretch</item>
+        <item name="tabIndicatorFullWidth">true</item>
+        <item name="tabIndicatorColor">?attr/colorPrimaryContainer</item>
+        <item name="tabSelectedTextColor">?attr/colorOnPrimaryContainer</item>
+        <item name="tabTextColor">?attr/colorOnSurfaceVariant</item>
+        <item name="tabIconTint">@color/tab_icon_tint</item>
+        <item name="tabRippleColor">@android:color/transparent</item>
+        <item name="tabTextAppearance">@style/TextAppearance.Deck.LabelLarge</item>
+        <item name="tabInlineLabel">true</item>
+        <item name="tabPaddingStart">12dp</item>
+        <item name="tabPaddingEnd">12dp</item>
+        <item name="tabMinWidth">0dp</item>
     </style>
 
     <style name="materialCardViewStyle" parent="Widget.Material3.CardView.Outlined">
-        <item name="strokeColor">?attr/colorSurfaceVariant</item>
+        <item name="strokeColor">?attr/colorOutlineVariant</item>
         <item name="cardBackgroundColor">?attr/colorSurfaceContainer</item>
     </style>
 
     <style name="textAppearanceHeadlineLarge" parent="TextAppearance.Material3.HeadlineLarge">
-        <item name="android:textSize">36sp</item>
+        <item name="android:textSize">30sp</item>
+        <item name="fontFamily">@font/jakarta_family</item>
+        <item name="android:fontFamily">@font/jakarta_family</item>
+        <item name="android:textStyle">bold</item>
     </style>
 
     <style name="SplashTheme" parent="Theme.SplashScreen">

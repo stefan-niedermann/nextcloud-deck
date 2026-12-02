@@ -102,6 +102,35 @@ class ScreenshotTest {
     @Test
     fun sheetLight() = capture("sheet", false) { Sheet() }
 
+    @Test
+    fun detailsLight() = capture("details", false) { Details() }
+
+    @Test
+    fun detailsDark() = capture("details", true) { Details() }
+
+    @Composable
+    private fun Details() {
+        val viewModel = androidx.compose.runtime.remember {
+            it.niedermann.nextcloud.deck.ui.card.EditCardViewModel(androidx.test.core.app.ApplicationProvider.getApplicationContext()).apply {
+                // There is no Nextcloud app in tests, so the sync repository can not be created: set the account only
+                it.niedermann.nextcloud.deck.ui.card.EditCardViewModel::class.java.getDeclaredField("account").apply { isAccessible = true }.set(this, this@ScreenshotTest.account)
+                val card = it.niedermann.nextcloud.deck.model.full.FullCardWithProjects().apply {
+                    val sample = SampleData.cards()[0]
+                    this.card = sample.card.apply { localId = 1L }
+                    this.labels = sample.labels.toMutableList()
+                    this.assignedUsers = sample.assignedUsers.toMutableList()
+                    this.attachments = mutableListOf()
+                }
+                initializeExistingCard(1L, card, true)
+                setCanEdit(true)
+            }
+        }
+        val activity = androidx.compose.runtime.remember {
+            org.robolectric.Robolectric.buildActivity(androidx.fragment.app.FragmentActivity::class.java).setup().get()
+        }
+        it.niedermann.nextcloud.deck.ui.card.details.CardDetailsScreen(viewModel, activity.supportFragmentManager)
+    }
+
     @Composable
     private fun Cards() {
         Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {

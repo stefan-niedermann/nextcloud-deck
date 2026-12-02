@@ -408,4 +408,17 @@
         <item quantity="one">%d Karte braucht deine Aufmerksamkeit</item>
         <item quantity="other">%d Karten brauchen deine Aufmerksamkeit</item>
     </plurals>
+    <string name="save_and_close">Speichern und schlieÃŸen</string>
+    <string name="discard_changes">Ã„nderungen verwerfen</string>
+    <string name="add_tags">Schlagworte hinzufÃ¼gen</string>
+    <string name="no_tags">Keine Schlagworte</string>
+    <string name="assigned_users">ZustÃ¤ndig</string>
+    <string name="no_color">Keine Farbe</string>
+    <string name="no_date">Kein Datum</string>
+    <string name="next_week">NÃ¤chste Woche</string>
+    <string name="preview">Vorschau</string>
+    <string name="add_description">Beschreibung, Checklisten oder Links hinzufÃ¼gen</string>
+    <string name="no_dependent_cards">Diese Karte hÃ¤ngt von keiner anderen Karte ab.</string>
+    <string name="search_or_create_tag">Schlagwort suchen oder anlegen</string>
+    <string name="create_tag">â€ž%1$sâ€œ anlegen</string>
 </resources>

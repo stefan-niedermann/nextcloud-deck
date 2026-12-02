@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Plus Jakarta Sans (variable font) for the classic views, with the weights the app uses -->
+<font-family xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    tools:ignore="UnusedAttribute">
+    <font
+        android:font="@font/jakarta"
+        android:fontStyle="normal"
+        android:fontVariationSettings="'wght' 450"
+        android:fontWeight="400"
+        app:font="@font/jakarta"
+        app:fontStyle="normal"
+        app:fontVariationSettings="'wght' 450"
+        app:fontWeight="400" />
+    <font
+        android:font="@font/jakarta"
+        android:fontStyle="normal"
+        android:fontVariationSettings="'wght' 600"
+        android:fontWeight="500"
+        app:font="@font/jakarta"
+        app:fontStyle="normal"
+        app:fontVariationSettings="'wght' 600"
+        app:fontWeight="500" />
+    <font
+        android:font="@font/jakarta"
+        android:fontStyle="normal"
+        android:fontVariationSettings="'wght' 700"
+        android:fontWeight="700"
+        app:font="@font/jakarta"
+        app:fontStyle="normal"
+        app:fontVariationSettings="'wght' 700"
+        app:fontWeight="700" />
+</font-family>

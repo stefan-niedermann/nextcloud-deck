@@ -135,8 +135,6 @@ dependencies {
     implementation "com.github.stefan-niedermann.android-commons:shared-preferences:$androidCommonsVersion"
     implementation "com.github.stefan-niedermann.android-commons:reactive-livedata:$androidCommonsVersion"
 
-    // Custom Date / Time Picker for branding support
-    implementation 'com.wdullaer:materialdatetimepicker:4.2.3'
 
     // Flexbox
     implementation 'com.google.android.flexbox:flexbox:3.0.0'

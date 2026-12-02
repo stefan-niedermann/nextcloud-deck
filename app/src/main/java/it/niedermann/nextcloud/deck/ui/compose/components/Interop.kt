@@ -42,6 +42,9 @@ import java.util.Locale
 /**
  * Observes a [LiveData] of the existing data layer while this composable is part of the composition and the lifecycle
  * is at least started. Returns <code>null</code> until the first value arrives.
+ *
+ * Many getters of the view models create a new [LiveData] on every call: wrap them in <code>remember</code>,
+ * otherwise every recomposition subscribes again, which causes an endless loop of recompositions.
  */
 @Composable
 fun <T> LiveData<T>.observeAsState(): State<T?> = observeAsState(null)

@@ -18,8 +18,11 @@ import com.nextcloud.android.sso.api.EmptyResponse;
 import com.nextcloud.android.sso.exceptions.NextcloudFilesAppAccountNotFoundException;
 
 import java.io.File;
+import java.util.Collections;
 import java.util.List;
+import java.util.Objects;
 import java.util.concurrent.CompletableFuture;
+import java.util.stream.Collectors;
 
 import it.niedermann.android.reactivelivedata.ReactiveLiveData;
 import it.niedermann.android.sharedpreferences.SharedPreferenceBooleanLiveData;
@@ -30,6 +33,7 @@ import it.niedermann.nextcloud.deck.model.Attachment;
 import it.niedermann.nextcloud.deck.model.Board;
 import it.niedermann.nextcloud.deck.model.Card;
 import it.niedermann.nextcloud.deck.model.Label;
+import it.niedermann.nextcloud.deck.model.User;
 import it.niedermann.nextcloud.deck.model.full.FullBoard;
 import it.niedermann.nextcloud.deck.model.full.FullCard;
 import it.niedermann.nextcloud.deck.model.full.FullCardWithProjects;
@@ -157,12 +161,51 @@ public class EditCardViewModel extends BaseViewModel {
         return baseRepository.getCurrentBoardColor(accountId, boardId);
     }
 
+    /**
+     * @return <code>true</code> if the card has been changed since it has been loaded
+     */
     public boolean hasChanges() {
         if (fullCard == null) {
             DeckLog.info("Can not check for changes because fullCard is null → assuming no changes have been made yet.");
             return false;
         }
-        return fullCard.equals(originalCard);
+        return !fullCard.equals(originalCard);
+    }
+
+    private long getLocalCardIdOrDefault() {
+        final Long localId = fullCard == null ? null : fullCard.getCard().getLocalId();
+        return localId == null ? -1L : localId;
+    }
+
+    /**
+     * Users who can be assigned to the current card (users the board is shared with). A search term also triggers a
+     * search on the server, which adds users not yet known locally.
+     */
+    public LiveData<List<User>> findUsersToAssign(@NonNull String searchTerm) {
+        final String term = searchTerm.trim();
+        if (term.isEmpty()) {
+            return syncRepository.findProposalsForUsersToAssignForCards(account.getId(), boardId, getLocalCardIdOrDefault(), 25);
+        }
+        syncRepository.triggerUserSearch(account, term);
+        return syncRepository.searchUserByUidOrDisplayNameForCards(account.getId(), boardId, getLocalCardIdOrDefault(), term);
+    }
+
+    /**
+     * Cards of the current board the current card could depend on.
+     */
+    public LiveData<List<Card>> findDependencyCandidates(@NonNull String searchTerm) {
+        final String term = searchTerm.trim();
+        if (term.isEmpty()) {
+            return new MutableLiveData<>(Collections.emptyList());
+        }
+        final long cardId = getLocalCardIdOrDefault();
+        return new ReactiveLiveData<>(syncRepository.searchCards(account.getId(), boardId, term, 10))
+                .map(map -> map.values()
+                        .stream()
+                        .flatMap(List::stream)
+                        .map(FullCard::getCard)
+                        .filter(card -> !Objects.equals(card.getLocalId(), cardId))
+                        .collect(Collectors.toList()));
     }
 
     public boolean hasCommentsAbility() {

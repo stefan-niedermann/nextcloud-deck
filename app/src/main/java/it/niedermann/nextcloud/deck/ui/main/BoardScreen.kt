@@ -86,7 +86,7 @@ import sh.calvin.reorderable.rememberReorderableLazyListState
 fun BoardScreen(activity: MainActivity, mainViewModel: MainViewModel, state: BoardState, bottomPadding: Dp) {
     val account = state.account
     val board = state.board
-    val filter by activity.filterViewModel.filterInformation.observeAsState()
+    val filter by remember { activity.filterViewModel.filterInformation }.observeAsState()
     val refreshing by activity.refreshing
 
     var showBoardSwitcher by rememberSaveable { mutableStateOf(false) }
