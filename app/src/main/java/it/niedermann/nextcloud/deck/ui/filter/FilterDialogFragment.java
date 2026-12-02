@@ -81,7 +81,11 @@ public class FilterDialogFragment extends ThemedDialogFragment {
                 filterViewModel.setCurrentFilterTab(position);
             }
         });
-        filterViewModel.createFilterInformationDraft();
+        if (savedInstanceState == null) {
+            // Only when the dialog gets opened: after a recreation (e. g. rotation) the draft in the ViewModel
+            // still holds the user's selection, which has not been applied yet and must not be reset.
+            filterViewModel.createFilterInformationDraft();
+        }
 
         return dialogBuilder
                 .setTitle(R.string.simple_filter)

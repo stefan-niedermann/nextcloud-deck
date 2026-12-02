@@ -144,9 +144,14 @@ public class ArchivedBoardsActivity extends AppCompatActivity implements Themed,
 
     @AnyThread
     private void showExceptionDialog(@NonNull Throwable throwable, @Nullable Account account) {
-        ExceptionDialogFragment
-                .newInstance(throwable, account)
-                .show(getSupportFragmentManager(), ExceptionDialogFragment.class.getSimpleName());
+        // Called from worker threads, the activity might be stopped or destroyed in the meantime
+        runOnUiThread(() -> {
+            if (!isDestroyed() && !getSupportFragmentManager().isStateSaved()) {
+                ExceptionDialogFragment
+                        .newInstance(throwable, account)
+                        .show(getSupportFragmentManager(), ExceptionDialogFragment.class.getSimpleName());
+            }
+        });
     }
 
     @Override
@@ -158,8 +163,8 @@ public class ArchivedBoardsActivity extends AppCompatActivity implements Themed,
     public void applyTheme(int color) {
         final var utils = ThemeUtils.of(color, this);
 
-        utils.platform.themeStatusBar(this);
         utils.material.themeToolbar(binding.toolbar);
+        utils.deck.themeStatusBar(this, binding.appBarLayout);
     }
 
     @NonNull

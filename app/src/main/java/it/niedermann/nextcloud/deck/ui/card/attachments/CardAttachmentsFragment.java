@@ -15,6 +15,8 @@ import android.content.Intent;
 import android.graphics.Bitmap;
 import android.net.Uri;
 import android.os.Bundle;
+import android.os.Handler;
+import android.os.Looper;
 import android.text.TextUtils;
 import android.view.LayoutInflater;
 import android.view.View;
@@ -379,15 +381,23 @@ public class CardAttachmentsFragment extends Fragment implements AttachmentDelet
 
             @Override
             public void onError(Throwable throwable) {
-                if (throwable instanceof NextcloudHttpRequestFailedException && ((NextcloudHttpRequestFailedException) throwable).getStatusCode() == HTTP_CONFLICT) {
+                final boolean alreadyExists = throwable instanceof NextcloudHttpRequestFailedException && ((NextcloudHttpRequestFailedException) throwable).getStatusCode() == HTTP_CONFLICT;
+                if (alreadyExists) {
                     IResponseCallback.super.onError(throwable);
-                    // https://github.com/stefan-niedermann/nextcloud-deck/issues/534
-                    editViewModel.getFullCard().getAttachments().remove(a);
-                    adapter.removeAttachment(a);
-                    ThemedSnackbar.make(binding.coordinatorLayout, R.string.attachment_already_exists, Snackbar.LENGTH_LONG, color).show();
-                } else {
-                    ExceptionDialogFragment.newInstance(new UploadAttachmentFailedException("Unknown URI scheme", throwable), editViewModel.getAccount()).show(getChildFragmentManager(), ExceptionDialogFragment.class.getSimpleName());
                 }
+                // Called on a worker thread: views must only be touched on the UI thread and only as long as they exist
+                new Handler(Looper.getMainLooper()).post(() -> {
+                    if (alreadyExists) {
+                        // https://github.com/stefan-niedermann/nextcloud-deck/issues/534
+                        editViewModel.getFullCard().getAttachments().remove(a);
+                        if (binding != null && adapter != null) {
+                            adapter.removeAttachment(a);
+                            ThemedSnackbar.make(binding.coordinatorLayout, R.string.attachment_already_exists, Snackbar.LENGTH_LONG, color).show();
+                        }
+                    } else if (isAdded() && !getChildFragmentManager().isStateSaved()) {
+                        ExceptionDialogFragment.newInstance(new UploadAttachmentFailedException("Unknown URI scheme", throwable), editViewModel.getAccount()).show(getChildFragmentManager(), ExceptionDialogFragment.class.getSimpleName());
+                    }
+                });
             }
         });
     }

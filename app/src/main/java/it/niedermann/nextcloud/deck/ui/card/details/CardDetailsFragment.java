@@ -138,17 +138,6 @@ public class CardDetailsFragment extends Fragment implements
         });
     }
 
-//    @Override
-//    public void onResume() {
-//        super.onResume();
-//
-//        // https://github.com/wdullaer/MaterialDateTimePicker#why-are-my-callbacks-lost-when-the-device-changes-orientation
-//        final var dpd = (DatePickerDialog) getChildFragmentManager().findFragmentByTag(ThemedDatePickerDialog.class.getCanonicalName());
-//        final var tpd = (TimePickerDialog) getChildFragmentManager().findFragmentByTag(ThemedTimePickerDialog.class.getCanonicalName());
-//        if (tpd != null) tpd.setOnTimeSetListener(this);
-//        if (dpd != null) dpd.setOnDateSetListener(this);
-//    }
-
 
     @Override
     public void onDestroyView() {

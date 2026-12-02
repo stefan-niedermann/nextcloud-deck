@@ -31,6 +31,11 @@ public class DateUtilTest {
                 .map(secondsAgo -> ZonedDateTime.now().minus(Duration.ofSeconds(secondsAgo)).toInstant().toEpochMilli())
                 .forEach(secondsAgoInMillis -> assertEquals("Below one minute diff, it should just print \"seconds\"", "seconds ago", DateUtil.getRelativeDateTimeString(context, secondsAgoInMillis)));
 
+        // Timestamps slightly in the future (e. g. server clock ahead) must not be displayed as "In 0 seconds"
+        Stream.of(0, 5, 30, 50)
+                .map(secondsAhead -> ZonedDateTime.now().plus(Duration.ofSeconds(secondsAhead)).toInstant().toEpochMilli())
+                .forEach(secondsAheadInMillis -> assertEquals("Below one minute diff in the future, it should just print \"seconds\"", "seconds ago", DateUtil.getRelativeDateTimeString(context, secondsAheadInMillis)));
+
         // TODO Robolectric implementation seems to behave different from emulated device
 //        Stream.of(10, 20, 30, 40, 50)
 //                .forEach(minutesAgo -> assertEquals("Minutes ago should print the minutes", minutesAgo + " minutes ago", DateUtil.getRelativeDateTimeString(appContext, ZonedDateTime.now().minus(Duration.ofMinutes(minutesAgo)).toInstant().toEpochMilli())));
