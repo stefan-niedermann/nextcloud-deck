@@ -35,6 +35,10 @@ import it.niedermann.nextcloud.deck.ui.theme.ThemedTimePickerDialog;
 
 public class CardStartDateView extends FrameLayout implements DatePickerDialog.OnDateSetListener, TimePickerDialog.OnTimeSetListener, Themed {
 
+    // Own tags per view, because the due date view uses the same picker types in the same FragmentManager
+    private static final String TAG_DATE_PICKER = CardStartDateView.class.getCanonicalName() + ".datePicker";
+    private static final String TAG_TIME_PICKER = CardStartDateView.class.getCanonicalName() + ".timePicker";
+
     private final ViewCardStartDateBinding binding;
     @Nullable
     private StartDateChangedListener startDateChangedListener;
@@ -83,9 +87,25 @@ public class CardStartDateView extends FrameLayout implements DatePickerDialog.O
 
     public void setStartDate(@NonNull FragmentManager fragmentManager, @NonNull Version version, @Nullable Instant startDate, @Nullable Instant done) {
         this.fragmentManager = fragmentManager;
+        reattachPickerListeners(fragmentManager);
         this.startDate = startDate;
         this.done = done;
         render();
+    }
+
+    /**
+     * The listener of a picker can not be persisted. When a picker gets restored (e. g. after a rotation), it would
+     * silently ignore the selection of the user.
+     *
+     * @see <a href="https://github.com/wdullaer/MaterialDateTimePicker#why-are-my-callbacks-lost-when-the-device-changes-orientation">MaterialDateTimePicker FAQ</a>
+     */
+    private void reattachPickerListeners(@NonNull FragmentManager fragmentManager) {
+        if (fragmentManager.findFragmentByTag(TAG_DATE_PICKER) instanceof DatePickerDialog datePicker) {
+            datePicker.setOnDateSetListener(this);
+        }
+        if (fragmentManager.findFragmentByTag(TAG_TIME_PICKER) instanceof TimePickerDialog timePicker) {
+            timePicker.setOnTimeSetListener(this);
+        }
     }
 
     private void render() {
@@ -181,7 +201,7 @@ public class CardStartDateView extends FrameLayout implements DatePickerDialog.O
                 }
 
                 ThemedDatePickerDialog.newInstance(this, date.getYear(), date.getMonthValue(), date.getDayOfMonth(), this.color)
-                        .show(this.fragmentManager, ThemedDatePickerDialog.class.getCanonicalName());
+                        .show(this.fragmentManager, TAG_DATE_PICKER);
             });
 
             binding.startDateTime.setOnClickListener(v -> {
@@ -195,7 +215,7 @@ public class CardStartDateView extends FrameLayout implements DatePickerDialog.O
                     time = LocalTime.now();
                 }
                 ThemedTimePickerDialog.newInstance(this, time.getHour(), time.getMinute(), true, this.color)
-                        .show(this.fragmentManager, ThemedTimePickerDialog.class.getCanonicalName());
+                        .show(this.fragmentManager, TAG_TIME_PICKER);
             });
         } else {
             Stream.of(

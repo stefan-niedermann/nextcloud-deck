@@ -16,6 +16,7 @@ import androidx.lifecycle.ViewModelProvider;
 
 import com.google.android.material.dialog.MaterialAlertDialogBuilder;
 
+import it.niedermann.nextcloud.deck.DeckLog;
 import it.niedermann.nextcloud.deck.R;
 import it.niedermann.nextcloud.deck.databinding.DialogTextColorInputBinding;
 import it.niedermann.nextcloud.deck.model.Account;
@@ -31,6 +32,7 @@ public class EditBoardDialogFragment extends DialogFragment implements Themed {
 
     private static final String KEY_ACCOUNT = "account";
     private static final String KEY_BOARD_ID = "board_id";
+    private static final String STATE_SELECTED_COLOR = "selected_color";
 
     private EditBoardListener editBoardListener;
 
@@ -73,10 +75,19 @@ public class EditBoardDialogFragment extends DialogFragment implements Themed {
             throw new IllegalArgumentException("Bundle must at least contain " + KEY_ACCOUNT + " or " + KEY_BOARD_ID);
         }
 
+        // The color chooser does not save its state itself, the title input is restored by the dialog
+        @Nullable final Integer restoredColor = savedInstanceState != null && savedInstanceState.containsKey(STATE_SELECTED_COLOR)
+                ? savedInstanceState.getInt(STATE_SELECTED_COLOR)
+                : null;
+
         if (args.containsKey(KEY_BOARD_ID)) {
             final long boardId = args.getLong(KEY_BOARD_ID);
             builder.setTitle(R.string.edit_board);
             builder.setPositiveButton(R.string.simple_save, (dialog, which) -> {
+                if (this.fullBoard == null) {
+                    DeckLog.warn("Can not save board because it has not been loaded yet.");
+                    return;
+                }
                 this.fullBoard.board.setColor(binding.colorChooser.getSelectedColor());
                 this.fullBoard.board.setTitle(binding.input.getText().toString());
                 this.editBoardListener.onUpdateBoard(fullBoard);
@@ -84,19 +95,26 @@ public class EditBoardDialogFragment extends DialogFragment implements Themed {
 
             viewModel.getFullBoardById(account.getId(), boardId).observe(this, fullBoard -> {
                 if (fullBoard.board != null) {
+                    final boolean firstValue = this.fullBoard == null;
                     this.fullBoard = fullBoard;
                     applyTheme(fullBoard.getBoard().getColor());
 
-                    final String title = this.fullBoard.getBoard().getTitle();
-                    binding.input.setText(title);
-                    binding.input.setSelection(title.length());
-                    binding.colorChooser.selectColor(this.fullBoard.getBoard().getColor());
+                    // Fill the inputs only once. Later values (e. g. after a synchronization changed the board's lists
+                    // or labels) and a recreation of the dialog (e. g. rotation) must not overwrite the user's input.
+                    if (firstValue) {
+                        if (savedInstanceState == null) {
+                            final String title = this.fullBoard.getBoard().getTitle();
+                            binding.input.setText(title);
+                            binding.input.setSelection(title.length());
+                        }
+                        binding.colorChooser.selectColor(restoredColor == null ? this.fullBoard.getBoard().getColor() : restoredColor);
+                    }
                 }
             });
         } else {
             builder.setTitle(R.string.add_board);
             builder.setPositiveButton(R.string.simple_add, (dialog, which) -> editBoardListener.onCreateBoard(account, binding.input.getText().toString(), binding.colorChooser.getSelectedColor()));
-            binding.colorChooser.selectColor(ContextCompat.getColor(requireContext(), R.color.board_default_color));
+            binding.colorChooser.selectColor(restoredColor == null ? ContextCompat.getColor(requireContext(), R.color.board_default_color) : restoredColor);
 
             viewModel.getAccountColor(account.getId()).observe(this, this::applyTheme);
         }
@@ -128,6 +146,16 @@ public class EditBoardDialogFragment extends DialogFragment implements Themed {
     public View onCreateView(@NonNull LayoutInflater inflater, @Nullable ViewGroup container, @Nullable Bundle savedInstanceState) {
         KeyboardUtils.showKeyboardForEditText(binding.input);
         return super.onCreateView(inflater, container, savedInstanceState);
+    }
+
+    @Override
+    public void onSaveInstanceState(@NonNull Bundle outState) {
+        super.onSaveInstanceState(outState);
+        final var args = getArguments();
+        final boolean colorSelected = fullBoard != null || (args != null && !args.containsKey(KEY_BOARD_ID));
+        if (binding != null && colorSelected) {
+            outState.putInt(STATE_SELECTED_COLOR, binding.colorChooser.getSelectedColor());
+        }
     }
 
     @Override

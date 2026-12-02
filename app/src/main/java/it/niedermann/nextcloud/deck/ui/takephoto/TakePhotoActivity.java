@@ -68,6 +68,11 @@ public class TakePhotoActivity extends AppCompatActivity {
 
         cameraProviderFuture = ProcessCameraProvider.getInstance(this);
         cameraProviderFuture.addListener(() -> {
+            if (binding == null || isDestroyed()) {
+                // The camera has been initialized after this instance has already been destroyed (e. g. rotated
+                // during the first initialization). The new instance initializes the camera itself.
+                return;
+            }
             try {
                 final var cameraProvider = cameraProviderFuture.get();
                 final var previewUseCase = getPreviewUseCase();
