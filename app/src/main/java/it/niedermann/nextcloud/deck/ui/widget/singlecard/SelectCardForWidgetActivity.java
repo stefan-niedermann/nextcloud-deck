@@ -7,11 +7,9 @@ import android.os.Bundle;
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 
-import java.util.Map;
 
 import it.niedermann.nextcloud.deck.R;
 import it.niedermann.nextcloud.deck.model.Account;
-import it.niedermann.nextcloud.deck.model.full.FullBoard;
 import it.niedermann.nextcloud.deck.model.full.FullCard;
 import it.niedermann.nextcloud.deck.ui.card.SelectCardListener;
 import it.niedermann.nextcloud.deck.ui.main.MainActivity;
@@ -51,9 +49,9 @@ public class SelectCardForWidgetActivity extends MainActivity implements SelectC
         finish();
     }
 
+    @Nullable
     @Override
-    protected void applyBoard(@NonNull Account account, @NonNull Map<Integer, Long> navigationMap, @Nullable FullBoard currentBoard) {
-        super.applyBoard(account, navigationMap, currentBoard);
-        binding.toolbar.setTitle(R.string.simple_select);
+    public String getSelectionTitle() {
+        return getString(R.string.simple_select);
     }
 }

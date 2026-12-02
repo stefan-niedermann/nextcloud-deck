@@ -7,14 +7,14 @@ import android.content.Context;
 import android.content.Intent;
 import android.text.TextUtils;
 
-import androidx.annotation.MainThread;
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
-import androidx.lifecycle.LiveData;
-import androidx.lifecycle.MutableLiveData;
 
 import com.nextcloud.android.sso.exceptions.NextcloudFilesAppAccountNotFoundException;
 
+import java.time.Instant;
+import java.util.ArrayList;
+import java.util.List;
 import java.util.concurrent.CompletableFuture;
 import java.util.concurrent.CompletionException;
 import java.util.concurrent.CompletionStage;
@@ -29,58 +29,8 @@ import okhttp3.Headers;
 
 public class NewCardViewModel extends SyncViewModel {
 
-    /**
-     * Held here instead of in the {@link NewCardDialog}, because the dialog might get recreated (e. g. on rotation)
-     * while the card is being created. A recreated dialog must neither allow to create the card a second time nor miss
-     * the result.
-     */
-    private final MutableLiveData<Boolean> creationPending = new MutableLiveData<>(false);
-    private final MutableLiveData<CreationResult> creationResult = new MutableLiveData<>(null);
-
     public NewCardViewModel(@NonNull Application application, @NonNull Account account) throws NextcloudFilesAppAccountNotFoundException {
         super(application, account);
-    }
-
-    @MainThread
-    public void createCard(long accountId, long boardId, long stackId, @NonNull String content, boolean openOnSuccess) {
-        creationPending.setValue(true);
-        createFullCard(accountId, boardId, stackId, content).whenComplete((fullCard, throwable) -> {
-            // Posted in this order, so the result is known before the dialog shows the input again
-            creationResult.postValue(new CreationResult(fullCard, throwable, boardId, openOnSuccess));
-            creationPending.postValue(false);
-        });
-    }
-
-    public LiveData<Boolean> isCreationPending() {
-        return creationPending;
-    }
-
-    public LiveData<CreationResult> getCreationResult() {
-        return creationResult;
-    }
-
-    /**
-     * Must be called once a {@link CreationResult} has been handled, otherwise the next dialog would handle it again.
-     */
-    @MainThread
-    public void consumeCreationResult() {
-        creationResult.setValue(null);
-    }
-
-    public static class CreationResult {
-        @Nullable
-        public final FullCard fullCard;
-        @Nullable
-        public final Throwable throwable;
-        public final long boardId;
-        public final boolean openOnSuccess;
-
-        private CreationResult(@Nullable FullCard fullCard, @Nullable Throwable throwable, long boardId, boolean openOnSuccess) {
-            this.fullCard = fullCard;
-            this.throwable = throwable;
-            this.boardId = boardId;
-            this.openOnSuccess = openOnSuccess;
-        }
     }
 
     public CompletableFuture<Account> getCurrentAccount() {
@@ -88,10 +38,29 @@ public class NewCardViewModel extends SyncViewModel {
     }
 
     public CompletableFuture<FullCard> createFullCard(long accountId, long boardId, long stackId, String content) {
+        return createFullCard(accountId, boardId, stackId, content, null, false);
+    }
+
+    /**
+     * @param dueDate    optional due date of the new card
+     * @param assignToMe whether the new card should be assigned to the user of the given account
+     */
+    public CompletableFuture<FullCard> createFullCard(long accountId, long boardId, long stackId, String content, @Nullable Instant dueDate, boolean assignToMe) {
         final var result = new CompletableFuture<FullCard>();
 
         supplyAsync(() -> baseRepository.readAccountDirectly(accountId))
-                .thenAcceptAsync(account -> syncRepository.createFullCard(accountId, boardId, stackId, createFullCard(account.getServerDeckVersionAsObject(), content),
+                .thenApplyAsync(account -> {
+                    final var fullCard = createFullCard(account.getServerDeckVersionAsObject(), content);
+                    fullCard.getCard().setDueDate(dueDate);
+                    if (assignToMe) {
+                        final var me = baseRepository.getUserByUidDirectly(accountId, account.getUserName());
+                        if (me != null) {
+                            fullCard.setAssignedUsers(new ArrayList<>(List.of(me)));
+                        }
+                    }
+                    return fullCard;
+                })
+                .thenAcceptAsync(fullCard -> syncRepository.createFullCard(accountId, boardId, stackId, fullCard,
                         new IResponseCallback<>() {
                             @Override
                             public void onResponse(FullCard response, Headers headers) {

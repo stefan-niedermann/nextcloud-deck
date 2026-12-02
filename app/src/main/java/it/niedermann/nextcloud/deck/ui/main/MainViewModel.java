@@ -275,6 +275,17 @@ public class MainViewModel extends BaseViewModel {
         }
     }
 
+    /**
+     * Reverts {@link #archiveCard(FullCard, IResponseCallback)}, e. g. when the user taps "Undo".
+     */
+    public void dearchiveCard(@NonNull FullCard card, @NonNull IResponseCallback<FullCard> callback) {
+        if (syncRepository == null) {
+            callback.onError(getInvalidSyncManagerException());
+        } else {
+            syncRepository.dearchiveCard(card, callback);
+        }
+    }
+
     public void deleteCard(@NonNull Card card, @NonNull IResponseCallback<EmptyResponse> callback) {
         if (syncRepository == null) {
             callback.onError(getInvalidSyncManagerException());

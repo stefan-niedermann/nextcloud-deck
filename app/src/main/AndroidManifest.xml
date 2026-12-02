@@ -99,11 +99,6 @@
             android:parentActivityName="it.niedermann.nextcloud.deck.ui.main.MainActivity" />
 
         <activity
-            android:name=".ui.upcomingcards.UpcomingCardsActivity"
-            android:label="@string/widget_upcoming_title"
-            android:parentActivityName="it.niedermann.nextcloud.deck.ui.main.MainActivity" />
-
-        <activity
             android:name=".ui.card.EditActivity"
             android:label="@string/edit"
             android:parentActivityName="it.niedermann.nextcloud.deck.ui.main.MainActivity"

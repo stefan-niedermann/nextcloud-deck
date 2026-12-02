@@ -11,7 +11,6 @@ import java.util.Collections;
 import java.util.List;
 import java.util.Objects;
 
-import it.niedermann.android.crosstabdnd.DragAndDropModel;
 import it.niedermann.nextcloud.deck.model.Attachment;
 import it.niedermann.nextcloud.deck.model.Card;
 import it.niedermann.nextcloud.deck.model.JoinCardWithDependentCard;
@@ -22,7 +21,7 @@ import it.niedermann.nextcloud.deck.model.User;
 import it.niedermann.nextcloud.deck.model.interfaces.IRemoteEntity;
 import it.niedermann.nextcloud.deck.model.ocs.comment.DeckComment;
 
-public class FullCard implements IRemoteEntity, DragAndDropModel {
+public class FullCard implements IRemoteEntity {
 
     @Ignore
     protected transient boolean isAttachmentsSorted = false;
@@ -197,11 +196,5 @@ public class FullCard implements IRemoteEntity, DragAndDropModel {
         result = 31 * result + (attachments != null ? attachments.hashCode() : 0);
         result = 31 * result + (commentIDs != null ? commentIDs.hashCode() : 0);
         return result;
-    }
-
-    @NonNull
-    @Override
-    public Long getComparableId() {
-        return getLocalId();
     }
 }

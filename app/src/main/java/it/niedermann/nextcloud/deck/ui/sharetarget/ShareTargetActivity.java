@@ -22,14 +22,12 @@ import java.io.File;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
-import java.util.Map;
 
 import it.niedermann.nextcloud.deck.DeckLog;
 import it.niedermann.nextcloud.deck.R;
 import it.niedermann.nextcloud.deck.exceptions.UploadAttachmentFailedException;
 import it.niedermann.nextcloud.deck.model.Account;
 import it.niedermann.nextcloud.deck.model.Attachment;
-import it.niedermann.nextcloud.deck.model.full.FullBoard;
 import it.niedermann.nextcloud.deck.model.full.FullCard;
 import it.niedermann.nextcloud.deck.remote.api.IResponseCallback;
 import it.niedermann.nextcloud.deck.ui.card.SelectCardListener;
@@ -74,7 +72,6 @@ public class ShareTargetActivity extends MainActivity implements SelectCardListe
                 }
             } else {
                 receivedText = receivedIntent.getStringExtra(Intent.EXTRA_TEXT);
-                binding.toolbar.setSubtitle(receivedText);
             }
         } catch (Throwable throwable) {
             showExceptionDialog(throwable, null);
@@ -203,9 +200,18 @@ public class ShareTargetActivity extends MainActivity implements SelectCardListe
                 }).create().show();
     }
 
+    @Nullable
     @Override
-    protected void applyBoard(@NonNull Account account, @NonNull Map<Integer, Long> navigationMap, @Nullable FullBoard currentBoard) {
-        super.applyBoard(account, navigationMap, currentBoard);
-        binding.toolbar.setTitle(R.string.simple_select);
+    public String getSelectionTitle() {
+        return getString(R.string.share_add_to_card);
+    }
+
+    /**
+     * Shows the shared text, so the user knows what is going to be added.
+     */
+    @Nullable
+    @Override
+    public String getSelectionSubtitle() {
+        return isFile ? null : receivedText;
     }
 }

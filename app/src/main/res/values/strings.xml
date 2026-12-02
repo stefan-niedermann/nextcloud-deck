@@ -403,4 +403,38 @@
 
     <string name="restore_warning_message">This will overwrite all data on the server for this account with your local partial copy and restart the Deck Android app.\n\nRequirements:\n- User account exists on server\n- All users boards are shared with, must exist on the server\n- Properly authenticated in Nextcloud Files app\n\nAttachments, Activities and more:\nNot all attachments might be available locally and thus cannot be uploaded to the new server. Activities are generally only created by Deck server. This and other information may be missing after performing the restore.\n\nUsers that must exist on server:\n%1$s</string>
     <string name="restore_backup_failed">Database backup failed. Restore canceled.</string>
+    <!-- Redesign -->
+    <string name="date_yesterday">Yesterday</string>
+    <string name="nav_boards">Boards</string>
+    <string name="nav_more">More</string>
+    <string name="no_boards_hint">Boards collect your cards in lists, e. g. for a project or your household.</string>
+    <string name="no_lists_hint">Lists are the columns of a board, e. g. \"To do\", \"In progress\" and \"Done\".</string>
+    <string name="no_cards_hint">Tap + to add the first card.</string>
+    <string name="no_cards_match_filter">No cards match the filter</string>
+    <string name="board_read_only">You can only read this board.</string>
+    <string name="board_and_list_actions">List and board</string>
+    <string name="account_not_available">This account is not available in the Nextcloud app anymore.</string>
+    <string name="list">List</string>
+    <string name="list_with_title">List \"%1$s\"</string>
+    <string name="board_with_title">Board \"%1$s\"</string>
+    <string name="move_to_list">Move to</string>
+    <string name="move_to_other_board">Move to another boardâ€¦</string>
+    <string name="apply_filter">Apply</string>
+    <string name="new_card_placeholder">What needs to be done?</string>
+    <string name="pick_date">Dateâ€¦</string>
+    <string name="add_with_details">With details</string>
+    <string name="today_empty_title">Nothing urgent</string>
+    <string name="today_empty_text">Cards assigned to you or due soon will show up here.</string>
+    <string name="open_boards">Open boards</string>
+    <string name="card_marked_as_done">\"%1$s\" done</string>
+    <string name="card_archived">\"%1$s\" archived</string>
+    <string name="delete_card_message">The card will be deleted with its comments and attachments.</string>
+    <plurals name="cards_added">
+        <item quantity="one">%d card added</item>
+        <item quantity="other">%d cards added</item>
+    </plurals>
+    <plurals name="cards_need_attention">
+        <item quantity="one">%d card needs your attention</item>
+        <item quantity="other">%d cards need your attention</item>
+    </plurals>
 </resources>
