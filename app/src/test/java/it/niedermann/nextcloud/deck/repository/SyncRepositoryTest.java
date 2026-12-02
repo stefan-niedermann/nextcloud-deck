@@ -36,6 +36,7 @@ import org.junit.Before;
 import org.junit.Rule;
 import org.junit.Test;
 import org.junit.runner.RunWith;
+import org.mockito.ArgumentCaptor;
 import org.robolectric.RobolectricTestRunner;
 
 import java.time.Instant;
@@ -139,8 +140,8 @@ public class SyncRepositoryTest {
 
     /**
      * When {@link SyncRepository#synchronizeBoard(long, ResponseCallback)} is triggered, it should
-     * pass the given {@link ResponseCallback} to the {@link SyncHelper} and trigger a
-     * {@link SyncHelper#doSyncFor(AbstractSyncDataProvider)}.
+     * trigger a {@link SyncHelper#doSyncFor(AbstractSyncDataProvider)} and pass its result to the given
+     * {@link ResponseCallback}.
      * {@link OfflineException} should be caught and passed to the {@link ResponseCallback}
      */
     @Test
@@ -161,8 +162,12 @@ public class SyncRepositoryTest {
 
         syncRepository.synchronizeBoard(1L, responseCallback);
 
-        verify(syncHelper, times(1)).setResponseCallback(responseCallback);
+        final var syncHelperCallback = ArgumentCaptor.forClass(ResponseCallback.class);
+        verify(syncHelper, times(1)).setResponseCallback(syncHelperCallback.capture());
         verify(syncHelper, times(1)).doSyncFor(any(StackDataProvider.class));
+        //noinspection unchecked
+        syncHelperCallback.getValue().onResponse(true, IResponseCallback.EMPTY_HEADERS);
+        verify(responseCallback, times(1)).onResponse(true, IResponseCallback.EMPTY_HEADERS);
 
         doThrow(OfflineException.class).when(syncHelper).doSyncFor(any());
 
@@ -195,8 +200,12 @@ public class SyncRepositoryTest {
 
         syncRepository.synchronizeCard(responseCallback, card);
 
-        verify(syncHelper, times(1)).setResponseCallback(responseCallback);
+        final var syncHelperCallback = ArgumentCaptor.forClass(ResponseCallback.class);
+        verify(syncHelper, times(1)).setResponseCallback(syncHelperCallback.capture());
         verify(syncHelper, times(1)).doSyncFor(any(CardDataProvider.class));
+        //noinspection unchecked
+        syncHelperCallback.getValue().onResponse(true, IResponseCallback.EMPTY_HEADERS);
+        verify(responseCallback, times(1)).onResponse(true, IResponseCallback.EMPTY_HEADERS);
 
         doThrow(OfflineException.class).when(syncHelper).doSyncFor(any());
 
@@ -530,6 +539,45 @@ public class SyncRepositoryTest {
         syncHelper.rootProvider.goingDeeper();
         syncHelper.rootProvider.doneGoingDeeper(syncHelper.callback, true);
         verify(first, times(2)).onResponse(any(), any());
+    }
+
+    /**
+     * A card synchronization (e.g. for a push notification) handles the same cards as a full synchronization which is
+     * running at the same time. It must not run in parallel, but get the result of the full synchronization.
+     */
+    @Test
+    public void testSynchronizeCardWhileAFullSynchronizationIsRunningGetsItsResult() {
+        final var syncManagerSpy = spyWithSuccessfulCapabilities();
+        final var account = new Account(4713L, "Card", "Peter", "example.com");
+        final var syncHelper = new ControllableSyncHelper();
+        when(syncHelperFactory.create(any(), any(), any())).thenReturn(syncHelper);
+        final var fullStack = new FullStack();
+        fullStack.setStack(new Stack("Test", 1L));
+        when(dataBaseAdapter.getFullStackByLocalIdDirectly(anyLong())).thenReturn(fullStack);
+        when(dataBaseAdapter.getBoardByLocalIdDirectly(anyLong())).thenReturn(new Board());
+        final var card = new Card();
+        card.setStackId(5000L);
+        final var fullCallback = spy(new ResponseCallback<Boolean>(account) {
+            @Override
+            public void onResponse(Boolean response, Headers headers) {
+            }
+        });
+        final var cardCallback = spy(new ResponseCallback<Boolean>(account) {
+            @Override
+            public void onResponse(Boolean response, Headers headers) {
+            }
+        });
+
+        syncManagerSpy.synchronize(fullCallback);
+        syncManagerSpy.synchronizeCard(cardCallback, card);
+
+        assertEquals("No down-sync for the card must run in parallel", 1, syncHelper.downSyncs);
+
+        syncHelper.rootProvider.goingDeeper();
+        syncHelper.rootProvider.doneGoingDeeper(syncHelper.callback, true);
+
+        verify(fullCallback, times(1)).onResponse(any(), any());
+        verify(cardCallback, times(1)).onResponse(any(), any());
     }
 
     private SyncRepository spyWithSuccessfulCapabilities() {

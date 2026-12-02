@@ -162,51 +162,29 @@ public class SyncRepository extends BaseRepository {
                         final var syncHelper = syncHelperFactory.create(serverAdapter, dataBaseAdapter, lastSyncDate);
                         final var rootProvider = new BoardDataProvider(synchronization.getProgress$(), false);
 
-                        final var callback = new ResponseCallback<Boolean>(account) {
-                            @Override
-                            public void onResponse(Boolean response, Headers headers) {
-                                // The down-sync has finished
-                                if (!synchronization.finishDownSync()) {
-                                    DeckLog.warn("Down-sync of account", accountId, "reported to be finished more than once. Ignoring.");
-                                    return;
+                        final var callback = synchronization.createDownSyncCallback(account, rootProvider, (downSyncResponse, downSyncHeaders) -> {
+                            syncHelper.setResponseCallback(new ResponseCallback<>(account) {
+                                @Override
+                                public void onResponse(Boolean response, Headers headers) {
+                                    LastSyncUtil.setLastSyncDate(accountId, Instant.now());
+                                    synchronization.deliverResponse(response, headers);
                                 }
-                                syncHelper.setResponseCallback(new ResponseCallback<>(account) {
-                                    @Override
-                                    public void onResponse(Boolean response, Headers headers) {
-                                        LastSyncUtil.setLastSyncDate(accountId, Instant.now());
-                                        synchronization.deliverResponse(response, headers);
-                                    }
 
-                                    @Override
-                                    public void onError(Throwable throwable) {
-                                        super.onError(throwable);
-                                        synchronization.deliverResponse(response, headers);
-                                    }
-                                });
-                                executor.submit(() -> {
-                                    try {
-                                        syncHelper.doUpSyncFor(new BoardDataProvider(synchronization.getProgress$()));
-                                    } catch (Throwable e) {
-                                        DeckLog.logError(e);
-                                        synchronization.deliverError(e);
-                                    }
-                                });
-                            }
-
-                            @Override
-                            public void onError(Throwable throwable) {
-                                super.onError(throwable);
-                                if (rootProvider.isInProgress()) {
-                                    // A single request failed, but the down-sync of all other entities is still
-                                    // running and will end up in onResponse. Delivering the error now would let the
-                                    // caller act on it (e.g. delete the account) while the down-sync is still writing.
-                                    synchronization.onPartialDownSyncError(throwable);
-                                } else {
-                                    // Nothing has been started (e.g. the boards could not be fetched) or is running anymore
-                                    synchronization.deliverError(throwable);
+                                @Override
+                                public void onError(Throwable throwable) {
+                                    super.onError(throwable);
+                                    synchronization.deliverResponse(downSyncResponse, downSyncHeaders);
                                 }
-                            }
-                        };
+                            });
+                            executor.submit(() -> {
+                                try {
+                                    syncHelper.doUpSyncFor(new BoardDataProvider(synchronization.getProgress$()));
+                                } catch (Throwable e) {
+                                    DeckLog.logError(e);
+                                    synchronization.deliverError(e);
+                                }
+                            });
+                        });
 
                         syncHelper.setResponseCallback(callback);
 
@@ -236,33 +214,45 @@ public class SyncRepository extends BaseRepository {
         });
     }
 
+    /**
+     * Synchronizes the stacks of the given board (and everything in them) from the server to the app.
+     * If a full synchronization of the account is running, its result is delivered instead (see {@link FullSynchronization}).
+     */
     @AnyThread
     public void synchronizeBoard(long localBoardId, @NonNull ResponseCallback<Boolean> responseCallback) {
-        executor.submit(() -> {
-            FullBoard board = dataBaseAdapter.getFullBoardByLocalIdDirectly(responseCallback.getAccount().getId(), localBoardId);
+        final var account = responseCallback.getAccount();
+        FullSynchronization.startPartialOrJoin(account.getId(), responseCallback, synchronization -> executor.submit(() -> {
             try {
+                final FullBoard board = dataBaseAdapter.getFullBoardByLocalIdDirectly(account.getId(), localBoardId);
+                final var rootProvider = new StackDataProvider(null, board);
                 syncHelperFactory.create(serverAdapter, dataBaseAdapter, null)
-                        .setResponseCallback(responseCallback)
-                        .doSyncFor(new StackDataProvider(null, board));
-            } catch (OfflineException e) {
-                responseCallback.onError(e);
+                        .setResponseCallback(synchronization.createDownSyncCallback(account, rootProvider, synchronization::deliverResponse))
+                        .doSyncFor(rootProvider);
+            } catch (Throwable e) {
+                synchronization.deliverError(e);
             }
-        });
+        }));
     }
 
+    /**
+     * Synchronizes the cards of the stack of the given card (and everything in them) from the server to the app.
+     * If a full synchronization of the account is running, its result is delivered instead (see {@link FullSynchronization}).
+     */
     @AnyThread
     public void synchronizeCard(@NonNull ResponseCallback<Boolean> responseCallback, @NonNull Card card) {
-        executor.submit(() -> {
-            FullStack stack = dataBaseAdapter.getFullStackByLocalIdDirectly(card.getStackId());
-            Board board = dataBaseAdapter.getBoardByLocalIdDirectly(stack.getStack().getBoardId());
+        final var account = responseCallback.getAccount();
+        FullSynchronization.startPartialOrJoin(account.getId(), responseCallback, synchronization -> executor.submit(() -> {
             try {
+                final FullStack stack = dataBaseAdapter.getFullStackByLocalIdDirectly(card.getStackId());
+                final Board board = dataBaseAdapter.getBoardByLocalIdDirectly(stack.getStack().getBoardId());
+                final var rootProvider = new CardDataProvider(null, board, stack);
                 syncHelperFactory.create(serverAdapter, dataBaseAdapter, null)
-                        .setResponseCallback(responseCallback)
-                        .doSyncFor(new CardDataProvider(null, board, stack));
-            } catch (OfflineException e) {
-                responseCallback.onError(e);
+                        .setResponseCallback(synchronization.createDownSyncCallback(account, rootProvider, synchronization::deliverResponse))
+                        .doSyncFor(rootProvider);
+            } catch (Throwable e) {
+                synchronization.deliverError(e);
             }
-        });
+        }));
     }
 
 //    private <T extends AbstractRemoteEntity> T applyUpdatesFromRemote(T localEntity, T remoteEntity, Long accountId) {
