@@ -209,6 +209,8 @@ public class ImportAccountActivity extends AppCompatActivity {
                                                                                     super.onError(throwable);
                                                                                     setStatusText(throwable.getMessage());
                                                                                     runOnUiThreadIfActivityStarted(() -> ExceptionDialogFragment.newInstance(throwable, createdAccount).show(getSupportFragmentManager(), ExceptionDialogFragment.class.getSimpleName()));
+                                                                                    // Safe: synchronize() reports an error only once, and only when its
+                                                                                    // down-sync does not write into this account anymore.
                                                                                     rollbackAccountCreation(createdAccount.getId());
                                                                                 }
                                                                             });

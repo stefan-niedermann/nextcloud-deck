@@ -3,6 +3,7 @@ package it.niedermann.nextcloud.deck.repository;
 import static org.junit.Assert.assertEquals;
 import static org.junit.Assert.assertFalse;
 import static org.junit.Assert.assertNull;
+import static org.junit.Assert.assertSame;
 import static org.junit.Assert.assertTrue;
 import static org.junit.Assert.fail;
 import static org.mockito.ArgumentMatchers.any;
@@ -13,6 +14,7 @@ import static org.mockito.Mockito.doAnswer;
 import static org.mockito.Mockito.doNothing;
 import static org.mockito.Mockito.doThrow;
 import static org.mockito.Mockito.mock;
+import static org.mockito.Mockito.never;
 import static org.mockito.Mockito.reset;
 import static org.mockito.Mockito.spy;
 import static org.mockito.Mockito.times;
@@ -451,6 +453,127 @@ public class SyncRepositoryTest {
         syncManagerSpy.synchronize(finalCallback);
 
         verify(finalCallback, times(1)).onError(any());
+    }
+
+    /**
+     * The account import deletes the account when {@link SyncRepository#synchronize(ResponseCallback)} reports an error.
+     * A single failed request (e.g. HTTP 429 for the comments of one card) must therefore not be reported while the
+     * down-sync of all other entities is still running and writing into this account, otherwise the next insert fails
+     * with a FOREIGN KEY constraint violation (see #1724).
+     */
+    @Test
+    public void testSynchronizeReportsPartialErrorsOnlyAfterTheDownSyncHasFinished() {
+        final var syncManagerSpy = spyWithSuccessfulCapabilities();
+        final var account = new Account(4711L, "Partial", "Peter", "example.com");
+        final var syncHelper = new ControllableSyncHelper();
+        when(syncHelperFactory.create(any(), any(), any())).thenReturn(syncHelper);
+        final var finalCallback = spy(new ResponseCallback<Boolean>(account) {
+            @Override
+            public void onResponse(Boolean response, Headers headers) {
+            }
+        });
+
+        syncManagerSpy.synchronize(finalCallback);
+
+        // The boards have been fetched, the down-sync of their content is running
+        syncHelper.rootProvider.goingDeeper();
+        // One request fails, all other ones are still running
+        syncHelper.callback.onError(new RuntimeException("HTTP 429"));
+
+        verify(finalCallback, never()).onError(any());
+        verify(finalCallback, never()).onResponse(any(), any());
+
+        // The down-sync of all other entities finishes
+        syncHelper.rootProvider.doneGoingDeeper(syncHelper.callback, true);
+
+        verify(finalCallback, times(1)).onError(any());
+        verify(finalCallback, never()).onResponse(any(), any());
+    }
+
+    /**
+     * Two full synchronizations of the same account interleave their check-then-insert sequences, which leads to
+     * UNIQUE and FOREIGN KEY constraint violations. Asking for a second one while one is running must therefore
+     * attach to the running one.
+     */
+    @Test
+    public void testSynchronizeDoesNotRunTwoFullSynchronizationsOfTheSameAccountAtOnce() {
+        final var syncManagerSpy = spyWithSuccessfulCapabilities();
+        final var account = new Account(4712L, "Concurrent", "Peter", "example.com");
+        final var syncHelper = new ControllableSyncHelper();
+        when(syncHelperFactory.create(any(), any(), any())).thenReturn(syncHelper);
+        final var first = spy(new ResponseCallback<Boolean>(account) {
+            @Override
+            public void onResponse(Boolean response, Headers headers) {
+            }
+        });
+        final var second = spy(new ResponseCallback<Boolean>(account) {
+            @Override
+            public void onResponse(Boolean response, Headers headers) {
+            }
+        });
+
+        final var progressOfFirst = syncManagerSpy.synchronize(first);
+        final var progressOfSecond = syncManagerSpy.synchronize(second);
+
+        assertSame(progressOfFirst, progressOfSecond);
+        assertEquals(1, syncHelper.downSyncs);
+
+        syncHelper.rootProvider.goingDeeper();
+        syncHelper.rootProvider.doneGoingDeeper(syncHelper.callback, true);
+
+        verify(first, times(1)).onResponse(any(), any());
+        verify(second, times(1)).onResponse(any(), any());
+
+        // Once it has finished, a new one can be started
+        syncManagerSpy.synchronize(first);
+        assertEquals(2, syncHelper.downSyncs);
+        syncHelper.rootProvider.goingDeeper();
+        syncHelper.rootProvider.doneGoingDeeper(syncHelper.callback, true);
+        verify(first, times(2)).onResponse(any(), any());
+    }
+
+    private SyncRepository spyWithSuccessfulCapabilities() {
+        final var syncManagerSpy = spy(syncRepository);
+        LastSyncUtil.init(ApplicationProvider.getApplicationContext());
+        final var capabilities = new Capabilities();
+        capabilities.setDeckVersion(Version.minimumSupported());
+        doAnswer((invocation -> {
+            //noinspection unchecked
+            ((IResponseCallback<Capabilities>) invocation.getArgument(0)).onResponse(capabilities, IResponseCallback.EMPTY_HEADERS);
+            return null;
+        })).when(syncManagerSpy).refreshCapabilities(any());
+        return syncManagerSpy;
+    }
+
+    /**
+     * A {@link SyncHelper} which remembers the root provider of the down-sync, so a test can decide when (and how) it
+     * finishes. The up-sync responds directly.
+     */
+    private class ControllableSyncHelper extends SyncHelper {
+        private ResponseCallback<Boolean> callback;
+        private AbstractSyncDataProvider<?> rootProvider;
+        private int downSyncs = 0;
+
+        private ControllableSyncHelper() {
+            super(serverAdapter, dataBaseAdapter, Instant.now());
+        }
+
+        @Override
+        public SyncHelper setResponseCallback(@NonNull ResponseCallback<Boolean> callback) {
+            this.callback = callback;
+            return this;
+        }
+
+        @Override
+        public <T extends IRemoteEntity> void doSyncFor(@NonNull AbstractSyncDataProvider<T> provider, boolean parallel) {
+            downSyncs++;
+            rootProvider = provider;
+        }
+
+        @Override
+        public <T extends IRemoteEntity> void doUpSyncFor(@NonNull AbstractSyncDataProvider<T> provider) {
+            callback.onResponse(true, IResponseCallback.EMPTY_HEADERS);
+        }
     }
 
     /**

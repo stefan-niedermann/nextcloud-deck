@@ -134,83 +134,106 @@ public class SyncRepository extends BaseRepository {
         executor.submit(() -> serverAdapter.getBoards(callback));
     }
 
+    /**
+     * Synchronizes everything of the account of the given {@param responseCallback}: first from the server to the app
+     * (down-sync), then the local changes from the app to the server (up-sync).
+     * <p>
+     * The {@param responseCallback} receives exactly one result. A failed request does not stop the down-sync of all
+     * other entities, so its error is delivered when the down-sync has finished, not earlier.
+     * If a full synchronization of the same account is already running, no second one is started: the
+     * {@param responseCallback} receives the result of the running one. See {@link FullSynchronization} for why.
+     */
     @AnyThread
     public LiveData<Pair<Integer, Integer>> synchronize(@NonNull ResponseCallback<Boolean> responseCallback) {
-        final var progress$ = new MutableLiveData<Pair<Integer, Integer>>();
-        final var callbackAccount = responseCallback.getAccount();
-        final long callbackAccountId = callbackAccount.getId();
+        final var account = responseCallback.getAccount();
+        return FullSynchronization
+                .startOrJoin(account.getId(), responseCallback, synchronization -> executor.submit(() -> synchronize(account, synchronization)))
+                .getProgress$();
+    }
 
-        executor.submit(() -> {
-            refreshCapabilities(new ResponseCallback<>(responseCallback.getAccount()) {
-                @Override
-                public void onResponse(Capabilities response, Headers headers) {
-                    if (response != null && !response.isMaintenanceEnabled()) {
-                        if (response.getDeckVersion().isSupported()) {
-                            final var lastSyncDate = LastSyncUtil.getLastSyncDate(callbackAccountId);
-                            final var syncHelper = syncHelperFactory.create(serverAdapter, dataBaseAdapter, lastSyncDate);
+    private void synchronize(@NonNull Account account, @NonNull FullSynchronization synchronization) {
+        final long accountId = account.getId();
+        refreshCapabilities(new ResponseCallback<>(account) {
+            @Override
+            public void onResponse(Capabilities response, Headers headers) {
+                if (response != null && !response.isMaintenanceEnabled()) {
+                    if (response.getDeckVersion().isSupported()) {
+                        final var lastSyncDate = LastSyncUtil.getLastSyncDate(accountId);
+                        final var syncHelper = syncHelperFactory.create(serverAdapter, dataBaseAdapter, lastSyncDate);
+                        final var rootProvider = new BoardDataProvider(synchronization.getProgress$(), false);
 
-                            final var callback = new ResponseCallback<Boolean>(callbackAccount) {
-                                @Override
-                                public void onResponse(Boolean response, Headers headers) {
-                                    syncHelper.setResponseCallback(new ResponseCallback<>(account) {
-                                        @Override
-                                        public void onResponse(Boolean response, Headers headers) {
-                                            LastSyncUtil.setLastSyncDate(callbackAccountId, Instant.now());
-                                            responseCallback.onResponse(response, headers);
-                                        }
-
-                                        @Override
-                                        public void onError(Throwable throwable) {
-                                            super.onError(throwable);
-                                            responseCallback.onResponse(response, headers);
-                                        }
-                                    });
-                                    executor.submit(() -> {
-                                        try {
-                                            syncHelper.doUpSyncFor(new BoardDataProvider(progress$));
-                                        } catch (Throwable e) {
-                                            DeckLog.logError(e);
-                                            responseCallback.onError(e);
-                                        }
-                                    });
-
+                        final var callback = new ResponseCallback<Boolean>(account) {
+                            @Override
+                            public void onResponse(Boolean response, Headers headers) {
+                                // The down-sync has finished
+                                if (!synchronization.finishDownSync()) {
+                                    DeckLog.warn("Down-sync of account", accountId, "reported to be finished more than once. Ignoring.");
+                                    return;
                                 }
+                                syncHelper.setResponseCallback(new ResponseCallback<>(account) {
+                                    @Override
+                                    public void onResponse(Boolean response, Headers headers) {
+                                        LastSyncUtil.setLastSyncDate(accountId, Instant.now());
+                                        synchronization.deliverResponse(response, headers);
+                                    }
 
-                                @Override
-                                public void onError(Throwable throwable) {
-                                    super.onError(throwable);
-                                    responseCallback.onError(throwable);
-                                }
-                            };
-
-                            syncHelper.setResponseCallback(callback);
-
-                            try {
-                                syncHelper.doSyncFor(new BoardDataProvider(progress$, false), false);
-                            } catch (Throwable e) {
-                                DeckLog.logError(e);
-                                responseCallback.onError(e);
+                                    @Override
+                                    public void onError(Throwable throwable) {
+                                        super.onError(throwable);
+                                        synchronization.deliverResponse(response, headers);
+                                    }
+                                });
+                                executor.submit(() -> {
+                                    try {
+                                        syncHelper.doUpSyncFor(new BoardDataProvider(synchronization.getProgress$()));
+                                    } catch (Throwable e) {
+                                        DeckLog.logError(e);
+                                        synchronization.deliverError(e);
+                                    }
+                                });
                             }
-                        } else {
-                            DeckLog.warn("No sync. Server version not supported:", response.getDeckVersion().getOriginalVersion());
-                            responseCallback.onResponse(Boolean.FALSE, headers);
+
+                            @Override
+                            public void onError(Throwable throwable) {
+                                super.onError(throwable);
+                                if (rootProvider.isInProgress()) {
+                                    // A single request failed, but the down-sync of all other entities is still
+                                    // running and will end up in onResponse. Delivering the error now would let the
+                                    // caller act on it (e.g. delete the account) while the down-sync is still writing.
+                                    synchronization.onPartialDownSyncError(throwable);
+                                } else {
+                                    // Nothing has been started (e.g. the boards could not be fetched) or is running anymore
+                                    synchronization.deliverError(throwable);
+                                }
+                            }
+                        };
+
+                        syncHelper.setResponseCallback(callback);
+
+                        try {
+                            syncHelper.doSyncFor(rootProvider, false);
+                        } catch (Throwable e) {
+                            DeckLog.logError(e);
+                            synchronization.deliverError(e);
                         }
                     } else {
-                        responseCallback.onResponse(Boolean.FALSE, headers);
-                        if (response != null) {
-                            DeckLog.warn("No sync. Status maintenance mode:", response.isMaintenanceEnabled());
-                        }
+                        DeckLog.warn("No sync. Server version not supported:", response.getDeckVersion().getOriginalVersion());
+                        synchronization.deliverResponse(Boolean.FALSE, headers);
+                    }
+                } else {
+                    synchronization.deliverResponse(Boolean.FALSE, headers);
+                    if (response != null) {
+                        DeckLog.warn("No sync. Status maintenance mode:", response.isMaintenanceEnabled());
                     }
                 }
+            }
 
-                @SuppressLint("MissingSuperCall")
-                @Override
-                public void onError(Throwable throwable) {
-                    responseCallback.onError(throwable);
-                }
-            });
+            @SuppressLint("MissingSuperCall")
+            @Override
+            public void onError(Throwable throwable) {
+                synchronization.deliverError(throwable);
+            }
         });
-        return progress$;
     }
 
     @AnyThread

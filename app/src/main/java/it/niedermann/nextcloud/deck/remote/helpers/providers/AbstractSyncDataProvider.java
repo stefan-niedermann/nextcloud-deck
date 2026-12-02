@@ -154,6 +154,16 @@ public abstract class AbstractSyncDataProvider<T extends IRemoteEntity> {
         }
     }
 
+    /**
+     * @return {@code true} while this provider is still handling the response of its own request or is waiting for at
+     * least one of its children to finish. A provider which failed or has not received its response yet is not in progress.
+     */
+    public boolean isInProgress() {
+        synchronized (childrenLock) {
+            return stillGoingDeeper || !children.isEmpty();
+        }
+    }
+
     public abstract List<T> getAllChangedFromDB(DataBaseAdapter dataBaseAdapter, long accountId, Instant lastSync);
 
     public void goDeeperForUpSync(SyncHelper syncHelper, ServerAdapter serverAdapter, DataBaseAdapter dataBaseAdapter, ResponseCallback<Boolean> callback) {
