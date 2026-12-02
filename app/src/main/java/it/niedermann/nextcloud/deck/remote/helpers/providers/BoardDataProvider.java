@@ -41,7 +41,8 @@ public class BoardDataProvider extends AbstractSyncDataProvider<FullBoard> {
     private boolean isParallel = true;
     private MutableLiveData<Pair<Integer, Integer>> progress = null;
 
-    private ResponseCallback<Boolean> stepByStepCallback;
+    // Set by the thread handling the boards, read by the threads of the children
+    private volatile ResponseCallback<Boolean> stepByStepCallback;
 
     public BoardDataProvider() {
         super(null);
@@ -234,15 +235,8 @@ public class BoardDataProvider extends AbstractSyncDataProvider<FullBoard> {
     }
 
     @Override
-    public void childDone(AbstractSyncDataProvider<?> child, ResponseCallback<Boolean> responseCallback, boolean syncChangedSomething) {
-        removeChild(child);
-        if (!stillGoingDeeper && children.isEmpty()) {
-            if (parent != null) {
-                parent.childDone(this, responseCallback, syncChangedSomething);
-            } else {
-                responseCallback.onResponse(syncChangedSomething, IResponseCallback.EMPTY_HEADERS);
-            }
-        } else if (!isParallel && children.isEmpty()) {
+    protected void onAllChildrenDoneWhileGoingDeeper(ResponseCallback<Boolean> responseCallback, boolean syncChangedSomething) {
+        if (!isParallel) {
             stepByStepCallback.onResponse(syncChangedSomething, IResponseCallback.EMPTY_HEADERS);
         }
     }
