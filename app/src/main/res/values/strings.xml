@@ -450,4 +450,5 @@
     <string name="no_dependent_cards">This card does not depend on other cards.</string>
     <string name="search_or_create_tag">Search or create a tag</string>
     <string name="create_tag">Create \"%1$s\"</string>
+    <string name="drop_on_list_to_move">Drop on a list to move the card there</string>
 </resources>

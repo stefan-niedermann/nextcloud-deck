@@ -44,9 +44,9 @@
     <!-- Widgets                                 -->
     <!-- ======================================= -->
 
-    <color name="widget_outer_background">#eef9f9f9</color>
-    <color name="widget_background">#ddffffff</color>
-    <color name="widget_foreground">#222222</color>
+    <color name="widget_outer_background">#F2F7F6F3</color>
+    <color name="widget_background">#FFFFFFFF</color>
+    <color name="widget_foreground">#16181B</color>
 
     <!-- ======================================= -->
     <!-- Static colors                           -->

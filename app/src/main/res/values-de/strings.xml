@@ -421,4 +421,5 @@
     <string name="no_dependent_cards">Diese Karte hÃ¤ngt von keiner anderen Karte ab.</string>
     <string name="search_or_create_tag">Schlagwort suchen oder anlegen</string>
     <string name="create_tag">â€ž%1$sâ€œ anlegen</string>
+    <string name="drop_on_list_to_move">Auf eine Liste ziehen, um die Karte dorthin zu verschieben</string>
 </resources>

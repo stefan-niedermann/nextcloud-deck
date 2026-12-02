@@ -20,7 +20,8 @@
             android:layout_height="wrap_content"
             android:minHeight="?attr/actionBarSize"
             app:navigationContentDescription="@string/save_and_close"
-            app:navigationIcon="@drawable/sym_arrow_back" />
+            app:navigationIcon="@drawable/sym_arrow_back"
+            app:navigationIconTint="?attr/colorOnSurface" />
 
         <!-- The title reads like the heading of a note: large, without a frame -->
         <EditText

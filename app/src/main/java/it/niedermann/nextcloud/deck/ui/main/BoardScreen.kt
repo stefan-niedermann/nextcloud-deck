@@ -2,6 +2,19 @@ package it.niedermann.nextcloud.deck.ui.main
 
 import android.content.Intent
 import android.net.Uri
+import androidx.compose.animation.AnimatedVisibility
+import androidx.compose.animation.animateColorAsState
+import androidx.compose.foundation.border
+import androidx.compose.runtime.DisposableEffect
+import androidx.compose.runtime.Stable
+import androidx.compose.runtime.mutableStateMapOf
+import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.geometry.Rect
+import androidx.compose.ui.input.pointer.PointerEventPass
+import androidx.compose.ui.input.pointer.pointerInput
+import androidx.compose.ui.layout.LayoutCoordinates
+import androidx.compose.ui.layout.boundsInRoot
+import androidx.compose.ui.layout.onGloballyPositioned
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
@@ -350,20 +363,57 @@ private fun StackPager(
         chipsState.animateScrollToItem(pagerState.currentPage.coerceAtMost((stacks.size - 1).coerceAtLeast(0)))
     }
 
-    Column(Modifier.fillMaxSize()) {
+    val targets = remember { CardDropTargets() }
+    var rootCoordinates by remember { mutableStateOf<LayoutCoordinates?>(null) }
+
+    Column(
+        Modifier
+            .fillMaxSize()
+            .onGloballyPositioned { rootCoordinates = it }
+            // Observes the finger while a card is dragged, without consuming anything
+            .pointerInput(Unit) {
+                awaitPointerEventScope {
+                    while (true) {
+                        val event = awaitPointerEvent(PointerEventPass.Initial)
+                        val change = event.changes.firstOrNull() ?: continue
+                        targets.pointer = rootCoordinates?.takeIf { it.isAttached }?.localToRoot(change.position)
+                    }
+                }
+            },
+    ) {
+        AnimatedVisibility(targets.dragging && stacks.size > 1) {
+            Text(
+                stringResource(R.string.drop_on_list_to_move),
+                style = MaterialTheme.typography.labelMedium,
+                color = MaterialTheme.colorScheme.primary,
+                modifier = Modifier.padding(start = 20.dp, end = 20.dp, top = 4.dp),
+            )
+        }
         LazyRow(
             state = chipsState,
             contentPadding = PaddingValues(horizontal = 16.dp, vertical = 8.dp),
             horizontalArrangement = Arrangement.spacedBy(8.dp),
         ) {
             items(stacks.size, key = { stacks[it].localId }) { index ->
-                SelectChip(
-                    text = stacks[index].title,
-                    selected = pagerState.currentPage == index,
-                    onClick = { scope.launch { pagerState.animateScrollToPage(index) } },
-                )
+                val stack = stacks[index]
+                DisposableEffect(stack.localId) { onDispose { targets.chips.remove(stack.localId) } }
+                val chipModifier = Modifier.onGloballyPositioned { targets.chips[stack.localId] = it.boundsInRoot() }
+                if (targets.dragging && pagerState.currentPage != index) {
+                    DropTargetChip(
+                        stack.title,
+                        hovered = targets.hovered(excluding = stacks.getOrNull(pagerState.currentPage)?.localId) == stack.localId,
+                        modifier = chipModifier,
+                    )
+                } else {
+                    SelectChip(
+                        text = stack.title,
+                        selected = pagerState.currentPage == index,
+                        onClick = { scope.launch { pagerState.animateScrollToPage(index) } },
+                        modifier = chipModifier,
+                    )
+                }
             }
-            if (state.canEdit && !activity.isSelectionMode) {
+            if (state.canEdit && !activity.isSelectionMode && !targets.dragging) {
                 item(key = "add") {
                     SelectChip(stringResource(R.string.list), selected = false, icon = R.drawable.sym_add, onClick = { activity.addList(state.account, board) })
                 }
@@ -374,11 +424,60 @@ private fun StackPager(
             modifier = Modifier.fillMaxSize(),
             beyondViewportPageCount = 1,
             key = { stacks.getOrNull(it)?.localId ?: it },
+            // Swiping to another list while a card is dragged would lose the card
+            userScrollEnabled = !targets.dragging,
         ) { page ->
             stacks.getOrNull(page)?.let { stack ->
-                StackPage(activity, state, stack, filter, bottomPadding, onCardActions)
+                StackPage(activity, state, stack, filter, bottomPadding, targets, onCardActions)
             }
         }
+    }
+}
+
+/**
+ * Tracks a card while it is dragged, so it can be dropped onto the chip of another list.
+ */
+@Stable
+internal class CardDropTargets {
+    var dragging by mutableStateOf(false)
+
+    /** Position of the finger in root coordinates */
+    var pointer by mutableStateOf<Offset?>(null)
+
+    /** Bounds of the list chips in root coordinates, by local list id */
+    val chips = mutableStateMapOf<Long, Rect>()
+
+    /**
+     * @return the local id of the list whose chip is under the finger, unless it is [excluding]
+     */
+    fun hovered(excluding: Long?): Long? {
+        val position = pointer ?: return null
+        if (!dragging) return null
+        return chips.entries.firstOrNull { it.key != excluding && it.value.contains(position) }?.key
+    }
+}
+
+/**
+ * A list chip while a card is dragged: the card can be dropped here, the chip under the finger is filled.
+ */
+@Composable
+private fun DropTargetChip(text: String, hovered: Boolean, modifier: Modifier = Modifier) {
+    val background by animateColorAsState(
+        if (hovered) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.primaryContainer,
+        label = "dropTarget"
+    )
+    val content = if (hovered) MaterialTheme.colorScheme.onPrimary else MaterialTheme.colorScheme.onPrimaryContainer
+    Row(
+        modifier
+            .clip(RoundedCornerShape(50))
+            .background(background)
+            .border(1.dp, MaterialTheme.colorScheme.primary, RoundedCornerShape(50))
+            .padding(horizontal = 14.dp, vertical = 8.dp),
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        Ico(R.drawable.sym_drive_file_move, tint = content, size = 16.dp)
+        Spacer(Modifier.width(6.dp))
+        Text(text, style = MaterialTheme.typography.labelLarge, color = content, maxLines = 1, overflow = TextOverflow.Ellipsis)
     }
 }
 
@@ -392,6 +491,7 @@ private fun StackPage(
     stack: Stack,
     filter: FilterInformation?,
     bottomPadding: Dp,
+    targets: CardDropTargets,
     onCardActions: (FullCard) -> Unit,
 ) {
     val board = state.board ?: return
@@ -466,11 +566,18 @@ private fun StackPage(
                         onDragStarted = {
                             dragging = true
                             moved = false
+                            targets.dragging = true
                             haptics.performHapticFeedback(HapticFeedbackType.LongPress)
                         },
                         onDragStopped = {
+                            val targetStack = targets.hovered(excluding = stack.localId)
+                            targets.dragging = false
                             dragging = false
-                            if (moved) {
+                            if (targetStack != null) {
+                                // Dropped onto the chip of another list
+                                haptics.performHapticFeedback(HapticFeedbackType.Confirm)
+                                activity.moveCardToStack(account, board.localId, fullCard, targetStack)
+                            } else if (moved) {
                                 val newIndex = items.indexOfFirst { it.localId == fullCard.localId }
                                 if (newIndex >= 0) activity.reorderCard(fullCard, stack.localId, newIndex)
                             } else {
