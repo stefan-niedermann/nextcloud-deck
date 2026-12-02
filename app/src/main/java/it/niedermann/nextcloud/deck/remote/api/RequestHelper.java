@@ -40,7 +40,11 @@ public class RequestHelper {
                             @NonNull final ResponseCallback<T> callback) {
 
         if (!connectivityUtil.hasInternetConnection()) {
-            throw new OfflineException();
+            // Report it like every other failed request (see ServerCommunicationErrorHandler). Thrown, it escapes from
+            // wherever the request has been started, e.g. from the middle of a sync running on a response thread of
+            // another request, where nobody catches it and the app crashes.
+            callback.onError(new OfflineException());
+            return;
         }
 
         if (this.apiProvider.getDeckAPI() == null) {
