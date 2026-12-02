@@ -45,6 +45,8 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.toArgb
+import androidx.compose.ui.input.nestedscroll.nestedScroll
+import androidx.compose.ui.platform.rememberNestedScrollInteropConnection
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextDecoration
@@ -114,10 +116,17 @@ fun CardDetailsScreen(viewModel: EditCardViewModel, fragmentManager: FragmentMan
     Column(
         Modifier
             .fillMaxSize()
+            // Lets the header of the activity scroll away together with the details
+            .nestedScroll(rememberNestedScrollInteropConnection())
             .verticalScroll(rememberScrollState())
             .padding(horizontal = 16.dp, vertical = 8.dp),
     ) {
-        Description(viewModel, canEdit)
+        Description(viewModel, canEdit, revision)
+
+        Checklist(card.description, canEdit) {
+            card.description = it
+            changed()
+        }
 
         Spacer(Modifier.height(12.dp))
         AppCard(padding = PaddingValues(vertical = 4.dp)) {
@@ -385,7 +394,7 @@ private fun DateRow(
  * The description as Markdown. The existing editor and viewer are used, which support mentions, links and checkboxes.
  */
 @Composable
-private fun Description(viewModel: EditCardViewModel, canEdit: Boolean) {
+private fun Description(viewModel: EditCardViewModel, canEdit: Boolean, revision: Int) {
     val context = LocalContext.current
     val card = viewModel.fullCard?.card ?: return
     val preview by remember { viewModel.descriptionMode }.observeAsState()
@@ -394,17 +403,18 @@ private fun Description(viewModel: EditCardViewModel, canEdit: Boolean) {
     val textColor = MaterialTheme.colorScheme.onSurface.toArgb()
     val hintColor = MaterialTheme.colorScheme.onSurfaceVariant.toArgb()
     val accent = MaterialTheme.colorScheme.primary.toArgb()
-    val showViewer = !canEdit || (preview == true && !card.description.isNullOrBlank())
+    val prose = TaskMarkdown.prose(card.description)
+    val showViewer = !canEdit || (preview == true && prose.isNotBlank())
     // E. g. an attachment has been inserted into the description from the attachments tab
     val external by remember { viewModel.descriptionChangedFromExternal() }.observeAsState()
     var editor by remember { mutableStateOf<MarkdownEditorImpl?>(null) }
     androidx.compose.runtime.LaunchedEffect(external) {
-        external?.let { editor?.setMarkdownString(it) }
+        external?.let { editor?.setMarkdownString(TaskMarkdown.prose(it)) }
     }
 
     Row(verticalAlignment = Alignment.CenterVertically) {
         SectionHeader(stringResource(R.string.label_description), Modifier.weight(1f).padding(start = 4.dp))
-        if (canEdit && !card.description.isNullOrBlank()) {
+        if (canEdit && prose.isNotBlank()) {
             TextButton(onClick = { viewModel.toggleDescriptionPreviewMode() }) {
                 Ico(if (showViewer) R.drawable.sym_edit else R.drawable.sym_visibility, size = 18.dp)
                 Spacer(Modifier.width(6.dp))
@@ -419,16 +429,19 @@ private fun Description(viewModel: EditCardViewModel, canEdit: Boolean) {
                 factory = { ctx ->
                     MarkdownViewerImpl(ctx).apply {
                         setTextColor(textColor)
+                        setLinkTextColor(accent)
                         setTextSize(TypedValue.COMPLEX_UNIT_SP, 16f)
-                        setPadding(36, 28, 36, 28)
-                        // Toggling a checkbox changes the description
-                        setMarkdownStringChangedListener { card.description = it?.toString() ?: "" }
+                        // More air between the lines than the default, it is read like a note
+                        setLineSpacing(0f, 1.2f)
+                        setPadding(40, 32, 40, 32)
+                        setMarkdownStringChangedListener { card.description = TaskMarkdown.replaceProse(card.description, it?.toString() ?: "") }
                     }
                 },
                 update = { viewer ->
                     external.let { }
+                    revision.let { }
                     viewer.setCurrentSingleSignOnAccount(ssoAccount, boardColor ?: accent)
-                    viewer.setMarkdownString(card.description.orEmpty())
+                    viewer.setMarkdownString(TaskMarkdown.prose(card.description))
                 },
                 modifier = Modifier.fillMaxWidth(),
             )
@@ -440,11 +453,13 @@ private fun Description(viewModel: EditCardViewModel, canEdit: Boolean) {
                         setTextColor(textColor)
                         setHintTextColor(hintColor)
                         setTextSize(TypedValue.COMPLEX_UNIT_SP, 16f)
-                        setPadding(36, 28, 36, 28)
+                        setLineSpacing(0f, 1.2f)
+                        setPadding(40, 32, 40, 32)
                         hint = ctx.getString(R.string.add_description)
                         minLines = 3
-                        setMarkdownString(card.description.orEmpty())
-                        setMarkdownStringChangedListener { card.description = it?.toString() ?: "" }
+                        setMarkdownString(TaskMarkdown.prose(card.description))
+                        // The editor only holds the text, the tasks are kept in the description behind it
+                        setMarkdownStringChangedListener { card.description = TaskMarkdown.replaceProse(card.description, it?.toString() ?: "") }
                         editor = this
                     }
                 },

@@ -158,18 +158,19 @@
                 </EditText>
             </com.google.android.material.textfield.TextInputLayout>
 
-            <com.google.android.material.floatingactionbutton.FloatingActionButton
+            <com.google.android.material.button.MaterialButton
                 android:id="@+id/fab"
-                style="?attr/floatingActionButtonSmallPrimaryStyle"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
+                style="@style/Widget.Material3.Button.IconButton.Filled"
+                android:layout_width="48dp"
+                android:layout_height="48dp"
                 android:layout_marginStart="@dimen/spacer_1x"
-                android:layout_marginBottom="2dp"
                 android:contentDescription="@string/add_comment"
-                app:elevation="0dp"
-                app:fabCustomSize="44dp"
-                app:shapeAppearanceOverlay="@style/ShapeAppearance.Deck.Circle"
-                app:srcCompat="@drawable/sym_send" />
+                android:insetLeft="0dp"
+                android:insetTop="0dp"
+                android:insetRight="0dp"
+                android:insetBottom="0dp"
+                app:icon="@drawable/sym_send"
+                app:iconSize="22dp" />
         </LinearLayout>
     </LinearLayout>
 </RelativeLayout>

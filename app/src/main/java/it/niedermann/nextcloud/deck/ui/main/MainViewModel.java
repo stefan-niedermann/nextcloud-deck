@@ -240,7 +240,26 @@ public class MainViewModel extends BaseViewModel {
 
     public LiveData<Account> getCurrentAccount$() {
         return new ReactiveLiveData<>(baseRepository.getCurrentAccountId$())
+                .filter(accountId -> accountId != null && accountId >= 0)
                 .flatMap(baseRepository::readAccount);
+    }
+
+    /**
+     * The current account, observed only once accounts exist. Observing the current account ID while the first account
+     * is being imported would remove the ID the import has just stored.
+     * If no current account is stored (anymore), an existing account becomes the current one.
+     */
+    public LiveData<Account> getCurrentAccountIfAvailable$() {
+        return new ReactiveLiveData<>(hasAccounts())
+                .distinctUntilChanged()
+                .flatMap(hasAccounts -> {
+                    if (!Boolean.TRUE.equals(hasAccounts)) {
+                        return new MutableLiveData<Account>(null);
+                    }
+                    // Stores a neighbour as current account in case no valid one is stored
+                    baseRepository.getCurrentAccountId().exceptionally(throwable -> null);
+                    return getCurrentAccount$();
+                });
     }
 
     public LiveData<Pair<List<FullBoard>, Boolean>> getBoards(long accountId) {

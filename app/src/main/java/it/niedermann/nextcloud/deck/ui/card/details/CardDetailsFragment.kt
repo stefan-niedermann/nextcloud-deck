@@ -15,6 +15,7 @@ import it.niedermann.nextcloud.deck.model.Account
 import it.niedermann.nextcloud.deck.ui.card.EditActivity
 import it.niedermann.nextcloud.deck.ui.card.EditCardViewModel
 import it.niedermann.nextcloud.deck.ui.compose.theme.DeckTheme
+import it.niedermann.nextcloud.deck.ui.main.ContentWidth
 
 /**
  * The "Details" tab of a card, see [CardDetailsScreen].
@@ -42,7 +43,8 @@ class CardDetailsFragment : Fragment() {
             setViewCompositionStrategy(ViewCompositionStrategy.DisposeOnViewTreeLifecycleDestroyed)
             setContent {
                 DeckTheme {
-                    CardDetailsScreen(viewModel, childFragmentManager)
+                    // The pager of the activity already keeps clear of the system bars
+                    ContentWidth(applyInsets = false) { CardDetailsScreen(viewModel, childFragmentManager) }
                 }
             }
         }

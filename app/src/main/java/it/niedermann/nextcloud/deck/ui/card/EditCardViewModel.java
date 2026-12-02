@@ -70,9 +70,10 @@ public class EditCardViewModel extends BaseViewModel {
 
     /**
      * The result {@link LiveData} will emit <code>true</code> if the preview mode is enabled and <code>false</code> if the edit mode is enabled.
+     * The rendered description is shown by default, editing it is one tap away.
      */
     public LiveData<Boolean> getDescriptionMode() {
-        return new ReactiveLiveData<>(new SharedPreferenceBooleanLiveData(sharedPreferences, getApplication().getString(R.string.shared_preference_description_preview), false))
+        return new ReactiveLiveData<>(new SharedPreferenceBooleanLiveData(sharedPreferences, getApplication().getString(R.string.shared_preference_description_preview), true))
                 .distinctUntilChanged()
                 .flatMap(isPreview -> {
                     // When we are in preview mode but the description of the card is empty, we explicitly switch to the edit mode

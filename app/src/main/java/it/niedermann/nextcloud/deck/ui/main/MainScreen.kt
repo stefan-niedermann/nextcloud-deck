@@ -17,6 +17,14 @@ import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.WindowInsets
+import androidx.compose.foundation.layout.WindowInsetsSides
+import androidx.compose.foundation.layout.displayCutout
+import androidx.compose.foundation.layout.navigationBars
+import androidx.compose.foundation.layout.only
+import androidx.compose.foundation.layout.union
+import androidx.compose.foundation.layout.widthIn
+import androidx.compose.foundation.layout.windowInsetsPadding
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
@@ -88,7 +96,7 @@ data class QuickAddTarget(val account: Account, val board: FullBoard, val stacks
 
 @Composable
 fun MainScreen(activity: MainActivity, mainViewModel: MainViewModel) {
-    val account by remember { mainViewModel.`getCurrentAccount$`() }.observeAsState()
+    val account by remember { mainViewModel.`getCurrentAccountIfAvailable$`() }.observeAsState()
     val currentAccount = account ?: return
 
     val boardsAndArchived by remember(currentAccount.id) { mainViewModel.getBoards(currentAccount.id) }.observeAsState()
@@ -127,13 +135,15 @@ fun MainScreen(activity: MainActivity, mainViewModel: MainViewModel) {
 
     Box(Modifier.fillMaxSize().background(MaterialTheme.colorScheme.background)) {
         if (activity.isSelectionMode) {
-            BoardScreen(activity, mainViewModel, state, bottomPadding = 24.dp)
+            ContentWidth { BoardScreen(activity, mainViewModel, state, bottomPadding = 24.dp) }
         } else {
             AnimatedContent(targetState = tab, transitionSpec = { fadeIn() togetherWith fadeOut() }, label = "tabs") { current ->
-                when (current) {
-                    MainTab.TODAY -> TodayScreen(activity, state, onOpenBoards = { tab = MainTab.BOARDS })
-                    MainTab.BOARDS -> BoardScreen(activity, mainViewModel, state, bottomPadding = 110.dp)
-                    MainTab.MORE -> MoreScreen(activity, state)
+                ContentWidth {
+                    when (current) {
+                        MainTab.TODAY -> TodayScreen(activity, state, onOpenBoards = { tab = MainTab.BOARDS })
+                        MainTab.BOARDS -> BoardScreen(activity, mainViewModel, state, bottomPadding = 110.dp)
+                        MainTab.MORE -> MoreScreen(activity, state)
+                    }
                 }
             }
 
@@ -195,6 +205,8 @@ internal fun Dock(selected: MainTab, onSelect: (MainTab) -> Unit, onAdd: () -> U
         modifier
             .navigationBarsPadding()
             .padding(start = 14.dp, end = 14.dp, bottom = 10.dp, top = 6.dp)
+            // On tablets and in landscape the navigation stays compact
+            .widthIn(max = 560.dp)
             .fillMaxWidth(),
         verticalAlignment = Alignment.CenterVertically,
     ) {
@@ -256,5 +268,22 @@ internal fun Dock(selected: MainTab, onSelect: (MainTab) -> Unit, onAdd: () -> U
                 },
             contentAlignment = Alignment.Center,
         ) { Ico(R.drawable.sym_add, tint = MaterialTheme.colorScheme.onPrimary, size = 28.dp) }
+    }
+}
+
+/**
+ * On wide screens (tablets, landscape) the content keeps a comfortable width in the middle instead of stretching cards
+ * over the whole screen.
+ */
+@Composable
+fun ContentWidth(applyInsets: Boolean = true, content: @Composable () -> Unit) {
+    Box(Modifier.fillMaxSize(), contentAlignment = Alignment.TopCenter) {
+        Box(
+            Modifier
+                .widthIn(max = 840.dp)
+                .fillMaxSize()
+                // Respects display cutouts and the navigation bar on the side in landscape
+                .then(if (applyInsets) Modifier.windowInsetsPadding(WindowInsets.displayCutout.union(WindowInsets.navigationBars).only(WindowInsetsSides.Horizontal)) else Modifier),
+        ) { content() }
     }
 }

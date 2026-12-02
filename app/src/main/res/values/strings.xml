@@ -418,10 +418,10 @@
     <string name="list_with_title">List \"%1$s\"</string>
     <string name="board_with_title">Board \"%1$s\"</string>
     <string name="move_to_list">Move to</string>
-    <string name="move_to_other_board">Move to another boardâ€¦</string>
+    <string name="move_to_other_board">Move to another board…</string>
     <string name="apply_filter">Apply</string>
     <string name="new_card_placeholder">What needs to be done?</string>
-    <string name="pick_date">Dateâ€¦</string>
+    <string name="pick_date">Date…</string>
     <string name="add_with_details">With details</string>
     <string name="today_empty_title">Nothing urgent</string>
     <string name="today_empty_text">Cards assigned to you or due soon will show up here.</string>
@@ -446,9 +446,10 @@
     <string name="no_date">No date</string>
     <string name="next_week">Next week</string>
     <string name="preview">Preview</string>
-    <string name="add_description">Add a description, checklists or links</string>
+    <string name="add_description">Add a description or links</string>
     <string name="no_dependent_cards">This card does not depend on other cards.</string>
     <string name="search_or_create_tag">Search or create a tag</string>
     <string name="create_tag">Create \"%1$s\"</string>
-    <string name="drop_on_list_to_move">Drop on a list to move the card there</string>
+    <string name="checklist">Checklist</string>
+    <string name="add_task">Add a task</string>
 </resources>

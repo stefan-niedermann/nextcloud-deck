@@ -1,6 +1,8 @@
 package it.niedermann.nextcloud.deck.ui.main
 
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
@@ -84,13 +86,16 @@ fun TodayScreen(activity: MainActivity, state: BoardState, onOpenBoards: () -> U
 
         if (upcoming != null && groups.isEmpty()) {
             item(key = "empty") {
-                EmptyState(
+                // Centred in the space below the title
+                Box(Modifier.fillParentMaxHeight(0.78f).fillMaxWidth(), contentAlignment = Alignment.Center) {
+                    EmptyState(
                     R.drawable.sym_task_alt,
                     stringResource(R.string.today_empty_title),
                     stringResource(R.string.today_empty_text),
-                    action = stringResource(R.string.open_boards),
-                    onAction = onOpenBoards,
-                )
+                        action = stringResource(R.string.open_boards),
+                        onAction = onOpenBoards,
+                    )
+                }
             }
         }
 

@@ -162,7 +162,7 @@ open class MainActivity : AppCompatActivity(),
                 importAccountLauncher.launch(ImportAccountActivity.createIntent(this))
             }
         }
-        mainViewModel.`getCurrentAccount$`().observe(this) { account -> account?.let(::applyAccount) }
+        mainViewModel.`getCurrentAccountIfAvailable$`().observe(this) { account -> account?.let(::applyAccount) }
 
         setContent {
             DeckTheme(dark = dark) {

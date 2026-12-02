@@ -74,6 +74,10 @@ public class EditActivity extends AppCompatActivity {
 
         setContentView(binding.getRoot());
         setSupportActionBar(binding.toolbar);
+        // The title of the card is the heading of the screen
+        if (getSupportActionBar() != null) {
+            getSupportActionBar().setDisplayShowTitleEnabled(false);
+        }
 
         ViewCompat.setOnApplyWindowInsetsListener(binding.pager, (v, insets) -> {
             final var systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars() | WindowInsetsCompat.Type.ime());

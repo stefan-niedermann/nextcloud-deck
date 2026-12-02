@@ -2,7 +2,6 @@ package it.niedermann.nextcloud.deck.ui.main
 
 import android.content.Intent
 import android.net.Uri
-import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.animateColorAsState
 import androidx.compose.foundation.border
 import androidx.compose.runtime.DisposableEffect
@@ -131,7 +130,7 @@ fun BoardScreen(activity: MainActivity, mainViewModel: MainViewModel, state: Boa
         Notices(activity, state)
 
         when {
-            board == null -> {
+            board == null -> CenteredEmpty(bottomPadding) {
                 if (state.boards.isEmpty()) {
                     EmptyState(
                         R.drawable.sym_view_kanban,
@@ -154,13 +153,15 @@ fun BoardScreen(activity: MainActivity, mainViewModel: MainViewModel, state: Boa
 
             searching -> SearchResults(activity, mainViewModel, state, query, onQueryChange = { query = it }, bottomPadding = bottomPadding)
 
-            state.stacks.isEmpty() -> EmptyState(
-                R.drawable.sym_view_column,
-                stringResource(R.string.no_lists_yet),
-                stringResource(if (state.canEdit) R.string.no_lists_hint else R.string.board_read_only),
-                action = if (state.canEdit) stringResource(R.string.add_list) else null,
-                onAction = { activity.addList(account, board) },
-            )
+            state.stacks.isEmpty() -> CenteredEmpty(bottomPadding) {
+                EmptyState(
+                    R.drawable.sym_view_column,
+                    stringResource(R.string.no_lists_yet),
+                    stringResource(if (state.canEdit) R.string.no_lists_hint else R.string.board_read_only),
+                    action = if (state.canEdit) stringResource(R.string.add_list) else null,
+                    onAction = { activity.addList(account, board) },
+                )
+            }
 
             else -> {
                 if (FilterInformation.hasActiveFilter(filter)) {
@@ -229,8 +230,8 @@ internal fun BoardHeader(
                 }
                 Text(
                     boardTitle ?: stringResource(R.string.app_name_short),
-                    style = MaterialTheme.typography.headlineMedium,
-                    maxLines = 1,
+                    style = MaterialTheme.typography.headlineSmall,
+                    maxLines = 2,
                     overflow = TextOverflow.Ellipsis,
                     modifier = Modifier.weight(1f, fill = false),
                 )
@@ -381,14 +382,7 @@ private fun StackPager(
                 }
             },
     ) {
-        AnimatedVisibility(targets.dragging && stacks.size > 1) {
-            Text(
-                stringResource(R.string.drop_on_list_to_move),
-                style = MaterialTheme.typography.labelMedium,
-                color = MaterialTheme.colorScheme.primary,
-                modifier = Modifier.padding(start = 20.dp, end = 20.dp, top = 4.dp),
-            )
-        }
+        // No hint above the chips while dragging: it would move the chips away from under the finger
         LazyRow(
             state = chipsState,
             contentPadding = PaddingValues(horizontal = 16.dp, vertical = 8.dp),
@@ -533,13 +527,15 @@ private fun StackPage(
     if (cards != null && items.isEmpty()) {
         Box(Modifier.fillMaxSize()) {
             // The pull to refresh gesture needs a scrollable child
-            LazyColumn(Modifier.fillMaxSize()) {
+            LazyColumn(Modifier.fillMaxSize(), contentPadding = PaddingValues(bottom = bottomPadding)) {
                 item {
-                    EmptyState(
+                    Box(Modifier.fillParentMaxSize(), contentAlignment = Alignment.Center) {
+                        EmptyState(
                         R.drawable.sym_inbox,
                         stringResource(if (FilterInformation.hasActiveFilter(filter)) R.string.no_cards_match_filter else R.string.no_cards),
                         if (state.canEdit && !FilterInformation.hasActiveFilter(filter)) stringResource(R.string.no_cards_hint) else null,
-                    )
+                        )
+                    }
                 }
             }
         }
@@ -554,16 +550,26 @@ private fun StackPage(
     ) {
         items(items, key = { it.localId }) { fullCard ->
             ReorderableItem(reorderState, key = fullCard.localId) { isDragging ->
+                // Releasing the finger after a long press without moving it would also count as a click. A long press
+                // handler on the card is no option: it would consume the movement and cancel the drag.
+                var longPressed by remember { mutableStateOf(false) }
                 CardItem(
                     fullCard = fullCard,
                     account = account,
                     style = style,
                     dragging = isDragging,
-                    onClick = { activity.openCard(account, board.localId, fullCard) },
+                    onClick = {
+                        if (longPressed) {
+                            longPressed = false
+                        } else {
+                            activity.openCard(account, board.localId, fullCard)
+                        }
+                    },
                     onLongClick = if (canReorder) null else ({ if (!activity.isSelectionMode) onCardActions(fullCard) }),
                     onToggleDone = if (state.supportsDone && state.canEdit && !activity.isSelectionMode) ({ activity.toggleDone(fullCard) }) else null,
                     modifier = if (canReorder) Modifier.longPressDraggableHandle(
                         onDragStarted = {
+                            longPressed = true
                             dragging = true
                             moved = false
                             targets.dragging = true
@@ -634,8 +640,12 @@ private fun SearchResults(
         )
         val groups = results.orEmpty().filterValues { it.isNotEmpty() }
         when {
-            term.isEmpty() -> EmptyState(R.drawable.sym_search, stringResource(R.string.enter_search_term_title), stringResource(R.string.enter_search_term_description))
-            results != null && groups.isEmpty() -> EmptyState(R.drawable.sym_search, stringResource(R.string.no_search_results_title), stringResource(R.string.no_search_results_description))
+            term.isEmpty() -> CenteredEmpty(bottomPadding) {
+                EmptyState(R.drawable.sym_search, stringResource(R.string.enter_search_term_title), stringResource(R.string.enter_search_term_description))
+            }
+            results != null && groups.isEmpty() -> CenteredEmpty(bottomPadding) {
+                EmptyState(R.drawable.sym_search, stringResource(R.string.no_search_results_title), stringResource(R.string.no_search_results_description))
+            }
             else -> LazyColumn(
                 Modifier.fillMaxSize(),
                 contentPadding = PaddingValues(start = 16.dp, end = 16.dp, bottom = bottomPadding),
@@ -653,4 +663,17 @@ private fun SearchResults(
             }
         }
     }
+}
+
+/**
+ * Empty states are centred vertically in the space that is left, above the floating navigation.
+ */
+@Composable
+private fun CenteredEmpty(bottomPadding: Dp, content: @Composable () -> Unit) {
+    Box(
+        Modifier
+            .fillMaxSize()
+            .padding(bottom = bottomPadding),
+        contentAlignment = Alignment.Center,
+    ) { content() }
 }
