@@ -17,7 +17,9 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
@@ -59,6 +61,7 @@ fun TodayScreen(activity: MainActivity, state: BoardState, onOpenBoards: () -> U
         val locale = Locale.getDefault()
         DateTimeFormatter.ofPattern(android.text.format.DateFormat.getBestDateTimePattern(locale, "EEEEdMMMM"), locale).format(LocalDate.now())
     }
+    var actionsFor by remember { mutableStateOf<UpcomingCardsAdapterItem?>(null) }
     val openCount = upcoming.orEmpty().count { UpcomingCardsUtil.getDueType(it.fullCard.card.dueDate).let { type -> type == EUpcomingDueType.OVERDUE || type == EUpcomingDueType.TODAY } }
 
     LazyColumn(
@@ -109,20 +112,36 @@ fun TodayScreen(activity: MainActivity, state: BoardState, onOpenBoards: () -> U
                 )
             }
             items(items, key = { "card-${it.account.id}-${it.fullCard.localId}" }) { item ->
-                UpcomingCard(activity, item, boardsById[item.currentBoardLocalId]?.takeIf { item.account.id == state.account.id })
+                UpcomingCard(activity, item, boardsById[item.currentBoardLocalId]?.takeIf { item.account.id == state.account.id }, onLongClick = { actionsFor = item })
             }
         }
+    }
+
+    actionsFor?.let { item ->
+        CardActionsSheet(
+            activity = activity,
+            account = item.account,
+            boardLocalId = item.currentBoardLocalId,
+            boardRemoteId = item.currentBoardRemoteId,
+            // Moving within the board and to other boards happens in the dialog, which offers both
+            stacks = emptyList(),
+            canEdit = item.currentBoardHasEditPermission() && item.account.serverDeckVersionAsObject.isSupported,
+            fullCard = item.fullCard,
+            subtitle = boardsById[item.currentBoardLocalId]?.takeIf { item.account.id == state.account.id }?.board?.title,
+            onDismiss = { actionsFor = null },
+        )
     }
 }
 
 @Composable
-private fun UpcomingCard(activity: MainActivity, item: UpcomingCardsAdapterItem, board: it.niedermann.nextcloud.deck.model.full.FullBoard?) {
+private fun UpcomingCard(activity: MainActivity, item: UpcomingCardsAdapterItem, board: it.niedermann.nextcloud.deck.model.full.FullBoard?, onLongClick: () -> Unit) {
     val account = item.account
     val supportsDone = account.serverDeckVersionAsObject.supportsDone() && item.currentBoardHasEditPermission()
     CardItem(
         fullCard = item.fullCard,
         account = account,
         onClick = { activity.openCard(account, item.currentBoardLocalId, item.fullCard) },
+        onLongClick = onLongClick,
         onToggleDone = if (supportsDone) ({ activity.toggleDone(item.fullCard) }) else null,
         style = CardStyle(coverImages = false),
         context = if (board == null) null else ({

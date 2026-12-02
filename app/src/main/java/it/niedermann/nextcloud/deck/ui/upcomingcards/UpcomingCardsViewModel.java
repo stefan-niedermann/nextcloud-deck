@@ -50,6 +50,21 @@ public class UpcomingCardsViewModel extends BaseViewModel {
         });
     }
 
+    /**
+     * Reverts {@link #archiveCard(FullCard, IResponseCallback)}, e. g. when the user taps "Undo".
+     */
+    public void dearchiveCard(@NonNull FullCard card, @NonNull IResponseCallback<FullCard> callback) {
+        executor.submit(() -> {
+            final var account = baseRepository.readAccountDirectly(card.getAccountId());
+            try {
+                final var syncManager = new SyncRepository(getApplication(), account);
+                syncManager.dearchiveCard(card, callback);
+            } catch (NextcloudFilesAppAccountNotFoundException e) {
+                callback.onError(e);
+            }
+        });
+    }
+
     public void updateCard(@NonNull FullCard card, @NonNull IResponseCallback<FullCard> callback) {
         executor.submit(() -> {
             final var account = baseRepository.readAccountDirectly(card.getAccountId());

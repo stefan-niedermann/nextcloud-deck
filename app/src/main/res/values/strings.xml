@@ -452,4 +452,5 @@
     <string name="create_tag">Create \"%1$s\"</string>
     <string name="checklist">Checklist</string>
     <string name="add_task">Add a task</string>
+    <string name="title_overflow_to_description">Everything after %1$d characters goes into the description</string>
 </resources>

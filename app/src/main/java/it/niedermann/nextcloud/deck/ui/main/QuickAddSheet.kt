@@ -103,7 +103,7 @@ fun QuickAddSheet(activity: MainActivity, target: QuickAddTarget, onDismiss: () 
 
         TextField(
             value = title,
-            onValueChange = { if (it.length <= maxLength) title = it },
+            onValueChange = { title = it },
             modifier = Modifier
                 .fillMaxWidth()
                 .padding(horizontal = 8.dp)
@@ -119,6 +119,7 @@ fun QuickAddSheet(activity: MainActivity, target: QuickAddTarget, onDismiss: () 
             keyboardOptions = KeyboardOptions(capitalization = KeyboardCapitalization.Sentences, imeAction = ImeAction.Done),
             keyboardActions = KeyboardActions(onDone = { create(false) }),
             singleLine = true,
+            supportingText = if (title.trim().length > maxLength) ({ Text(stringResource(R.string.title_overflow_to_description, maxLength)) }) else null,
         )
 
         // Target list

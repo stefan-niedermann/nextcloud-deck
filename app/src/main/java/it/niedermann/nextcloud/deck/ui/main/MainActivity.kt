@@ -133,6 +133,12 @@ open class MainActivity : AppCompatActivity(),
 
     val isSelectionMode: Boolean get() = this is SelectCardListener
 
+    /**
+     * Changes single cards with the account the card belongs to: the overview of upcoming cards shows cards of all
+     * accounts, not only of the current one.
+     */
+    private val cards: UpcomingCardsViewModel by lazy { ViewModelProvider(this)[UpcomingCardsViewModel::class.java] }
+
     override fun onCreate(savedInstanceState: Bundle?) {
         installSplashScreen()
         super.onCreate(savedInstanceState)
@@ -293,6 +299,9 @@ open class MainActivity : AppCompatActivity(),
     @AnyThread
     fun showMessage(@StringRes message: Int, @StringRes action: Int? = null, onAction: () -> Unit = {}) =
         showMessage(getString(message), action?.let(::getString), onAction)
+
+    /** Card titles can be up to 255 characters long, too long to quote them in a message */
+    private fun shorten(title: String?): String = title.orEmpty().let { if (it.length > 60) it.take(59).trimEnd() + "…" else it }
 
     @AnyThread
     fun showMessage(message: String, action: String? = null, onAction: () -> Unit = {}) {
@@ -540,17 +549,16 @@ open class MainActivity : AppCompatActivity(),
         val card = fullCard.card
         val wasDone = card.done != null
         card.done = if (wasDone) null else Instant.now()
-        // Cards of the overview of upcoming cards might belong to another account than the current one
-        ViewModelProvider(this)[UpcomingCardsViewModel::class.java].updateCard(fullCard, errorCallback(fullCard.accountId))
+        cards.updateCard(fullCard, errorCallback(fullCard.accountId))
         if (!wasDone) {
-            showMessage(getString(R.string.card_marked_as_done, card.title), getString(R.string.simple_undo)) { toggleDone(fullCard) }
+            showMessage(getString(R.string.card_marked_as_done, shorten(card.title)), getString(R.string.simple_undo)) { toggleDone(fullCard) }
         }
     }
 
     fun archiveCard(fullCard: FullCard) {
-        mainViewModel.archiveCard(fullCard, errorCallback<FullCard>(fullCard.accountId) { archived ->
-            showMessage(getString(R.string.card_archived, fullCard.card.title), getString(R.string.simple_undo)) {
-                mainViewModel.dearchiveCard(archived, errorCallback(fullCard.accountId))
+        cards.archiveCard(fullCard, errorCallback<FullCard>(fullCard.accountId) { archived ->
+            showMessage(getString(R.string.card_archived, shorten(fullCard.card.title)), getString(R.string.simple_undo)) {
+                cards.dearchiveCard(archived, errorCallback(fullCard.accountId))
             }
         })
     }
@@ -560,14 +568,23 @@ open class MainActivity : AppCompatActivity(),
             .setTitle(getString(R.string.delete_something, fullCard.card.title))
             .setMessage(R.string.delete_card_message)
             .setPositiveButton(R.string.simple_delete) { _, _ ->
-                mainViewModel.deleteCard(fullCard.card, errorCallback<EmptyResponse>(fullCard.accountId))
+                cards.deleteCard(fullCard.card, errorCallback<EmptyResponse>(fullCard.accountId))
             }
             .setNeutralButton(android.R.string.cancel, null)
             .show()
     }
 
-    fun assignToMe(fullCard: FullCard) = mainViewModel.assignUserToCard(fullCard)
-    fun unassignFromMe(fullCard: FullCard) = mainViewModel.unassignUserFromCard(fullCard)
+    fun assignToMe(account: Account, fullCard: FullCard) = try {
+        cards.assignUser(account, fullCard.card)
+    } catch (e: NextcloudFilesAppAccountNotFoundException) {
+        showExceptionDialog(e, account)
+    }
+
+    fun unassignFromMe(account: Account, fullCard: FullCard) = try {
+        cards.unassignUser(account, fullCard.card)
+    } catch (e: NextcloudFilesAppAccountNotFoundException) {
+        showExceptionDialog(e, account)
+    }
 
     fun reorderCard(fullCard: FullCard, stackLocalId: Long, position: Int) = mainViewModel.reorder(fullCard, stackLocalId, position)
 
@@ -579,11 +596,11 @@ open class MainActivity : AppCompatActivity(),
     )
 
     override fun move(originAccountId: Long, originCardLocalId: Long, targetAccountId: Long, targetBoardLocalId: Long, targetStackLocalId: Long) =
-        mainViewModel.moveCard(originAccountId, originCardLocalId, targetAccountId, targetBoardLocalId, targetStackLocalId, errorCallback<EmptyResponse>(originAccountId))
+        cards.moveCard(originAccountId, originCardLocalId, targetAccountId, targetBoardLocalId, targetStackLocalId, errorCallback<EmptyResponse>(originAccountId))
 
-    fun shareCardLink(account: Account, board: FullBoard, fullCard: FullCard) {
+    fun shareCardLink(account: Account, boardRemoteId: Long, fullCard: FullCard) {
         val shareLinkRes = account.serverDeckVersionAsObject.shareLinkResource
-        share(fullCard.card.title, account.url + getString(shareLinkRes, board.board.id, fullCard.card.id))
+        share(fullCard.card.title, account.url + getString(shareLinkRes, boardRemoteId, fullCard.card.id))
     }
 
     fun shareCardContent(fullCard: FullCard) = share(fullCard.card.title, CardUtil.getCardContentAsString(this, fullCard))

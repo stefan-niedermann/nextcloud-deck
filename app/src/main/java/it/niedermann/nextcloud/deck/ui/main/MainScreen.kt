@@ -1,5 +1,6 @@
 package it.niedermann.nextcloud.deck.ui.main
 
+import androidx.activity.compose.BackHandler
 import androidx.annotation.DrawableRes
 import androidx.annotation.StringRes
 import androidx.compose.animation.AnimatedContent
@@ -36,10 +37,12 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Snackbar
 import androidx.compose.material3.SnackbarHost
 import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -57,6 +60,7 @@ import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.role
 import androidx.compose.ui.semantics.selected
 import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import it.niedermann.nextcloud.deck.R
 import it.niedermann.nextcloud.deck.model.Account
@@ -123,6 +127,10 @@ fun MainScreen(activity: MainActivity, mainViewModel: MainViewModel) {
     var tab by rememberSaveable { mutableStateOf(if (activity.isSelectionMode) MainTab.BOARDS else MainTab.TODAY) }
     var quickAdd by remember { mutableStateOf<QuickAddTarget?>(null) }
 
+    // Today is the start page: back leads there before it leaves the app. Registered before the screens, so their own
+    // back handling (e. g. closing the search) comes first.
+    BackHandler(enabled = !activity.isSelectionMode && tab != MainTab.TODAY) { tab = MainTab.TODAY }
+
     fun add() {
         val target = state.board
         when {
@@ -180,12 +188,22 @@ fun MainScreen(activity: MainActivity, mainViewModel: MainViewModel) {
                 .padding(bottom = if (activity.isSelectionMode) 8.dp else 84.dp),
         ) { data ->
             Snackbar(
-                data,
+                modifier = Modifier.padding(12.dp),
+                action = data.visuals.actionLabel?.let { label ->
+                    {
+                        TextButton(
+                            onClick = { data.performAction() },
+                            colors = ButtonDefaults.textButtonColors(contentColor = MaterialTheme.colorScheme.inversePrimary),
+                        ) { Text(label) }
+                    }
+                },
                 shape = MaterialTheme.shapes.medium,
                 containerColor = MaterialTheme.colorScheme.inverseSurface,
                 contentColor = MaterialTheme.colorScheme.inverseOnSurface,
-                actionColor = MaterialTheme.colorScheme.inversePrimary,
-            )
+            ) {
+                // Messages quote card titles, which can be very long
+                Text(data.visuals.message, maxLines = 3, overflow = TextOverflow.Ellipsis)
+            }
         }
     }
 

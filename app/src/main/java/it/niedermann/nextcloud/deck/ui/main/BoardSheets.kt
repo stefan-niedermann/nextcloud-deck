@@ -31,6 +31,8 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import it.niedermann.nextcloud.deck.R
+import it.niedermann.nextcloud.deck.model.Account
+import it.niedermann.nextcloud.deck.model.Stack
 import it.niedermann.nextcloud.deck.model.full.FullCard
 import it.niedermann.nextcloud.deck.ui.compose.components.ColorDot
 import it.niedermann.nextcloud.deck.ui.compose.components.GroupDivider
@@ -202,12 +204,24 @@ fun BoardMenuSheet(activity: MainActivity, state: BoardState, onDismiss: () -> U
 
 /**
  * Everything that can be done with a card, opened by a long press.
+ *
+ * @param stacks the lists of the card's board to offer moving the card there directly, may be empty
+ * @param canEdit whether the board of the card can be edited
  */
 @Composable
-fun CardActionsSheet(activity: MainActivity, state: BoardState, fullCard: FullCard, onDismiss: () -> Unit) {
-    val account = state.account
-    val board = state.board ?: return
+fun CardActionsSheet(
+    activity: MainActivity,
+    account: Account,
+    boardLocalId: Long,
+    boardRemoteId: Long?,
+    stacks: List<Stack>,
+    canEdit: Boolean,
+    fullCard: FullCard,
+    subtitle: String?,
+    onDismiss: () -> Unit,
+) {
     val card = fullCard.card
+    val supportsDone = account.serverDeckVersionAsObject.supportsDone()
     val assignedToMe = fullCard.assignedUsers.orEmpty().any { it.uid == account.userName }
     fun run(action: () -> Unit) {
         onDismiss()
@@ -215,10 +229,10 @@ fun CardActionsSheet(activity: MainActivity, state: BoardState, fullCard: FullCa
     }
 
     AppSheet(onDismiss) {
-        SheetTitle(card.title.orEmpty(), state.stacks.firstOrNull { it.localId == card.stackId }?.title)
+        SheetTitle(card.title.orEmpty(), subtitle)
 
-        if (state.canEdit) {
-            val otherStacks = state.stacks.filter { it.localId != card.stackId }
+        if (canEdit) {
+            val otherStacks = stacks.filter { it.localId != card.stackId }
             if (otherStacks.isNotEmpty()) {
                 SectionHeader(stringResource(R.string.move_to_list), Modifier.padding(horizontal = 24.dp))
                 LazyRow(
@@ -226,13 +240,13 @@ fun CardActionsSheet(activity: MainActivity, state: BoardState, fullCard: FullCa
                     horizontalArrangement = Arrangement.spacedBy(8.dp),
                 ) {
                     items(otherStacks, key = { it.localId }) { stack ->
-                        SelectChip(stack.title, selected = false, onClick = { run { activity.moveCardToStack(account, board.localId, fullCard, stack.localId) } })
+                        SelectChip(stack.title, selected = false, onClick = { run { activity.moveCardToStack(account, boardLocalId, fullCard, stack.localId) } })
                     }
                 }
                 Spacer(Modifier.height(8.dp))
             }
-            ActionRow(R.drawable.sym_drive_file_move, stringResource(R.string.move_to_other_board), onClick = { run { activity.moveCardToOtherBoard(board.localId, fullCard) } })
-            if (state.supportsDone) {
+            ActionRow(R.drawable.sym_drive_file_move, stringResource(R.string.move_to_other_board), onClick = { run { activity.moveCardToOtherBoard(boardLocalId, fullCard) } })
+            if (supportsDone) {
                 val done = card.done != null
                 ActionRow(
                     if (done) R.drawable.sym_remove_done else R.drawable.sym_check_circle,
@@ -243,14 +257,14 @@ fun CardActionsSheet(activity: MainActivity, state: BoardState, fullCard: FullCa
             ActionRow(
                 if (assignedToMe) R.drawable.sym_person_remove else R.drawable.sym_person_add,
                 stringResource(if (assignedToMe) R.string.action_card_unassign else R.string.action_card_assign),
-                onClick = { run { if (assignedToMe) activity.unassignFromMe(fullCard) else activity.assignToMe(fullCard) } },
+                onClick = { run { if (assignedToMe) activity.unassignFromMe(account, fullCard) else activity.assignToMe(account, fullCard) } },
             )
         }
-        if (board.board.id != null && card.id != null) {
-            ActionRow(R.drawable.sym_link, stringResource(R.string.share_link), onClick = { run { activity.shareCardLink(account, board, fullCard) } })
+        if (boardRemoteId != null && card.id != null) {
+            ActionRow(R.drawable.sym_link, stringResource(R.string.share_link), onClick = { run { activity.shareCardLink(account, boardRemoteId, fullCard) } })
         }
         ActionRow(R.drawable.sym_share, stringResource(R.string.share_content), onClick = { run { activity.shareCardContent(fullCard) } })
-        if (state.canEdit) {
+        if (canEdit) {
             ActionRow(R.drawable.sym_archive, stringResource(R.string.action_card_archive), onClick = { run { activity.archiveCard(fullCard) } })
             ActionRow(R.drawable.sym_delete, stringResource(R.string.action_card_delete), tint = Tone.danger, textColor = Tone.danger, onClick = {
                 run { activity.deleteCard(fullCard) }

@@ -4,6 +4,7 @@ import android.content.Intent
 import android.net.Uri
 import androidx.compose.animation.animateColorAsState
 import androidx.compose.foundation.border
+import androidx.activity.compose.BackHandler
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.Stable
 import androidx.compose.runtime.mutableStateMapOf
@@ -108,6 +109,11 @@ fun BoardScreen(activity: MainActivity, mainViewModel: MainViewModel, state: Boa
     var query by rememberSaveable(board?.localId) { mutableStateOf("") }
     var cardForActions by remember { mutableStateOf<FullCard?>(null) }
 
+    BackHandler(enabled = searching) {
+        searching = false
+        query = ""
+    }
+
     Column(Modifier.fillMaxSize().statusBarsPadding()) {
         BoardHeader(
             boardTitle = board?.board?.title,
@@ -189,7 +195,17 @@ fun BoardScreen(activity: MainActivity, mainViewModel: MainViewModel, state: Boa
     }
     cardForActions?.let { card ->
         if (board != null) {
-            CardActionsSheet(activity, state, card, onDismiss = { cardForActions = null })
+            CardActionsSheet(
+                activity = activity,
+                account = account,
+                boardLocalId = board.localId,
+                boardRemoteId = board.board.id,
+                stacks = state.stacks,
+                canEdit = state.canEdit,
+                fullCard = card,
+                subtitle = state.stacks.firstOrNull { it.localId == card.card.stackId }?.title,
+                onDismiss = { cardForActions = null },
+            )
         }
     }
 }
@@ -524,7 +540,9 @@ private fun StackPage(
     }
     val canReorder = state.canEdit && !activity.isSelectionMode && !FilterInformation.hasActiveFilter(filter)
 
-    if (cards != null && items.isEmpty()) {
+    // The local copy follows the loaded cards one frame later: without checking both, a list would show "no cards"
+    // for a moment while it opens
+    if (cards?.isEmpty() == true && items.isEmpty()) {
         Box(Modifier.fillMaxSize()) {
             // The pull to refresh gesture needs a scrollable child
             LazyColumn(Modifier.fillMaxSize(), contentPadding = PaddingValues(bottom = bottomPadding)) {
