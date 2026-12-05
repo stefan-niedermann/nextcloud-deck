@@ -12,6 +12,7 @@ import android.widget.Toast;
 
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
+import androidx.core.content.ContextCompat;
 import androidx.lifecycle.ViewModelProvider;
 
 import com.google.android.material.dialog.MaterialAlertDialogBuilder;
@@ -21,14 +22,12 @@ import java.io.File;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
-import java.util.Map;
 
 import it.niedermann.nextcloud.deck.DeckLog;
 import it.niedermann.nextcloud.deck.R;
 import it.niedermann.nextcloud.deck.exceptions.UploadAttachmentFailedException;
 import it.niedermann.nextcloud.deck.model.Account;
 import it.niedermann.nextcloud.deck.model.Attachment;
-import it.niedermann.nextcloud.deck.model.full.FullBoard;
 import it.niedermann.nextcloud.deck.model.full.FullCard;
 import it.niedermann.nextcloud.deck.remote.api.IResponseCallback;
 import it.niedermann.nextcloud.deck.ui.card.SelectCardListener;
@@ -73,7 +72,6 @@ public class ShareTargetActivity extends MainActivity implements SelectCardListe
                 }
             } else {
                 receivedText = receivedIntent.getStringExtra(Intent.EXTRA_TEXT);
-                binding.toolbar.setSubtitle(receivedText);
             }
         } catch (Throwable throwable) {
             showExceptionDialog(throwable, null);
@@ -104,14 +102,18 @@ public class ShareTargetActivity extends MainActivity implements SelectCardListe
         shareProgressViewModel.setMax(mStreamsToUpload.size());
         shareProgressViewModel.targetCardTitle = fullCard.getCard().getTitle();
 
+        // The progress is tracked in the ViewModel, which outlives this Activity instance (e. g. on rotation or while
+        // the app is in the background). Updates must therefore not be dropped when this instance is not started.
+        final var mainExecutor = ContextCompat.getMainExecutor(getApplicationContext());
+
         for (Parcelable sourceStream : mStreamsToUpload) {
             if (!(sourceStream instanceof Uri uri)) {
                 shareProgressViewModel.addException(new UploadAttachmentFailedException("Expected sourceStream to be " + Uri.class.getSimpleName() + " but was: " + (sourceStream == null ? null : sourceStream.getClass().getSimpleName())));
-                return;
+                continue;
             }
             if (!ContentResolver.SCHEME_CONTENT.equals(uri.getScheme())) {
                 shareProgressViewModel.addException(new UploadAttachmentFailedException("Unhandled URI scheme: " + uri.getScheme()));
-                return;
+                continue;
             }
 
             new Thread(() -> {
@@ -124,12 +126,12 @@ public class ShareTargetActivity extends MainActivity implements SelectCardListe
                     mainViewModel.addAttachmentToCard(fullCard.getAccountId(), fullCard.getCard().getLocalId(), mimeType, tempFile, new IResponseCallback<>() {
                         @Override
                         public void onResponse(Attachment response, Headers headers) {
-                            CallbackUtil.runOnUiThread(ShareTargetActivity.this, shareProgressViewModel::increaseProgress);
+                            mainExecutor.execute(shareProgressViewModel::increaseProgress);
                         }
 
                         @Override
                         public void onError(Throwable throwable) {
-                            CallbackUtil.runOnUiThread(ShareTargetActivity.this, () -> {
+                            mainExecutor.execute(() -> {
                                 if (throwable instanceof NextcloudHttpRequestFailedException && ((NextcloudHttpRequestFailedException) throwable).getStatusCode() == HTTP_CONFLICT) {
                                     IResponseCallback.super.onError(throwable);
                                     shareProgressViewModel.addDuplicateAttachment(tempFile.getName());
@@ -140,7 +142,7 @@ public class ShareTargetActivity extends MainActivity implements SelectCardListe
                         }
                     });
                 } catch (Throwable t) {
-                    CallbackUtil.runOnUiThread(ShareTargetActivity.this, () -> shareProgressViewModel.addException(new UploadAttachmentFailedException("Error while uploading attachment for uri [" + uri + "]", t)));
+                    mainExecutor.execute(() -> shareProgressViewModel.addException(new UploadAttachmentFailedException("Error while uploading attachment for uri [" + uri + "]", t)));
                 }
             }).start();
         }
@@ -198,9 +200,18 @@ public class ShareTargetActivity extends MainActivity implements SelectCardListe
                 }).create().show();
     }
 
+    @Nullable
     @Override
-    protected void applyBoard(@NonNull Account account, @NonNull Map<Integer, Long> navigationMap, @Nullable FullBoard currentBoard) {
-        super.applyBoard(account, navigationMap, currentBoard);
-        binding.toolbar.setTitle(R.string.simple_select);
+    public String getSelectionTitle() {
+        return getString(R.string.share_add_to_card);
+    }
+
+    /**
+     * Shows the shared text, so the user knows what is going to be added.
+     */
+    @Nullable
+    @Override
+    public String getSelectionSubtitle() {
+        return isFile ? null : receivedText;
     }
 }

@@ -4,6 +4,8 @@ import android.app.Dialog;
 import android.content.Context;
 import android.database.sqlite.SQLiteConstraintException;
 import android.os.Bundle;
+import android.os.Handler;
+import android.os.Looper;
 import android.widget.Toast;
 
 import androidx.annotation.AnyThread;
@@ -33,6 +35,7 @@ import okhttp3.Headers;
 
 public class ManageLabelsDialogFragment extends ThemedDialogFragment implements ManageLabelListener, EditLabelListener {
 
+    private final Handler mainHandler = new Handler(Looper.getMainLooper());
     private LabelsViewModel labelsViewModel;
     private DialogBoardManageLabelsBinding binding;
     private ManageLabelsAdapter adapter;
@@ -79,7 +82,10 @@ public class ManageLabelsDialogFragment extends ThemedDialogFragment implements 
         binding.labels.setAdapter(adapter);
         labelsViewModel.getFullBoardById(boardId).observe(this, fullBoard -> {
             if (fullBoard == null) {
-                throw new IllegalStateException("FullBoard should not be null");
+                // The board has been deleted in the meantime, e. g. by a synchronization after the access has been revoked
+                DeckLog.warn("Board with local id", boardId, "is not available anymore → dismiss", ManageLabelsDialogFragment.class.getSimpleName());
+                dismiss();
+                return;
             }
             this.adapter.update(fullBoard.getLabels());
         });
@@ -94,16 +100,23 @@ public class ManageLabelsDialogFragment extends ThemedDialogFragment implements 
             labelsViewModel.createLabel(label, boardId, new IResponseCallback<>() {
                 @Override
                 public void onResponse(Label response, Headers headers) {
-                    CallbackUtil.runOnUiThread(ManageLabelsDialogFragment.this, () -> {
-                        binding.fab.setEnabled(true);
-                        binding.addLabelTitle.setText(null);
+                    // Also when the dialog is currently not started, otherwise the button would stay disabled
+                    mainHandler.post(() -> {
+                        if (binding != null) {
+                            binding.fab.setEnabled(true);
+                            binding.addLabelTitle.setText(null);
+                        }
                     });
                     toastFromThread(getString(R.string.tag_successfully_added, label.getTitle()));
                 }
 
                 @Override
                 public void onError(Throwable throwable) {
-                    CallbackUtil.runOnUiThread(ManageLabelsDialogFragment.this, () -> binding.fab.setEnabled(true));
+                    mainHandler.post(() -> {
+                        if (binding != null) {
+                            binding.fab.setEnabled(true);
+                        }
+                    });
                     if (throwable instanceof SQLiteConstraintException) {
                         toastFromThread(getString(R.string.tag_already_exists, label.getTitle()));
                     } else {

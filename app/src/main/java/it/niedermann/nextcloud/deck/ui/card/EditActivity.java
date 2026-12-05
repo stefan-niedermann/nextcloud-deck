@@ -10,6 +10,7 @@ import android.view.ViewGroup;
 
 import androidx.annotation.ColorInt;
 import androidx.annotation.NonNull;
+import androidx.annotation.StringRes;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.core.content.ContextCompat;
 import androidx.core.graphics.drawable.DrawableCompat;
@@ -21,6 +22,8 @@ import com.google.android.material.dialog.MaterialAlertDialogBuilder;
 import com.google.android.material.tabs.TabLayout;
 import com.google.android.material.tabs.TabLayoutMediator;
 import com.nextcloud.android.sso.exceptions.NextcloudFilesAppAccountNotFoundException;
+
+import java.util.Objects;
 
 import it.niedermann.android.reactivelivedata.ReactiveLiveData;
 import it.niedermann.nextcloud.deck.DeckLog;
@@ -61,23 +64,6 @@ public class EditActivity extends AppCompatActivity {
             R.string.card_edit_activity
     };
 
-    /**
-     * @deprecated This is only here to maintain compatibility with {@link Version#supportsComments()}
-     */
-    @Deprecated
-    private static final int[] tabIcons = new int[]{
-            R.drawable.ic_outline_home_24,
-            R.drawable.ic_outline_attach_file_24,
-            R.drawable.ic_outline_flash_72
-    };
-
-    private static final int[] tabIconsWithComments = new int[]{
-            R.drawable.ic_outline_home_24,
-            R.drawable.ic_outline_attach_file_24,
-            R.drawable.type_comment_36dp,
-            R.drawable.ic_outline_flash_72
-    };
-
     @Override
     public void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
@@ -88,6 +74,10 @@ public class EditActivity extends AppCompatActivity {
 
         setContentView(binding.getRoot());
         setSupportActionBar(binding.toolbar);
+        // The title of the card is the heading of the screen
+        if (getSupportActionBar() != null) {
+            getSupportActionBar().setDisplayShowTitleEnabled(false);
+        }
 
         ViewCompat.setOnApplyWindowInsetsListener(binding.pager, (v, insets) -> {
             final var systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars() | WindowInsetsCompat.Type.ime());
@@ -161,7 +151,14 @@ public class EditActivity extends AppCompatActivity {
                                             .setPositiveButton(R.string.simple_close, (a, b) -> super.finish())
                                             .show();
                                 } else {
-                                    viewModel.initializeExistingCard(boardLocalId, fullCard, account.getServerDeckVersionAsObject().isSupported());
+                                    final var cardInEditing = viewModel.getFullCard();
+                                    if (cardInEditing != null && Objects.equals(cardInEditing.getLocalId(), fullCard.getLocalId())) {
+                                        // The ViewModel survived a recreation of this activity (e. g. rotation) and still holds the
+                                        // unsaved changes of the user. The restored tabs are bound to it, so it must not be replaced.
+                                        DeckLog.verbose("Keeping unsaved changes of card", cardLocalId);
+                                    } else {
+                                        viewModel.initializeExistingCard(boardLocalId, fullCard, account.getServerDeckVersionAsObject().isSupported());
+                                    }
                                     invalidateOptionsMenu();
                                     setupViewPager(account);
                                     setupTitle();
@@ -176,12 +173,6 @@ public class EditActivity extends AppCompatActivity {
     public boolean onCreateOptionsMenu(@NonNull Menu menu) {
         if (viewModel.canEdit()) {
             getMenuInflater().inflate(R.menu.card_edit_menu, menu);
-            @ColorInt final int color = ContextCompat.getColor(this, R.color.onSurface);
-            final var utils = ThemeUtils.of(color, this);
-
-            for (int i = 0; i < menu.size(); i++) {
-                utils.platform.colorToolbarMenuIcon(this, menu.getItem(i));
-            }
         } else {
             menu.clear();
         }
@@ -190,8 +181,9 @@ public class EditActivity extends AppCompatActivity {
 
     @Override
     public boolean onOptionsItemSelected(MenuItem item) {
-        if (item.getItemId() == R.id.action_card_save) {
-            saveAndFinish();
+        if (item.getItemId() == R.id.action_card_discard) {
+            directFinish();
+            return true;
         }
         return super.onOptionsItemSelected(item);
     }
@@ -236,18 +228,13 @@ public class EditActivity extends AppCompatActivity {
 
     private void setupViewPager(@NonNull Account account) {
         binding.tabLayout.removeAllTabs();
-        binding.tabLayout.setTabGravity(TabLayout.GRAVITY_FILL);
 
         final var adapter = new CardTabAdapter(this, account);
         final var mediator = new TabLayoutMediator(binding.tabLayout, binding.pager, (tab, position) -> {
-            tab.setIcon(viewModel.hasCommentsAbility()
-                    ? tabIconsWithComments[position]
-                    : tabIcons[position]
-            );
-            tab.setContentDescription(viewModel.hasCommentsAbility()
+            @StringRes final int title = viewModel.hasCommentsAbility()
                     ? tabTitlesWithComments[position]
-                    : tabTitles[position]
-            );
+                    : tabTitles[position];
+            tab.setText(getTabText(title));
         });
 
         binding.pager.setAdapter(adapter);
@@ -258,6 +245,23 @@ public class EditActivity extends AppCompatActivity {
             binding.pager.setOffscreenPageLimit(2);
         }
         mediator.attach();
+    }
+
+    /**
+     * Labels the tabs with their name and, if there are any, the number of attachments or comments.
+     */
+    @NonNull
+    private String getTabText(@StringRes int title) {
+        final var fullCard = viewModel.getFullCard();
+        final int count;
+        if (title == R.string.card_edit_attachments) {
+            count = fullCard.getAttachments() == null ? 0 : fullCard.getAttachments().size();
+        } else if (title == R.string.card_edit_comments) {
+            count = fullCard.getCommentCount();
+        } else {
+            count = 0;
+        }
+        return count > 0 ? getString(title) + " " + count : getString(title);
     }
 
     private void setupTitle() {
@@ -273,12 +277,9 @@ public class EditActivity extends AppCompatActivity {
 
     @Override
     public void finish() {
-        if (!viewModel.hasChanges() && viewModel.canEdit()) {
-            new MaterialAlertDialogBuilder(this)
-                    .setTitle(R.string.simple_save)
-                    .setMessage(R.string.do_you_want_to_save_your_changes)
-                    .setPositiveButton(R.string.simple_save, (dialog, whichButton) -> saveAndFinish())
-                    .setNegativeButton(R.string.simple_discard, (dialog, whichButton) -> super.finish()).show();
+        // Changes are saved when leaving the card, the menu offers to discard them instead
+        if (viewModel.canEdit() && viewModel.hasChanges()) {
+            saveAndFinish();
         } else {
             super.finish();
         }
@@ -296,15 +297,8 @@ public class EditActivity extends AppCompatActivity {
         if (navigationIcon == null) {
             DeckLog.error("Expected navigationIcon to be present.");
         } else {
-            DrawableCompat.setTint(binding.toolbar.getNavigationIcon(), ContextCompat.getColor(this, R.color.onSurface));
+            DrawableCompat.setTint(navigationIcon, ContextCompat.getColor(this, R.color.onSurface));
         }
-
-        final var utils = ThemeUtils.of(color, this);
-
-        utils.material.themeToolbar(binding.toolbar);
-        utils.deck.themeStatusBar(this, binding.appBarLayout);
-        utils.material.colorTextInputLayout(binding.titleWrapper);
-        utils.material.themeTabLayoutOnSurface(binding.tabLayout);
     }
 
     @NonNull

@@ -1,5 +1,6 @@
 apply plugin: 'com.android.application'
 apply plugin: 'kotlin-android'
+apply plugin: 'org.jetbrains.kotlin.plugin.compose'
 
 android {
     compileSdk 37
@@ -22,6 +23,7 @@ android {
     buildFeatures {
         viewBinding true
         buildConfig true
+        compose true
     }
     buildTypes {
         release {
@@ -33,9 +35,6 @@ android {
         coreLibraryDesugaringEnabled true
         sourceCompatibility JavaVersion.VERSION_17
         targetCompatibility JavaVersion.VERSION_17
-    }
-    kotlinOptions {
-        jvmTarget = '17'
     }
     flavorDimensions = ["version"]
     productFlavors {
@@ -70,6 +69,12 @@ android {
     }
 }
 
+kotlin {
+    compilerOptions {
+        jvmTarget = org.jetbrains.kotlin.gradle.dsl.JvmTarget.JVM_17
+    }
+}
+
 dependencies {
     def cameraVersion = "1.6.1"
     def lifecycleVersion = "2.11.0"
@@ -77,9 +82,8 @@ dependencies {
     def glideVersion = "5.0.9"
     def nextcloudCommonsVersion = "2.4.1"
     def androidCommonsVersion = "1.1.1"
+    def composeBomVersion = "2026.09.00"
 
-    implementation project(path: ':cross-tab-drag-and-drop')
-    implementation project(path: ':tab-layout-helper')
 
     coreLibraryDesugaring 'com.android.tools:desugar_jdk_libs:2.1.5'
 
@@ -98,6 +102,19 @@ dependencies {
     implementation 'androidx.swiperefreshlayout:swiperefreshlayout:1.2.0'
     implementation 'androidx.work:work-runtime:2.11.2'
     implementation "com.google.android.material:material:$rootProject.materialVersion"
+
+    // Jetpack Compose
+    implementation platform("androidx.compose:compose-bom:$composeBomVersion")
+    implementation 'androidx.compose.ui:ui'
+    implementation 'androidx.compose.foundation:foundation'
+    implementation 'androidx.compose.material3:material3'
+    implementation 'androidx.compose.ui:ui-tooling-preview'
+    debugImplementation 'androidx.compose.ui:ui-tooling'
+    implementation 'androidx.activity:activity-compose:1.13.0'
+    implementation "androidx.lifecycle:lifecycle-runtime-compose:$lifecycleVersion"
+    implementation "androidx.lifecycle:lifecycle-viewmodel-compose:$lifecycleVersion"
+    // Drag and drop reordering of cards
+    implementation 'sh.calvin.reorderable:reorderable:3.1.0'
 
     // Glide
     implementation "com.github.bumptech.glide:glide:$glideVersion"
@@ -118,8 +135,6 @@ dependencies {
     implementation "com.github.stefan-niedermann.android-commons:shared-preferences:$androidCommonsVersion"
     implementation "com.github.stefan-niedermann.android-commons:reactive-livedata:$androidCommonsVersion"
 
-    // Custom Date / Time Picker for branding support
-    implementation 'com.wdullaer:materialdatetimepicker:4.2.3'
 
     // Flexbox
     implementation 'com.google.android.flexbox:flexbox:3.0.0'
@@ -138,6 +153,9 @@ dependencies {
 
     // Tests
     testImplementation 'junit:junit:4.13.2'
+    testImplementation platform("androidx.compose:compose-bom:$composeBomVersion")
+    testImplementation 'androidx.compose.ui:ui-test-junit4'
+    debugImplementation 'androidx.compose.ui:ui-test-manifest'
     testImplementation 'org.robolectric:robolectric:4.17'
     testImplementation 'org.mockito:mockito-core:5.23.0'
     testImplementation 'androidx.test:core:1.7.0'

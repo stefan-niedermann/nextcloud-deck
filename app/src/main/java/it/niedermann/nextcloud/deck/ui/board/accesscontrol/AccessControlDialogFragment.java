@@ -5,20 +5,24 @@ import static it.niedermann.nextcloud.deck.ui.board.accesscontrol.AccessControlA
 import android.app.Dialog;
 import android.content.Context;
 import android.os.Bundle;
+import android.os.Handler;
+import android.os.Looper;
 import android.view.View;
 import android.widget.AdapterView;
 import android.widget.AdapterView.OnItemClickListener;
 
 import androidx.annotation.ColorInt;
 import androidx.annotation.NonNull;
-import androidx.core.content.ContextCompat;
+import androidx.annotation.Nullable;
 import androidx.fragment.app.DialogFragment;
+import androidx.lifecycle.LiveData;
 
 import com.google.android.material.dialog.MaterialAlertDialogBuilder;
 import com.google.android.material.snackbar.Snackbar;
 import com.nextcloud.android.sso.api.EmptyResponse;
 import com.nextcloud.android.sso.exceptions.NextcloudFilesAppAccountNotFoundException;
 
+import java.util.ArrayList;
 import java.util.List;
 
 import it.niedermann.nextcloud.deck.DeckLog;
@@ -49,6 +53,11 @@ public class AccessControlDialogFragment extends DialogFragment implements Acces
     private long boardId;
     private UserAutoCompleteAdapter userAutoCompleteAdapter;
     private AccessControlAdapter adapter;
+    @Nullable
+    private FullBoard fullBoard;
+    @Nullable
+    private LiveData<List<AccessControl>> accessControl$;
+    private final Handler mainHandler = new Handler(Looper.getMainLooper());
 
     @Override
     public void onAttach(@NonNull Context context) {
@@ -85,23 +94,28 @@ public class AccessControlDialogFragment extends DialogFragment implements Acces
         adapter = new AccessControlAdapter(account, this, requireContext());
         binding.peopleList.setAdapter(adapter);
 
+        // Created once: the proposals are queried reactively and therefore follow changes of the ACL. Recreating it on
+        // every change would replace the adapter while the user is typing and leak the previous one.
+        try {
+            userAutoCompleteAdapter = new UserAutoCompleteAdapter(requireActivity(), account, boardId);
+            binding.people.setAdapter(userAutoCompleteAdapter);
+            binding.people.setOnItemClickListener(this);
+        } catch (NextcloudFilesAppAccountNotFoundException e) {
+            ExceptionDialogFragment.newInstance(e, account).show(getChildFragmentManager(), ExceptionDialogFragment.class.getSimpleName());
+        }
+
         accessControlViewModel.getFullBoardById(account.getId(), boardId).observe(this, (FullBoard fullBoard) -> {
             if (fullBoard != null) {
-                accessControlViewModel.getAccessControlByLocalBoardId(fullBoard.getAccountId(), fullBoard.getLocalId()).observe(this, (List<AccessControl> accessControlList) -> {
-                    final AccessControl ownerControl = new AccessControl();
-                    ownerControl.setLocalId(HEADER_ITEM_LOCAL_ID);
-                    ownerControl.setUser(fullBoard.getOwner());
-                    accessControlList.add(0, ownerControl);
-                    adapter.update(accessControlList, fullBoard.getBoard().isPermissionManage());
-                    try {
-                        userAutoCompleteAdapter = new UserAutoCompleteAdapter(requireActivity(), account, boardId);
-                    } catch (NextcloudFilesAppAccountNotFoundException e) {
-                        ExceptionDialogFragment.newInstance(e, account).show(getChildFragmentManager(), ExceptionDialogFragment.class.getSimpleName());
-                        // TODO Handle error
-                    }
-                    binding.people.setAdapter(userAutoCompleteAdapter);
-                    binding.people.setOnItemClickListener(this);
-                });
+                this.fullBoard = fullBoard;
+                if (accessControl$ == null) {
+                    // Observed only once: the board changes e. g. whenever the ACL changes, which would otherwise add
+                    // one more observer on every change
+                    accessControl$ = accessControlViewModel.getAccessControlByLocalBoardId(fullBoard.getAccountId(), fullBoard.getLocalId());
+                    accessControl$.observe(this, this::renderAccessControl);
+                } else {
+                    // Owner or permissions might have changed
+                    renderAccessControl(accessControl$.getValue());
+                }
                 applyTheme(fullBoard.getBoard().getColor());
             } else {
                 // Happens when someone revokes his own access → board gets deleted locally → LiveData fires, but no board
@@ -115,6 +129,20 @@ public class AccessControlDialogFragment extends DialogFragment implements Acces
                 .setView(binding.getRoot())
                 .setPositiveButton(R.string.simple_close, null)
                 .create();
+    }
+
+    private void renderAccessControl(@Nullable List<AccessControl> accessControlList) {
+        if (accessControlList == null || fullBoard == null) {
+            return;
+        }
+        final AccessControl ownerControl = new AccessControl();
+        ownerControl.setLocalId(HEADER_ITEM_LOCAL_ID);
+        ownerControl.setUser(fullBoard.getOwner());
+        // Copy, because the list is the current value of the LiveData and might be rendered again
+        final var items = new ArrayList<AccessControl>(accessControlList.size() + 1);
+        items.add(ownerControl);
+        items.addAll(accessControlList);
+        adapter.update(items, fullBoard.getBoard().isPermissionManage());
     }
 
     @Override
@@ -134,7 +162,7 @@ public class AccessControlDialogFragment extends DialogFragment implements Acces
             @Override
             public void onError(Throwable throwable) {
                 IResponseCallback.super.onError(throwable);
-                ExceptionDialogFragment.newInstance(throwable, account).show(getChildFragmentManager(), ExceptionDialogFragment.class.getSimpleName());
+                showExceptionDialog(throwable);
             }
         });
     }
@@ -152,14 +180,36 @@ public class AccessControlDialogFragment extends DialogFragment implements Acces
                 if (SyncRepository.isNoOnVoidError(throwable)) {
                     IResponseCallback.super.onError(throwable);
 
+                    // This dialog has no own view (getView() is null), so the snackbar is shown in the dialog's layout.
+                    // The row has already been removed: show it again, the revocation did not succeed.
                     accessControlViewModel.getCurrentBoardColor(ac.getAccountId(), ac.getBoardId())
-                            .thenAcceptAsync(color -> ThemedSnackbar.make(requireView(), getString(R.string.error_revoking_ac, ac.getUser().getDisplayname()), Snackbar.LENGTH_LONG, color)
-                                    .setAction(R.string.simple_more, v -> ExceptionDialogFragment.newInstance(throwable, account).show(getChildFragmentManager(), ExceptionDialogFragment.class.getSimpleName()))
-                                    .show(), ContextCompat.getMainExecutor(requireContext()));
+                            .thenAcceptAsync(color -> {
+                                if (binding == null) {
+                                    return;
+                                }
+                                if (accessControl$ != null) {
+                                    renderAccessControl(accessControl$.getValue());
+                                }
+                                ThemedSnackbar.make(binding.getRoot(), binding.getRoot().getContext().getString(R.string.error_revoking_ac, ac.getUser().getDisplayname()), Snackbar.LENGTH_LONG, color)
+                                        .setAction(R.string.simple_more, v -> showExceptionDialog(throwable))
+                                        .show();
+                            }, mainHandler::post);
                 }
             }
         });
         adapter.remove(ac);
+    }
+
+    /**
+     * Callbacks of the repository are invoked on worker threads, but the dialog must be shown on the UI thread and only
+     * as long as this fragment is able to show it.
+     */
+    private void showExceptionDialog(@NonNull Throwable throwable) {
+        mainHandler.post(() -> {
+            if (isAdded() && !getChildFragmentManager().isStateSaved()) {
+                ExceptionDialogFragment.newInstance(throwable, account).show(getChildFragmentManager(), ExceptionDialogFragment.class.getSimpleName());
+            }
+        });
     }
 
     @Override
@@ -180,7 +230,7 @@ public class AccessControlDialogFragment extends DialogFragment implements Acces
             @Override
             public void onError(Throwable throwable) {
                 IResponseCallback.super.onError(throwable);
-                ExceptionDialogFragment.newInstance(throwable, account).show(getChildFragmentManager(), ExceptionDialogFragment.class.getSimpleName());
+                showExceptionDialog(throwable);
             }
         });
         binding.people.setText("");

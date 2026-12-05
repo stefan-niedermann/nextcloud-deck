@@ -101,7 +101,13 @@ public class ShareProgressDialogFragment extends ThemedDialogFragment {
 
     @Override
     public void onDismiss(@NonNull DialogInterface dialog) {
-        requireActivity().finish();
+        super.onDismiss(dialog);
+        // DialogFragment#onDestroyView() also calls onDismiss() when the Activity gets recreated (e. g. on rotation).
+        // The upload is still running in this case and the dialog will be restored, so the Activity must not finish.
+        final var activity = getActivity();
+        if (activity != null && !activity.isChangingConfigurations()) {
+            activity.finish();
+        }
     }
 
     @Override

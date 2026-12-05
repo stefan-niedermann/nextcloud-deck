@@ -4,14 +4,17 @@ import android.content.Context;
 import android.content.Intent;
 import android.net.Uri;
 import android.os.Bundle;
+import android.util.TypedValue;
 import android.view.View;
 
 import androidx.annotation.NonNull;
+import androidx.core.graphics.drawable.DrawableCompat;
 import androidx.annotation.Nullable;
 import androidx.core.app.ActivityCompat;
 import androidx.fragment.app.Fragment;
 import androidx.lifecycle.ViewModelProvider;
 import androidx.preference.Preference;
+import androidx.preference.PreferenceGroup;
 import androidx.preference.PreferenceFragmentCompat;
 
 import java.util.stream.Stream;
@@ -117,6 +120,30 @@ public class SettingsFragment extends PreferenceFragmentCompat {
 
         Stream.of(wifiOnlyPref, compactPref, coverImagesPref, compressImageAttachmentsPref, debuggingPref, eTagPref)
                 .forEach(pref -> pref.applyTheme(account.getColor()));
+
+        tintIcons(getPreferenceScreen());
+    }
+
+    /**
+     * The Material Symbols are not tinted by themselves, so they would stay black in the dark theme.
+     */
+    private void tintIcons(@NonNull PreferenceGroup group) {
+        final var typedValue = new TypedValue();
+        if (!requireContext().getTheme().resolveAttribute(com.google.android.material.R.attr.colorOnSurfaceVariant, typedValue, true)) {
+            return;
+        }
+        for (int i = 0; i < group.getPreferenceCount(); i++) {
+            final var preference = group.getPreference(i);
+            final var icon = preference.getIcon();
+            if (icon != null) {
+                final var tinted = DrawableCompat.wrap(icon.mutate());
+                DrawableCompat.setTint(tinted, typedValue.data);
+                preference.setIcon(tinted);
+            }
+            if (preference instanceof PreferenceGroup) {
+                tintIcons((PreferenceGroup) preference);
+            }
+        }
     }
 
     @NonNull

@@ -4,10 +4,12 @@ import android.app.Application;
 
 import androidx.annotation.IntRange;
 import androidx.annotation.NonNull;
+import androidx.annotation.Nullable;
 import androidx.lifecycle.LiveData;
 import androidx.lifecycle.MutableLiveData;
 
 import java.util.List;
+import java.util.Objects;
 import java.util.concurrent.CompletableFuture;
 
 import it.niedermann.android.reactivelivedata.ReactiveLiveData;
@@ -31,8 +33,26 @@ public class FilterViewModel extends BaseViewModel {
     @NonNull
     private final MutableLiveData<FilterInformation> filterInformation = new MutableLiveData<>();
 
+    private boolean filteredBoardKnown = false;
+    @Nullable
+    private Long filteredBoardLocalId = null;
+
     public FilterViewModel(@NonNull Application application) {
         super(application);
+    }
+
+    /**
+     * Remembers the board the current filter belongs to. Being part of this ViewModel, it survives configuration
+     * changes, so an applied filter is kept on rotation and only reset when the user really switches the board.
+     *
+     * @param boardLocalId local ID of the currently displayed board, <code>null</code> if there is none
+     * @return <code>true</code> if the board differs from the previously displayed one (or none has been displayed yet)
+     */
+    public boolean setFilteredBoard(@Nullable Long boardLocalId) {
+        final boolean switched = !filteredBoardKnown || !Objects.equals(filteredBoardLocalId, boardLocalId);
+        filteredBoardKnown = true;
+        filteredBoardLocalId = boardLocalId;
+        return switched;
     }
 
     public CompletableFuture<Account> getCurrentAccount() {

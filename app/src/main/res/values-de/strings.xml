@@ -374,4 +374,56 @@
 
     <string name="restore_warning_message">Hierdurch werden alle Daten auf dem Server für dieses Konto mit einer lokalen Teilkopie überschrieben und die Deck Android-App neu gestartet.\n\nAnforderungen:\n- Benutzerkonto existiert auf dem Server\n- Alle Benutzerboards die geteilt wurden, müssen auf dem Server existieren\n- Richtig angemeldet in der Nextcloud Files app\n\nAnhänge, Aktivitäten und mehr:\nNicht alle Anhänge sind möglicherweise lokal verfügbar und können daher nicht auf den neuen Server hochgeladen werden. Aktivitäten werden im Allgemeinen nur vom Deck-Server erstellt. Diese und andere Informationen fehlen möglicherweise nach der Durchführung der Wiederherstellung.\n\nBenutzer, die auf dem Server vorhanden sein müssen:\n%1$s</string>
     <string name="restore_backup_failed">Datenbanksicherung fehlgeschlagen. Wiederherstellung abgebrochen.</string>
+    <!-- Redesign -->
+    <string name="date_yesterday">Gestern</string>
+    <string name="nav_boards">Boards</string>
+    <string name="nav_more">Mehr</string>
+    <string name="no_boards_hint">Boards sammeln deine Karten in Listen, z. B. für ein Projekt oder den Haushalt.</string>
+    <string name="no_lists_hint">Listen sind die Spalten eines Boards, z. B. „Offen“, „In Arbeit“ und „Erledigt“.</string>
+    <string name="no_cards_hint">Tippe auf +, um die erste Karte anzulegen.</string>
+    <string name="no_cards_match_filter">Keine Karte passt zum Filter</string>
+    <string name="board_read_only">Dieses Board kannst du nur lesen.</string>
+    <string name="board_and_list_actions">Liste und Board</string>
+    <string name="account_not_available">Dieses Konto ist in der Nextcloud-App nicht mehr verfügbar.</string>
+    <string name="list">Liste</string>
+    <string name="list_with_title">Liste „%1$s“</string>
+    <string name="board_with_title">Board „%1$s“</string>
+    <string name="move_to_list">Verschieben nach</string>
+    <string name="move_to_other_board">In anderes Board verschieben …</string>
+    <string name="apply_filter">Anwenden</string>
+    <string name="new_card_placeholder">Was ist zu tun?</string>
+    <string name="pick_date">Datum …</string>
+    <string name="add_with_details">Mit Details</string>
+    <string name="today_empty_title">Nichts Dringendes</string>
+    <string name="today_empty_text">Hier erscheinen Karten, die dir zugewiesen sind oder bald fällig werden.</string>
+    <string name="open_boards">Zu den Boards</string>
+    <string name="card_marked_as_done">„%1$s“ erledigt</string>
+    <string name="card_archived">„%1$s“ archiviert</string>
+    <string name="delete_card_message">Die Karte wird mit ihren Kommentaren und Anhängen gelöscht.</string>
+    <plurals name="cards_added">
+        <item quantity="one">%d Karte angelegt</item>
+        <item quantity="other">%d Karten angelegt</item>
+    </plurals>
+    <plurals name="cards_need_attention">
+        <item quantity="one">%d Karte braucht deine Aufmerksamkeit</item>
+        <item quantity="other">%d Karten brauchen deine Aufmerksamkeit</item>
+    </plurals>
+    <string name="save_and_close">Speichern und schließen</string>
+    <string name="discard_changes">Änderungen verwerfen</string>
+    <string name="add_tags">Schlagworte hinzufügen</string>
+    <string name="no_tags">Keine Schlagworte</string>
+    <string name="assigned_users">Zuständig</string>
+    <string name="no_color">Keine Farbe</string>
+    <string name="no_date">Kein Datum</string>
+    <string name="next_week">Nächste Woche</string>
+    <string name="preview">Vorschau</string>
+    <string name="add_description">Beschreibung oder Links hinzufügen</string>
+    <string name="no_dependent_cards">Diese Karte hängt von keiner anderen Karte ab.</string>
+    <string name="search_or_create_tag">Schlagwort suchen oder anlegen</string>
+    <string name="create_tag">„%1$s“ anlegen</string>
+    <string name="checklist">Checkliste</string>
+    <string name="add_task">Aufgabe hinzufügen</string>
+    <string name="title_overflow_to_description">Alles nach %1$d Zeichen kommt in die Beschreibung</string>
+    <string name="about_font_title">Schrift</string>
+    <string name="about_font">Plus Jakarta Sans von Tokotype, lizenziert unter der %1$s.</string>
 </resources>

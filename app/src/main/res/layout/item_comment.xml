@@ -5,111 +5,112 @@
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
     android:background="?attr/selectableItemBackground"
-    android:orientation="vertical"
-    android:padding="@dimen/spacer_2x">
+    android:baselineAligned="false"
+    android:orientation="horizontal"
+    android:paddingHorizontal="@dimen/spacer_2x"
+    android:paddingVertical="6dp">
+
+    <FrameLayout
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginEnd="10dp">
+
+        <androidx.appcompat.widget.AppCompatImageView
+            android:id="@+id/avatar"
+            android:layout_width="36dp"
+            android:layout_height="36dp"
+            android:contentDescription="@null"
+            app:srcCompat="@drawable/ic_outline_person_24"
+            tools:src="@tools:sample/avatars" />
+
+        <androidx.appcompat.widget.AppCompatImageView
+            android:id="@+id/not_synced_yet"
+            android:layout_width="16dp"
+            android:layout_height="16dp"
+            android:layout_gravity="bottom|end"
+            android:contentDescription="@string/not_synced_yet"
+            android:visibility="gone"
+            app:srcCompat="@drawable/sym_sync"
+            app:tint="?attr/colorPrimary"
+            tools:visibility="visible" />
+    </FrameLayout>
 
     <LinearLayout
-        android:id="@+id/parentContainer"
-        android:layout_width="match_parent"
+        android:layout_width="0dp"
         android:layout_height="wrap_content"
-        android:layout_marginStart="54dp"
-        android:layout_marginBottom="@dimen/spacer_1x"
-        android:orientation="horizontal"
-        android:visibility="gone"
-        tools:visibility="visible">
-
-        <View
-            android:id="@+id/parentBorder"
-            android:layout_width="2dp"
-            android:layout_height="match_parent"
-            android:background="?attr/colorSecondary" />
-
-        <TextView
-            android:id="@+id/parent"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:ellipsize="end"
-            android:maxLines="@integer/comment_parent_max_lines"
-            android:paddingVertical="@dimen/spacer_1hx"
-            android:paddingStart="@dimen/spacer_1x"
-            android:paddingEnd="@null"
-            android:textColor="?attr/colorOnSurfaceVariant"
-            tools:text="@tools:sample/lorem/random" />
-    </LinearLayout>
-
-    <LinearLayout
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:baselineAligned="false"
-        android:orientation="horizontal">
-
-        <FrameLayout
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_marginEnd="@dimen/spacer_1x">
-
-            <androidx.appcompat.widget.AppCompatImageView
-                android:id="@+id/avatar"
-                android:layout_width="@dimen/avatar_size"
-                android:layout_height="@dimen/avatar_size"
-                android:layout_gravity="center"
-                android:layout_margin="@dimen/spacer_1x"
-                android:contentDescription="@null"
-                app:srcCompat="@drawable/ic_outline_person_24"
-                tools:srcCompat="@tools:sample/avatars" />
-
-            <androidx.appcompat.widget.AppCompatImageView
-                android:id="@+id/not_synced_yet"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_gravity="bottom|end"
-                android:visibility="gone"
-                app:srcCompat="@drawable/ic_sync_18dp"
-                app:tint="?attr/colorPrimary"
-                tools:visibility="visible" />
-        </FrameLayout>
+        android:layout_weight="1"
+        android:background="@drawable/bg_comment_bubble"
+        android:orientation="vertical"
+        android:paddingHorizontal="14dp"
+        android:paddingTop="10dp"
+        android:paddingBottom="12dp">
 
         <LinearLayout
-            android:layout_width="0dp"
+            android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_weight="1"
-            android:orientation="vertical">
+            android:gravity="center_vertical"
+            android:orientation="horizontal">
 
-            <LinearLayout
-                android:layout_width="match_parent"
+            <com.google.android.material.textview.MaterialTextView
+                android:id="@+id/actorDisplayName"
+                android:layout_width="0dp"
                 android:layout_height="wrap_content"
-                android:orientation="horizontal">
-
-                <com.google.android.material.textview.MaterialTextView
-                    android:id="@+id/actorDisplayName"
-                    android:layout_width="0dp"
-                    android:layout_height="wrap_content"
-                    android:layout_weight="1"
-                    android:textAppearance="?attr/textAppearanceListItem"
-                    android:textColor="?attr/colorOnSurface"
-                    tools:text="@tools:sample/full_names" />
-
-                <com.google.android.material.textview.MaterialTextView
-                    android:id="@+id/creationDateTime"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:layout_gravity="center"
-                    android:textAppearance="?attr/textAppearanceListItemSecondary"
-                    android:textColor="?attr/colorOnSurface"
-                    android:textColorHighlight="?attr/colorOnSurfaceVariant"
-                    tools:text="@tools:sample/date/day_of_week" />
-            </LinearLayout>
-
-            <it.niedermann.android.markdown.MarkdownViewerImpl
-                android:id="@+id/message"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_gravity="center"
-                android:autofillHints="@null"
-                android:textAppearance="?attr/textAppearanceListItem"
+                android:layout_weight="1"
+                android:ellipsize="end"
+                android:maxLines="1"
+                android:textAppearance="?attr/textAppearanceTitleSmall"
                 android:textColor="?attr/colorOnSurface"
-                tools:maxLength="200"
+                tools:text="@tools:sample/full_names" />
+
+            <com.google.android.material.textview.MaterialTextView
+                android:id="@+id/creationDateTime"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="@dimen/spacer_1x"
+                android:textAppearance="?attr/textAppearanceBodySmall"
+                android:textColor="?attr/colorOnSurfaceVariant"
+                tools:text="5 min ago" />
+        </LinearLayout>
+
+        <!-- The comment this one replies to -->
+        <LinearLayout
+            android:id="@+id/parentContainer"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="6dp"
+            android:background="@drawable/bg_quote"
+            android:orientation="horizontal"
+            android:padding="@dimen/spacer_1x"
+            android:visibility="gone"
+            tools:visibility="visible">
+
+            <View
+                android:id="@+id/parentBorder"
+                android:layout_width="3dp"
+                android:layout_height="match_parent"
+                android:background="?attr/colorPrimary" />
+
+            <TextView
+                android:id="@+id/parent"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:ellipsize="end"
+                android:maxLines="@integer/comment_parent_max_lines"
+                android:paddingStart="@dimen/spacer_1x"
+                android:paddingEnd="@null"
+                android:textAppearance="?attr/textAppearanceBodySmall"
+                android:textColor="?attr/colorOnSurfaceVariant"
                 tools:text="@tools:sample/lorem/random" />
         </LinearLayout>
+
+        <it.niedermann.android.markdown.MarkdownViewerImpl
+            android:id="@+id/message"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="4dp"
+            android:autofillHints="@null"
+            android:textAppearance="?attr/textAppearanceBodyLarge"
+            android:textColor="?attr/colorOnSurface"
+            tools:text="@tools:sample/lorem/random" />
     </LinearLayout>
 </LinearLayout>

@@ -156,6 +156,10 @@ public class CardCommentsFragment extends Fragment implements Themed, CommentEdi
     @Override
     public void onViewCreated(@NonNull View view, @Nullable Bundle savedInstanceState) {
         super.onViewCreated(view, savedInstanceState);
+        // Zombie fragment, see onCreateView: the activity is already finishing and the adapter has not been created
+        if (editCardViewModel.getFullCard() == null) {
+            return;
+        }
         if (editCardViewModel.canEdit()) {
             KeyboardUtils.showKeyboardForEditText(binding.message);
         }
@@ -197,9 +201,6 @@ public class CardCommentsFragment extends Fragment implements Themed, CommentEdi
         final var utils = ThemeUtils.of(color, requireContext());
 
         utils.deck.themeEmptyContentView(binding.emptyContentView);
-        utils.platform.colorViewBackground(binding.addCommentLayout);
-        utils.material.themeFAB(binding.fab);
-        utils.material.colorTextInputLayout(binding.messageWrapper);
 
         Stream.of(
                 binding.replyCommentIcon,

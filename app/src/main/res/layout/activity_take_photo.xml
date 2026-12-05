@@ -22,7 +22,7 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_alignParentBottom="true"
-            android:background="@color/mdtp_transparent_black"
+            android:background="@color/photo_controls_background"
             app:layout_constraintBottom_toBottomOf="parent"
             android:fitsSystemWindows="true">
 

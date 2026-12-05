@@ -28,7 +28,7 @@ jobs:
           check-latest: true
           cache: 'gradle'
       - name: Lint
-        run: bash ./gradlew lintDebug --stacktrace --no-configuration-cache
+        run: bash ./gradlew lintDevDebug --stacktrace --no-configuration-cache
 
   test:
     name: Unit tests

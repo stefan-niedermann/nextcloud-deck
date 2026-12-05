@@ -22,6 +22,6 @@
         android:layout_height="match_parent"
         android:visibility="gone"
         app:description="@string/no_activities"
-        app:image="@drawable/ic_outline_flash_72"
+        app:image="@drawable/sym_history"
         app:title="@string/activity" />
 </FrameLayout>

@@ -3,10 +3,13 @@ package it.niedermann.nextcloud.deck.ui;
 import android.annotation.SuppressLint;
 import android.content.Intent;
 import android.net.Uri;
+import android.os.Bundle;
 import android.view.View;
 
 import androidx.annotation.NonNull;
+import androidx.annotation.Nullable;
 import androidx.appcompat.app.AppCompatActivity;
+import androidx.lifecycle.MutableLiveData;
 import androidx.lifecycle.ViewModelProvider;
 
 import java.util.concurrent.ExecutorService;
@@ -22,7 +25,6 @@ import it.niedermann.nextcloud.deck.ui.exception.ExceptionDialogFragment;
 import it.niedermann.nextcloud.deck.ui.exception.ExceptionHandler;
 import it.niedermann.nextcloud.deck.ui.theme.ThemeUtils;
 import it.niedermann.nextcloud.deck.ui.theme.Themed;
-import it.niedermann.nextcloud.deck.util.CallbackUtil;
 import okhttp3.Headers;
 
 /**
@@ -34,11 +36,20 @@ public class PushNotificationActivity extends AppCompatActivity implements Theme
     private ActivityPushNotificationBinding binding;
     private PushNotificationViewModel viewModel;
     private final ExecutorService executor = Executors.newSingleThreadExecutor();
+    /**
+     * Results of the lookup are delivered here, so they reach the UI as soon as this activity is started again in case
+     * the user left it during the lookup.
+     */
+    private final MutableLiveData<Runnable> lookupResult = new MutableLiveData<>();
     private Intent intent;
 
+    /**
+     * Set up once in onCreate (not in onResume): returning e. g. from the browser fallback must neither reset the
+     * screen nor start the lookup again.
+     */
     @Override
-    protected void onResume() {
-        super.onResume();
+    protected void onCreate(@Nullable Bundle savedInstanceState) {
+        super.onCreate(savedInstanceState);
 
         Thread.currentThread().setUncaughtExceptionHandler(new ExceptionHandler(this));
 
@@ -55,21 +66,22 @@ public class PushNotificationActivity extends AppCompatActivity implements Theme
 
         binding.progress.setIndeterminate(true);
         viewModel.getAccount().observe(this, this::applyTheme);
+        lookupResult.observe(this, Runnable::run);
         executor.submit(() -> viewModel.getCardInformation(intent.getExtras(), new PushNotificationViewModel.PushNotificationCallback() {
             @Override
             public void onResponse(@NonNull PushNotificationViewModel.CardInformation cardInformation, Headers headers) {
-                CallbackUtil.runOnUiThread(PushNotificationActivity.this, () -> openCardOnSubmit(cardInformation.account, cardInformation.localBoardId, cardInformation.localCardId));
+                lookupResult.postValue(() -> openCardOnSubmit(cardInformation.account, cardInformation.localBoardId, cardInformation.localCardId));
             }
 
             @Override
             public void fallbackToBrowser(@NonNull Uri uri) {
-                CallbackUtil.runOnUiThread(PushNotificationActivity.this, () -> PushNotificationActivity.this.fallbackToBrowser(uri));
+                lookupResult.postValue(() -> PushNotificationActivity.this.fallbackToBrowser(uri));
             }
 
             @Override
             @SuppressLint("MissingSuperCall")
             public void onError(Throwable throwable) {
-                CallbackUtil.runOnUiThread(PushNotificationActivity.this, () -> displayError(throwable));
+                lookupResult.postValue(() -> displayError(throwable));
             }
         }));
     }

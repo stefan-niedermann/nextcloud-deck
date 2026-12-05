@@ -91,7 +91,7 @@ public class DeckViewThemeUtils extends ViewThemeUtilsBase {
         withScheme(emptyContentView.getContext(), scheme -> {
             platform.colorImageView(emptyContentView.getImage(), ColorRole.ON_SURFACE_VARIANT);
             platform.colorTextView(emptyContentView.getTitle(), ColorRole.ON_BACKGROUND);
-            platform.colorTextView(emptyContentView.getDescription(), ColorRole.ON_BACKGROUND);
+            platform.colorTextView(emptyContentView.getDescription(), ColorRole.ON_SURFACE_VARIANT);
             return emptyContentView;
         });
     }

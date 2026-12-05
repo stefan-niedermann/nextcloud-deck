@@ -6,7 +6,8 @@
     android:layout_height="wrap_content"
     android:background="?attr/selectableItemBackground"
     android:orientation="horizontal"
-    android:padding="@dimen/spacer_2x">
+    android:paddingHorizontal="@dimen/spacer_2x"
+    android:paddingVertical="10dp">
 
     <FrameLayout
         android:layout_width="@dimen/avatar_size"
@@ -18,10 +19,11 @@
             android:layout_width="match_parent"
             android:layout_height="match_parent"
             android:layout_gravity="center"
+            android:background="@drawable/bg_symbol_circle"
             android:contentDescription="@null"
-            android:padding="@dimen/spacer_1hx"
-            app:srcCompat="@drawable/ic_outline_attach_file_24"
-            app:tint="?attr/colorSecondary" />
+            android:padding="9dp"
+            app:srcCompat="@drawable/sym_attach_file"
+            app:tint="?attr/colorOnSurfaceVariant" />
 
         <ImageView
             android:id="@+id/not_synced_yet"
@@ -30,7 +32,7 @@
             android:layout_gravity="bottom|end"
             android:contentDescription="@string/not_synced_yet"
             android:visibility="gone"
-            app:srcCompat="@drawable/ic_sync_18dp"
+            app:srcCompat="@drawable/sym_sync"
             app:tint="?attr/colorPrimary"
             tools:visibility="visible" />
     </FrameLayout>
@@ -42,7 +44,7 @@
         android:layout_gravity="center"
         android:layout_marginEnd="@dimen/spacer_1x"
         android:layout_weight="1"
-        android:textAppearance="?attr/textAppearanceListItem"
+        android:textAppearance="?attr/textAppearanceBodyLarge"
         android:textColor="?attr/colorOnSurface"
         tools:maxLength="30"
         tools:text="@tools:sample/lorem/random" />
@@ -58,7 +60,7 @@
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_gravity="end"
-            android:textAppearance="?attr/textAppearanceListItemSecondary"
+            android:textAppearance="?attr/textAppearanceBodySmall"
             android:textColor="?attr/colorOnSurfaceVariant"
             tools:text="1.98 MB" />
 
@@ -67,7 +69,7 @@
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_gravity="end"
-            android:textAppearance="?attr/textAppearanceListItemSecondary"
+            android:textAppearance="?attr/textAppearanceBodySmall"
             android:textColor="?attr/colorOnSurfaceVariant"
             tools:text="Mar 4" />
     </LinearLayout>

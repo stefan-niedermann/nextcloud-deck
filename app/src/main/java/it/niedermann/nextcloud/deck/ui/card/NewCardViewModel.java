@@ -8,10 +8,15 @@ import android.content.Intent;
 import android.text.TextUtils;
 
 import androidx.annotation.NonNull;
+import androidx.annotation.Nullable;
 
 import com.nextcloud.android.sso.exceptions.NextcloudFilesAppAccountNotFoundException;
 
+import java.time.Instant;
+import java.util.ArrayList;
+import java.util.List;
 import java.util.concurrent.CompletableFuture;
+import java.util.concurrent.CompletionException;
 import java.util.concurrent.CompletionStage;
 
 import it.niedermann.nextcloud.deck.model.Account;
@@ -33,10 +38,29 @@ public class NewCardViewModel extends SyncViewModel {
     }
 
     public CompletableFuture<FullCard> createFullCard(long accountId, long boardId, long stackId, String content) {
+        return createFullCard(accountId, boardId, stackId, content, null, false);
+    }
+
+    /**
+     * @param dueDate    optional due date of the new card
+     * @param assignToMe whether the new card should be assigned to the user of the given account
+     */
+    public CompletableFuture<FullCard> createFullCard(long accountId, long boardId, long stackId, String content, @Nullable Instant dueDate, boolean assignToMe) {
         final var result = new CompletableFuture<FullCard>();
 
         supplyAsync(() -> baseRepository.readAccountDirectly(accountId))
-                .thenAcceptAsync(account -> syncRepository.createFullCard(accountId, boardId, stackId, createFullCard(account.getServerDeckVersionAsObject(), content),
+                .thenApplyAsync(account -> {
+                    final var fullCard = createFullCard(account.getServerDeckVersionAsObject(), content);
+                    fullCard.getCard().setDueDate(dueDate);
+                    if (assignToMe) {
+                        final var me = baseRepository.getUserByUidDirectly(accountId, account.getUserName());
+                        if (me != null) {
+                            fullCard.setAssignedUsers(new ArrayList<>(List.of(me)));
+                        }
+                    }
+                    return fullCard;
+                })
+                .thenAcceptAsync(fullCard -> syncRepository.createFullCard(accountId, boardId, stackId, fullCard,
                         new IResponseCallback<>() {
                             @Override
                             public void onResponse(FullCard response, Headers headers) {
@@ -48,7 +72,15 @@ public class NewCardViewModel extends SyncViewModel {
                                 IResponseCallback.super.onError(throwable);
                                 result.completeExceptionally(throwable);
                             }
-                        }));
+                        }))
+                // E. g. reading the account failed: without this, the result would never complete and the dialog would
+                // show its progress indicator forever
+                .exceptionally(throwable -> {
+                    result.completeExceptionally(throwable instanceof CompletionException && throwable.getCause() != null
+                            ? throwable.getCause()
+                            : throwable);
+                    return null;
+                });
         return result;
     }
 
