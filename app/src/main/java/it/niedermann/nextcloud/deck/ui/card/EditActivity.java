@@ -22,6 +22,8 @@ import com.google.android.material.tabs.TabLayout;
 import com.google.android.material.tabs.TabLayoutMediator;
 import com.nextcloud.android.sso.exceptions.NextcloudFilesAppAccountNotFoundException;
 
+import java.util.Objects;
+
 import it.niedermann.android.reactivelivedata.ReactiveLiveData;
 import it.niedermann.nextcloud.deck.DeckLog;
 import it.niedermann.nextcloud.deck.R;
@@ -161,7 +163,14 @@ public class EditActivity extends AppCompatActivity {
                                             .setPositiveButton(R.string.simple_close, (a, b) -> super.finish())
                                             .show();
                                 } else {
-                                    viewModel.initializeExistingCard(boardLocalId, fullCard, account.getServerDeckVersionAsObject().isSupported());
+                                    final var cardInEditing = viewModel.getFullCard();
+                                    if (cardInEditing != null && Objects.equals(cardInEditing.getLocalId(), fullCard.getLocalId())) {
+                                        // The ViewModel survived a recreation of this activity (e. g. rotation) and still holds the
+                                        // unsaved changes of the user. The restored tabs are bound to it, so it must not be replaced.
+                                        DeckLog.verbose("Keeping unsaved changes of card", cardLocalId);
+                                    } else {
+                                        viewModel.initializeExistingCard(boardLocalId, fullCard, account.getServerDeckVersionAsObject().isSupported());
+                                    }
                                     invalidateOptionsMenu();
                                     setupViewPager(account);
                                     setupTitle();

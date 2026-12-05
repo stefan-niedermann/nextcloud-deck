@@ -157,7 +157,12 @@ public class UpcomingCardsActivity extends AppCompatActivity implements Themed, 
             public void onError(Throwable throwable) {
                 IResponseCallback.super.onError(throwable);
                 if (SyncRepository.isNoOnVoidError(throwable)) {
-                    ExceptionDialogFragment.newInstance(throwable, null).show(getSupportFragmentManager(), ExceptionDialogFragment.class.getSimpleName());
+                    // Called on a worker thread, the activity might be stopped or destroyed in the meantime
+                    runOnUiThread(() -> {
+                        if (!isDestroyed() && !getSupportFragmentManager().isStateSaved()) {
+                            ExceptionDialogFragment.newInstance(throwable, null).show(getSupportFragmentManager(), ExceptionDialogFragment.class.getSimpleName());
+                        }
+                    });
                 }
             }
         });

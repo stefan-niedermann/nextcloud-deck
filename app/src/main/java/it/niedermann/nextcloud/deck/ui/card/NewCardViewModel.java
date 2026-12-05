@@ -7,11 +7,16 @@ import android.content.Context;
 import android.content.Intent;
 import android.text.TextUtils;
 
+import androidx.annotation.MainThread;
 import androidx.annotation.NonNull;
+import androidx.annotation.Nullable;
+import androidx.lifecycle.LiveData;
+import androidx.lifecycle.MutableLiveData;
 
 import com.nextcloud.android.sso.exceptions.NextcloudFilesAppAccountNotFoundException;
 
 import java.util.concurrent.CompletableFuture;
+import java.util.concurrent.CompletionException;
 import java.util.concurrent.CompletionStage;
 
 import it.niedermann.nextcloud.deck.model.Account;
@@ -24,8 +29,58 @@ import okhttp3.Headers;
 
 public class NewCardViewModel extends SyncViewModel {
 
+    /**
+     * Held here instead of in the {@link NewCardDialog}, because the dialog might get recreated (e. g. on rotation)
+     * while the card is being created. A recreated dialog must neither allow to create the card a second time nor miss
+     * the result.
+     */
+    private final MutableLiveData<Boolean> creationPending = new MutableLiveData<>(false);
+    private final MutableLiveData<CreationResult> creationResult = new MutableLiveData<>(null);
+
     public NewCardViewModel(@NonNull Application application, @NonNull Account account) throws NextcloudFilesAppAccountNotFoundException {
         super(application, account);
+    }
+
+    @MainThread
+    public void createCard(long accountId, long boardId, long stackId, @NonNull String content, boolean openOnSuccess) {
+        creationPending.setValue(true);
+        createFullCard(accountId, boardId, stackId, content).whenComplete((fullCard, throwable) -> {
+            // Posted in this order, so the result is known before the dialog shows the input again
+            creationResult.postValue(new CreationResult(fullCard, throwable, boardId, openOnSuccess));
+            creationPending.postValue(false);
+        });
+    }
+
+    public LiveData<Boolean> isCreationPending() {
+        return creationPending;
+    }
+
+    public LiveData<CreationResult> getCreationResult() {
+        return creationResult;
+    }
+
+    /**
+     * Must be called once a {@link CreationResult} has been handled, otherwise the next dialog would handle it again.
+     */
+    @MainThread
+    public void consumeCreationResult() {
+        creationResult.setValue(null);
+    }
+
+    public static class CreationResult {
+        @Nullable
+        public final FullCard fullCard;
+        @Nullable
+        public final Throwable throwable;
+        public final long boardId;
+        public final boolean openOnSuccess;
+
+        private CreationResult(@Nullable FullCard fullCard, @Nullable Throwable throwable, long boardId, boolean openOnSuccess) {
+            this.fullCard = fullCard;
+            this.throwable = throwable;
+            this.boardId = boardId;
+            this.openOnSuccess = openOnSuccess;
+        }
     }
 
     public CompletableFuture<Account> getCurrentAccount() {
@@ -48,7 +103,15 @@ public class NewCardViewModel extends SyncViewModel {
                                 IResponseCallback.super.onError(throwable);
                                 result.completeExceptionally(throwable);
                             }
-                        }));
+                        }))
+                // E. g. reading the account failed: without this, the result would never complete and the dialog would
+                // show its progress indicator forever
+                .exceptionally(throwable -> {
+                    result.completeExceptionally(throwable instanceof CompletionException && throwable.getCause() != null
+                            ? throwable.getCause()
+                            : throwable);
+                    return null;
+                });
         return result;
     }
 

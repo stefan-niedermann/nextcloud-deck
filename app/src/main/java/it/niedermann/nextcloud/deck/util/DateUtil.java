@@ -25,11 +25,13 @@ public final class DateUtil {
 
     public static CharSequence getRelativeDateTimeString(@NonNull Context context, long time) {
         final long now = ZonedDateTime.now().toInstant().toEpochMilli();
-        if ((now - time) < 60_000 && now > time) {
-            // < 60 seconds → seconds ago
+        if (Math.abs(now - time) < 60_000) {
+            // Less than 60 seconds away → "just now".
+            // Also covers timestamps slightly in the future (e. g. a comment created on a server whose clock is a few
+            // seconds ahead), which would otherwise be displayed as "In 0 seconds".
             return context.getString(R.string.seconds_ago);
         } else {
-            // in the future or past (larger than 60 seconds)
+            // in the future or past (more than 60 seconds)
             final String dateTimeString = DateUtils.getRelativeDateTimeString(
                     context,
                     time,

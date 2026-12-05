@@ -16,7 +16,6 @@ import android.widget.Toast;
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.fragment.app.DialogFragment;
-import androidx.lifecycle.MutableLiveData;
 import androidx.lifecycle.ViewModelProvider;
 
 import com.google.android.material.dialog.MaterialAlertDialogBuilder;
@@ -40,7 +39,6 @@ public class NewCardDialog extends ThemedDialogFragment implements DialogInterfa
     private PrepareCreateViewModel viewModel;
     private CreateCardListener createCardListener;
     private DialogNewCardBinding binding;
-    private final MutableLiveData<Boolean> isPending = new MutableLiveData<>(false);
 
     private static final String KEY_ACCOUNT = "account";
     private static final String KEY_BOARD_ID = "board_id";
@@ -98,7 +96,16 @@ public class NewCardDialog extends ThemedDialogFragment implements DialogInterfa
             dialog.getButton(DialogInterface.BUTTON_NEGATIVE).setEnabled(inputIsValid);
         }));
 
-        distinctUntilChanged(isPending).observe(this, isPending -> {
+        if (savedInstanceState == null && !Boolean.TRUE.equals(newCardViewModel.isCreationPending().getValue())) {
+            // A result of a previous dialog, which has been closed in another way, must not be handled by this new dialog
+            newCardViewModel.consumeCreationResult();
+        }
+
+        // The state is kept in the ViewModel, so a dialog recreated during the creation (e. g. on rotation) still shows the
+        // progress, does not allow to create the card a second time and gets the result
+        distinctUntilChanged(newCardViewModel.isCreationPending()).observe(this, isPending -> {
+            // Closing the dialog while the card is being created would lose the result
+            setCancelable(!isPending);
             if (isPending) {
                 binding.inputWrapper.setVisibility(View.INVISIBLE);
                 binding.progressCircular.setVisibility(View.VISIBLE);
@@ -107,8 +114,16 @@ public class NewCardDialog extends ThemedDialogFragment implements DialogInterfa
             } else {
                 binding.inputWrapper.setVisibility(View.VISIBLE);
                 binding.progressCircular.setVisibility(View.GONE);
-                dialog.getButton(DialogInterface.BUTTON_POSITIVE).setEnabled(true);
-                dialog.getButton(DialogInterface.BUTTON_NEGATIVE).setEnabled(true);
+                final boolean inputIsValid = inputIsValid(binding.input.getText());
+                dialog.getButton(DialogInterface.BUTTON_POSITIVE).setEnabled(inputIsValid);
+                dialog.getButton(DialogInterface.BUTTON_NEGATIVE).setEnabled(inputIsValid);
+            }
+        });
+
+        newCardViewModel.getCreationResult().observe(this, result -> {
+            if (result != null) {
+                newCardViewModel.consumeCreationResult();
+                onCreationFinished(result);
             }
         });
 
@@ -148,39 +163,50 @@ public class NewCardDialog extends ThemedDialogFragment implements DialogInterfa
                 return;
             }
         }
-        if (Boolean.FALSE.equals(isPending.getValue())) {
-            isPending.setValue(true);
-            final var currentUserInput = binding.input.getText();
-            if (inputIsValid(currentUserInput)) {
-                // TODO Check args in onAttach
-                final var args = getArguments();
-                assert args != null;
-                newCardViewModel.createFullCard(account.getId(), args.getLong(KEY_BOARD_ID), args.getLong(KEY_STACK_ID), currentUserInput.toString()).whenCompleteAsync((fullCard, throwable) -> {
-                    if (throwable != null) {
-                        isPending.setValue(false);
-                        if (throwable instanceof OfflineException) {
-                            Toast.makeText(requireContext(), ((OfflineException) throwable).getReason().getMessage(), Toast.LENGTH_LONG).show();
-                        } else {
-                            newCardViewModel.getCurrentAccount()
-                                    .thenAcceptAsync(account -> ExceptionDialogFragment
-                                            .newInstance(throwable, account)
-                                            .show(getChildFragmentManager(), ExceptionDialogFragment.class.getSimpleName()), getMainExecutor(requireContext()));
-                        }
-                    } else {
-                        createCardListener.onCardCreated(fullCard);
-                        if (openOnSuccess) {
-                            newCardViewModel
-                                    .createEditIntent(requireContext(), fullCard.getAccountId(), args.getLong(KEY_BOARD_ID), fullCard.getLocalId())
-                                    .thenAcceptAsync(this::startActivity, getMainExecutor(requireContext()));
-                        }
-                        dismiss();
-                    }
-                }, getMainExecutor(requireContext()));
+        if (Boolean.TRUE.equals(newCardViewModel.isCreationPending().getValue())) {
+            return;
+        }
+        final var currentUserInput = binding.input.getText();
+        if (inputIsValid(currentUserInput)) {
+            final var args = requireArguments();
+            newCardViewModel.createCard(account.getId(), args.getLong(KEY_BOARD_ID), args.getLong(KEY_STACK_ID), currentUserInput.toString(), openOnSuccess);
+        } else {
+            binding.inputWrapper.setError(getString(R.string.title_is_mandatory));
+            binding.input.requestFocus();
+        }
+    }
+
+    /**
+     * Called on the UI thread by the currently displayed instance of this dialog, which is not necessarily the one which
+     * started the creation.
+     */
+    private void onCreationFinished(@NonNull NewCardViewModel.CreationResult result) {
+        final var throwable = result.throwable;
+        final var fullCard = result.fullCard;
+        if (throwable != null) {
+            if (throwable instanceof OfflineException offlineException) {
+                Toast.makeText(requireContext(), offlineException.getReason().getMessage(), Toast.LENGTH_LONG).show();
             } else {
-                binding.inputWrapper.setError(getString(R.string.title_is_mandatory));
-                binding.input.requestFocus();
-                isPending.setValue(false);
+                newCardViewModel.getCurrentAccount()
+                        .thenAcceptAsync(account -> {
+                            if (isAdded() && !getChildFragmentManager().isStateSaved()) {
+                                ExceptionDialogFragment
+                                        .newInstance(throwable, account)
+                                        .show(getChildFragmentManager(), ExceptionDialogFragment.class.getSimpleName());
+                            }
+                        }, getMainExecutor(requireContext()));
             }
+        } else if (fullCard != null) {
+            createCardListener.onCardCreated(fullCard);
+            if (result.openOnSuccess) {
+                // The intent is created asynchronously, when this dialog has already been dismissed and is no longer
+                // attached. The intent is flagged with FLAG_ACTIVITY_NEW_TASK, so it can be started from the application.
+                final var appContext = requireContext().getApplicationContext();
+                newCardViewModel
+                        .createEditIntent(appContext, fullCard.getAccountId(), result.boardId, fullCard.getLocalId())
+                        .thenAcceptAsync(appContext::startActivity, getMainExecutor(appContext));
+            }
+            dismiss();
         }
     }
 

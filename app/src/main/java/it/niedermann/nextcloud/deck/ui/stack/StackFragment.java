@@ -183,7 +183,8 @@ public class StackFragment extends Fragment implements Themed, DragAndDropTab<Ca
             public void onError(Throwable throwable) {
                 IResponseCallback.super.onError(throwable);
                 if (SyncRepository.isNoOnVoidError(throwable)) {
-                    ExceptionDialogFragment.newInstance(throwable, null).show(getChildFragmentManager(), ExceptionDialogFragment.class.getSimpleName());
+                    // Called on a worker thread
+                    showExceptionDialog(throwable, originAccountId);
                 }
             }
         });
@@ -310,10 +311,15 @@ public class StackFragment extends Fragment implements Themed, DragAndDropTab<Ca
 
     @AnyThread
     private void showExceptionDialog(@NonNull Throwable throwable, long accountId) {
-        stackViewModel.getAccountFuture(accountId).thenAcceptAsync(account -> ExceptionDialogFragment
-                        .newInstance(throwable, account)
-                        .show(getChildFragmentManager(), ExceptionDialogFragment.class.getSimpleName()),
-                ContextCompat.getMainExecutor(requireContext()));
+        stackViewModel.getAccountFuture(accountId).thenAcceptAsync(account -> {
+                    // The fragment might have been detached or stopped in the meantime
+                    if (isAdded() && !getChildFragmentManager().isStateSaved()) {
+                        ExceptionDialogFragment
+                                .newInstance(throwable, account)
+                                .show(getChildFragmentManager(), ExceptionDialogFragment.class.getSimpleName());
+                    }
+                },
+                ContextCompat.getMainExecutor(activity.getApplicationContext()));
     }
 
     @Override
