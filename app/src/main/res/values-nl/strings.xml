@@ -1,7 +1,7 @@
 <resources>
     <string name="navigation_drawer_open">Open navigatie</string>
     <string name="navigation_drawer_close">Sluit navigatie</string>
-    <string name="hint_search_deck">Zoeken kaarten</string>
+    <string name="hint_search_deck">Zoeken in Deck</string>
 
     <string name="simple_add">Toevoegen</string>
     <string name="simple_save">Bewaren</string>
@@ -12,7 +12,7 @@
     <string name="simple_appearance">Uiterlijk</string>
     <string name="simple_error">Fout</string>
     <string name="simple_exception">Uitzondering</string>
-    <string name="simple_close">Sluit</string>
+    <string name="simple_close">Sluiten</string>
     <string name="simple_filter">Filter</string>
     <string name="simple_reset">Herstellen</string>
     <string name="simple_discard">Weggooien</string>
@@ -75,21 +75,23 @@
 
     <string name="add_account">Account toevoegen</string>
     <string name="choose_account">Kies account</string>
-    <string name="add_card">Toevoegen kaart</string>
+    <string name="add_card">Kaart toevoegen</string>
     <string name="activity">Activiteit</string>
-    <string name="add_list">Stapel toevoegen</string>
-    <string name="rename_list">Stapel hernoemen</string>
-    <string name="delete_list">Stapel verwijderen</string>
+    <string name="add_list">Lijst toevoegen</string>
+    <string name="rename_list">Lijst hernoemen</string>
+    <string name="delete_list">Lijst verwijderen</string>
     <string name="label_menu">menu</string>
     <string name="action_card_assign">Wijs kaart toe aan mij</string>
-    <string name="action_card_unassign">Kaart van mij terughalen</string>
+    <string name="action_card_unassign">Kaart niet meer aan mij toewijzen</string>
     <string name="action_card_archive">Archiveer kaart</string>
     <string name="action_card_delete">Verwijderen kaart</string>
     <string name="add_board">Toevoegen bord</string>
 
     <string name="label_clear_due_date">Wis vervaldatum</string>
+    <string name="label_clear_start_date">Startdatum wissen</string>
     <string name="label_clear_done">Niet gedaan</string>
     <string name="label_due_at">Vervalt op: %1$s</string>
+    <string name="label_start_at">Start: %1$s</string>
     <string name="label_add">Toevoegen %1$s</string>
 
     <string name="card_edit_details">Details</string>
@@ -105,27 +107,27 @@
     <string name="no_lists_yet">Nog geen lijsten</string>
     <string name="do_you_want_to_save_your_changes">Wil je de wijzigingen opslaan?</string>
     <string name="do_you_want_to_archive_all_cards_of_the_list">Wil je alle kaarten van %1$s archiveren?</string>
-    <string name="do_you_want_to_archive_all_cards_of_the_filtered_list">Wil je alle gefilterde kaarten van  %1$s archiveren?</string>
+    <string name="do_you_want_to_archive_all_cards_of_the_filtered_list">Wil je alle gefilterde kaarten van %1$s archiveren?</string>
     <plurals name="do_you_want_to_delete_the_current_list">
-        <item quantity="one">Dit zal deze %1$dkaart permanent van de lijst verwijderen.</item>
-        <item quantity="other">Dit zal alle %1$dkaarten definitief uit de stapel verwijderen.</item>
+        <item quantity="one">Hiermee wordt %1$d kaart van deze lijst definitief verwijderd.</item>
+        <item quantity="other">Hiermee worden alle %1$d kaarten van deze lijst definitief verwijderd.</item>
     </plurals>
     <plurals name="do_you_want_to_delete_the_label">
         <item quantity="one">Dit zal het label van %1$d verwijderen.</item>
         <item quantity="other">Dit zal het label van %1$d kaarten verwijderen.</item>
     </plurals>
-    <string name="add_a_new_list_using_the_button">Voeg een nieuwe stapel toe met de + knop</string>
+    <string name="add_a_new_list_using_the_button">Tik op + om een nieuwe lijst toe te voegen</string>
     <string name="add_a_new_card_using_the_button">Voeg een nieuwe kaart toe met de \'+\' knop</string>
-    <string name="deck_outdated_please_update">De versie van deze Deck-app is te oud (%1$s). Update de app om te gebruikem als client.</string>
+    <string name="deck_outdated_please_update">De versie van je Deck-webapp is te oud (%1$s). Werk deze bij om deze Android-app als client te gebruiken.</string>
     <string name="delete_board_message">Dit zal dit bord inclusief alle stapels en kaarten definitief verwijderen.</string>
     <string name="settings_theme_title">Thema</string>
     <string name="settings_compact_title">Compacte modus</string>
-    <string name="settings_cover_images_title">Cover afbeeldingen</string>
+    <string name="settings_cover_images_title">Coverafbeeldingen</string>
     <string name="settings_debugging">Foutopsporingslogboeken</string>
-    <string name="settings_etags">Gebruik ETags</string>
+    <string name="settings_etags">ETags gebruiken</string>
     <string name="settings_etags_summary">Versnelt het synchroniseren</string>
     <string name="settings_background_sync">Achtergrond synchronisatie</string>
-    <string name="settings_push_notifications">Push meldingen</string>
+    <string name="settings_push_notifications">Pushmeldingen</string>
     <string name="settings_compress_image_attachments">Afbeeldingen comprimeren bij uploaden</string>
     <string name="search_in">Zoeken in %1$s</string>
     <string name="settings_compress_image_attachments_summary">Snellere upload, lagere kwaliteit</string>
@@ -154,7 +156,7 @@
     <string name="title_is_mandatory">Titel is verplicht</string>
     <string name="provide_at_least_a_title_or_description">Geef ten minste een titel of beschrijving op</string>
     <string name="welcome_text">Welkom bij %1$s</string>
-    <string name="welcome_text_further_accounts">Voeg een andere account toe</string>
+    <string name="welcome_text_further_accounts">Nog een account toevoegen</string>
     <string name="share_add_to_card">Toevoegen aan kaart</string>
     <string name="share_success">Succesvol %1$s toegevoegd aan %2$s</string>
     <string name="add_comment">Reactie toevoegen</string>
@@ -167,8 +169,8 @@
     <string name="open_in_browser">Open in browser</string>
     <string name="updating_card">Kaart wordt geüpdatet...</string>
 
-    <string name="move_list_right">Verplaats de stapel naar rechts</string>
-    <string name="move_list_left">Verplaats de stapel naar links</string>
+    <string name="move_list_right">Lijst naar rechts verplaatsen</string>
+    <string name="move_list_left">Lijst naar links verplaatsen</string>
 
     <string name="filter_no_filter">Alle</string>
     <string name="filter_overdue">Vervallen</string>
@@ -191,7 +193,7 @@
     <string name="tag_already_exists">%1$s bestaat al</string>
     <string name="tag_successfully_added">%1$s succesvol toegevoegd</string>
     <string name="edit_tag">Bewerk%1$s</string>
-    <string name="mark_as_done">Markeer als voltooid</string>
+    <string name="mark_as_done">Als voltooid markeren</string>
     <string name="filter_tags_title">Labels</string>
     <string name="filter_user_title">Gebruikers</string>
     <string name="filter_duedate_title">Vervaldatum</string>
@@ -209,23 +211,26 @@
     <string name="error_edit_activity_killed_by_android">Android beëindigde de bewerkingsmodus omdat het meer systeembronnen nodig had voor andere apps.</string>
 
     <string name="error_dialog_title">Oh nee - wat nu? 🙁</string>
+    <string name="error_dialog_tip_parsing_failed">Het antwoord van je server kan niet worden verwerkt. Controleer of de app Deck op je Nextcloud-server is ingeschakeld.</string>
     <string name="error_dialog_tip_token_mismatch_retry">Probeer de app te sluiten en opnieuw te starten. Er was misschien een onjuiste verbinding met de Nextcloud-app.</string>
+    <string name="error_dialog_tip_clear_storage_might_help">Blijft het probleem bestaan, wis dan de opslag van beide apps (Nextcloud en Nextcloud Deck) en importeer je account opnieuw.</string>
     <string name="error_dialog_tip_database_upgrade_failed">Het upgraden van de database is mislukt. Gelieve het probleem te melden en opslagruimte vrij te maken om de app naar behoren te kunnen gebruiken.</string>
     <string name="error_dialog_tip_clear_storage">Je kunt de opslag leegmaken door in Android de app info te openen en kies dan Opslag →  Gegevens verwijderen.</string>
-    <string name="error_dialog_tip_offline_no_internet">Het lijkt erop dat u een synchronisatie probeerde te starten zonder internetverbinding.</string>
-    <string name="error_dialog_tip_offline_connection_refused">Verbinding werd geweigerd, controleer of uw server bereikbaar is via de webbrowser.</string>
-    <string name="error_dialog_tip_offline_connection_timeout">Verbinding verbroken, controleer of u verbonden bent met het internet. Dit kan ook gebeuren als uw server bezet is.</string>
+    <string name="error_dialog_tip_offline_no_internet">Het lijkt erop dat je een synchronisatie probeerde te starten zonder internetverbinding.</string>
+    <string name="error_dialog_tip_offline_connection_refused">De verbinding is geweigerd. Controleer of je server bereikbaar is via de webbrowser.</string>
+    <string name="error_dialog_tip_offline_connection_timeout">Time-out van de verbinding. Controleer of je met internet bent verbonden. Dit kan ook gebeuren als je server druk bezet is.</string>
     <string name="error_dialog_tip_connection_rejected">De verbinding is geweigerd. Controleer of de server wordt beschermd door een anti-floodingmechanisme. Dit is waarschijnlijk een probleem dat wordt veroorzaakt door Cloudflare-beveiligde servers.</string>
     <string name="error_dialog_tip_sync_only_on_wifi">Als je de instelling \"Alleen synchroniseren via Wi-Fi\" hebt ingeschakeld, kun je alleen synchroniseren als je met Wi-Fi bent verbonden.</string>
     <string name="error_dialog_tip_files_force_stop">Er lijkt iets mis te zijn met je Nextcloud app. Probeer alstublieft beide apps geforceerd te sluiten, zowel de Nextcloud app als de Nextcloud Deck app.</string>
     <string name="error_dialog_tip_files_delete_storage">Als geforceerd afsluiten niet helpt, probeer dan van beide apps de gegevensopslag te wissen.</string>
     <string name="error_dialog_timeout_instance">De server reageerde niet tijdig. Controleer of de Nextcloud-instantie goed werkt.</string>
-    <string name="error_dialog_timeout_toggle">Controleer je netwerk verbinding. Het kan ook helpen de dataverbinding of WIFI uit en weer aan te zetten.</string>
-    <string name="error_dialog_check_server">Je server gaf een onjuiste reactie. Controleer alstublieft of je toegang krijgt tot de Deck app via de web-interface.</string>
-    <string name="error_dialog_check_server_logs">Er is iets mis met je Nextcloud instellingen. Controleer alstublieft de server log bestanden.</string>
-    <string name="error_dialog_check_maintenance">Controleer alstublieft of je Nextcloud instantie momenteel niet in onderhouds-modus draait.</string>
+    <string name="error_dialog_timeout_toggle">Controleer je netwerkverbinding. Het kan ook helpen om mobiele data of wifi uit en weer aan te zetten.</string>
+    <string name="error_dialog_check_server">Je server gaf een onjuist antwoord. Controleer of je de app Deck kunt openen via de webinterface.</string>
+    <string name="error_dialog_check_server_logs">Er is een probleem met je Nextcloud-installatie. Bekijk de logbestanden van de server.</string>
+    <string name="error_dialog_check_maintenance">Controleer of je Nextcloud-instantie niet in onderhoudsmodus staat.</string>
     <string name="error_dialog_insufficient_storage">Je Nextcloud instantie heeft geen vrije ruimte meer. Verwijder alsjeblieft enkele bestanden om je lokale gegevens te kunnen synchroniseren.</string>
     <string name="error_dialog_we_need_info">We hebben de volgende technische informatie nodig om je te kunnen helpen: </string>
+    <string name="error_dialog_redirect">Je server antwoordde met HTTP-statuscode 302. Dat betekent dat de app Deck niet op je server is geïnstalleerd of dat er iets verkeerd is ingesteld. Dit kan komen door eigen aanpassingen in een .htaccess-bestand of door Nextcloud-apps zoals OID Client.</string>
     <string name="error_dialog_version_not_parsable">We konden de versie van de Deck-app aan de serverzijde niet bepalen. Zorg ervoor dat de app is geïnstalleerd en ingeschakeld.</string>
     <string name="error_dialog_account_might_not_be_authorized">Het account van je Nextcloud-app is mogelijk niet langer geautoriseerd.</string>
     <string name="error_dialog_user_not_found_in_database">De huidige gebruiker komt niet overeen met de gebruiker die we in onze database hebben. Als je LDAP gebruikt op je Nextcloud-instantie, heeft je Nextcloud-app mogelijk een oude gebruikers-ID opgeslagen.</string>
@@ -233,21 +238,20 @@
     <string name="error_dialog_attachment_upload_failed">Een bijlage kon niet worden opgeladen. Gelieve het op een andere manier te delen en ons in te lichten over deze fout.</string>
     <string name="error_dialog_certificate">Er lijkt iets mis te zijn met het certificaat van de server. Controleer alle accounts in de Nextcloud-app voor meer informatie.</string>
     <string name="error_dialog_tip_disable_battery_optimizations">Gelieve de batterijoptimalisatie uit te schakelen voor de Nextcloud en Deck applicatie.</string>
-    <string name="error_dialog_unknown_error">Uw Nextcloud inrichting lijkt niet bereikbaar.
-Controleer a.u.b. uw internet verbinding en of U in staat bent verbinding te maken met uw inrichting via de web browser.</string>
+    <string name="error_dialog_unknown_error">Je Nextcloud-instantie lijkt niet bereikbaar. Controleer je internetverbinding en of je via de browser verbinding kunt maken met je instantie.</string>
     <string name="error_dialog_min_version">De Android Deck app vereist minstens Nextcloud Android app versie 3.18.</string>
     <string name="error_action_open_deck_info">Open App informatie</string>
-    <string name="error_action_open_nextcloud_app">Open Nextcloud app</string>
+    <string name="error_action_open_nextcloud_app">Nextcloud-app openen</string>
     <string name="error_action_open_network">Netwerk instellingen</string>
     <string name="error_action_server_logs">Server logbestanden</string>
     <string name="error_action_open_in_browser">Openen in webbrowser</string>
     <string name="error_action_install">Installeren</string>
     <string name="error_action_report_issue">Rapporteer</string>
-    <string name="error_action_update_files_app">Update</string>
+    <string name="error_action_update_files_app">Bijwerken</string>
     <string name="info_box_maintenance_mode">Server in onderhoudsmodus</string>
     <string name="info_box_version_not_supported">Server versie %1$s wordt niet ondersteund, werk bij naar %2$s</string>
     <string name="share_link">Delen link</string>
-    <string name="share_content">Delen content</string>
+    <string name="share_content">Inhoud delen</string>
     <string name="share_content_duedate">Vervaldatum: %1$s</string>
     <string name="share_content_labels">Labels: %1$s</string>
     <string name="archive_cards">Archiveer kaarten</string>
@@ -260,7 +264,7 @@ Controleer a.u.b. uw internet verbinding en of U in staat bent verbinding te mak
     <string name="add_text_as_comment">Toevoegen als opmerking</string>
     <string name="progress_count">%1$d op %2$d</string>
     <plurals name="progress_error_count">
-        <item quantity="one">%1$d fouten tijdens het uploaden</item>
+        <item quantity="one">%1$d fout tijdens het uploaden</item>
         <item quantity="other">%1$d fouten tijdens het uploaden</item>
     </plurals>
     <string name="simple_report">Rapporteer</string>
@@ -273,34 +277,34 @@ Controleer a.u.b. uw internet verbinding en of U in staat bent verbinding te mak
     <string name="card_does_not_yet_exist">Kaart bestaat nog niet in Deck</string>
 
     <string name="widget_stack_title">Lijst</string>
-    <string name="widget_stack_header_icon">Widget koptekst pictogram</string>
-    <string name="widget_placeholder_icon">Widget plaatsvervanger pictogram</string>
-    <string name="project_type_deck_board">Deck board</string>
-    <string name="project_type_deck_card">Deck kaart</string>
+    <string name="widget_stack_header_icon">Pictogram in widgetkop</string>
+    <string name="widget_placeholder_icon">Plaatsaanduidingspictogram van widget</string>
+    <string name="project_type_deck_board">Deck-bord</string>
+    <string name="project_type_deck_card">Deck-kaart</string>
     <string name="project_type_file">Bestand</string>
     <string name="projects_title">Projecten</string>
     <plurals name="resources_count">
-        <item quantity="one">%1$d middelen</item>
-        <item quantity="other">%1$d middelen</item>
+        <item quantity="one">%1$d bron</item>
+        <item quantity="other">%1$d bronnen</item>
     </plurals>
     <string name="no_assigned_label">Geen toegewezen label</string>
     <string name="single_card">Enkele kaart</string>
-    <string name="project_type_room">Praatruimte</string>
+    <string name="project_type_room">Talk-gesprek</string>
     <string name="simple_move">Verplaatsen</string>
-    <string name="cannot_upload_files_without_permission">Kan  bestanden niet uploaden zonder toestemming</string>
-    <string name="insufficient_permission">Geen toestemming</string>
+    <string name="cannot_upload_files_without_permission">Kan bestanden niet uploaden zonder rechten</string>
+    <string name="insufficient_permission">Onvoldoende rechten</string>
     <string name="no_matching_app_installed">Geen overeenkomende app geïnstalleerd</string>
-    <string name="clone_cards">Kaarten klonen</string>
-    <string name="simple_clone">Klonen</string>
-    <string name="user_avatar">Gebruik avatar</string>
+    <string name="clone_cards">Kaarten dupliceren</string>
+    <string name="simple_clone">Dupliceren</string>
+    <string name="user_avatar">Gebruikersavatar</string>
     <string name="simple_unassign">Toewijzing intrekken</string>
-    <string name="take_photo">Neem een foto</string>
-    <string name="take_photo_switch_camera">Omschakelen camera</string>
-    <string name="take_photo_toggle_torch">Omschakelen zaklamp</string>
-    <string name="show_all_contacts">Toon alle contactpersonen</string>
-    <string name="show_all_files">Toon alle bestanden</string>
+    <string name="take_photo">Foto maken</string>
+    <string name="take_photo_switch_camera">Camera wisselen</string>
+    <string name="take_photo_toggle_torch">Zaklamp aan/uit</string>
+    <string name="show_all_contacts">Alle contactpersonen weergeven</string>
+    <string name="show_all_files">Alle bestanden weergeven</string>
     <string name="recent">Recent</string>
-    <string name="upload_a_new_attachment">Upload een nieuwe bijlage</string>
+    <string name="upload_a_new_attachment">Nieuwe bijlage uploaden</string>
     <string name="camera">Camera</string>
     <string name="contacts">Contactpersonen</string>
     <string name="downloads">Downloads</string>
@@ -309,32 +313,65 @@ Controleer a.u.b. uw internet verbinding en of U in staat bent verbinding te mak
     <string name="gallery">Galerij</string>
     <string name="videos">Video\'s</string>
     <string name="simple_attach">Bijvoegen</string>
-    <string name="add_stack_widget">Toevoegen lijst widget</string>
-    <string name="add_filter_widget">Toevoegen filterwidget</string>
+    <string name="add_stack_widget">Lijstwidget toevoegen</string>
+    <string name="add_filter_widget">Filterwidget toevoegen</string>
     <string name="simple_order">Volgorde</string>
-    <string name="edit_description">Bewerk beschrijving</string>
+    <string name="edit_description">Beschrijving bewerken</string>
     <string name="widget_upcoming_title">Aanstaande kaarten</string>
     <!-- Category header for a section in the settings which contain features for advanced users -->
-    <string name="simple_expert_settings">Expert instellingen</string>
-    <string name="copy_logs">Kopieer logs naar klembord</string>
-    <string name="app_logo">App logo</string>
+    <string name="simple_expert_settings">Expertinstellingen</string>
+    <string name="copy_logs">Logboeken naar klembord kopiëren</string>
+    <string name="app_logo">Applogo</string>
     <string name="log_file">Logbestand</string>
-    <string name="copying_logs_to_file">Kopiëren logs naar bestand...</string>
+    <string name="copying_logs_to_file">Logboeken naar bestand kopiëren…</string>
     <string name="account_imported">Account geïmporteerd</string>
     <string name="simple_search">Zoeken</string>
     <!-- Label for a title input field that is required to be filled out -->
     <string name="title_mandatory">Titel (vereist)</string>
-    <string name="saving_new_card">Opslaan nieuwe kaart...</string>
-    <string name="progress_import">Bord %1$d van %2$d importeren ...</string>
-    <string name="progress_import_indeterminate">Borden importeren...</string>
+    <string name="saving_new_card">Nieuwe kaart opslaan…</string>
+    <string name="progress_import">Bord %1$d van %2$d importeren…</string>
+    <string name="progress_import_indeterminate">Borden importeren…</string>
     <string name="card_outdated">De inhoud van deze kaart kan verouderd zijn.</string>
-    <string name="show_error">Bekijk fout</string>
-    <string name="push_notification_link_empty">Vanwege een bekend probleem met de Deck web app is het helaas niet mogelijk deze kaart te tonen. Voor meer info kijk: %1$s</string>
+    <string name="show_error">Fout bekijken</string>
+    <string name="push_notification_link_empty">Door een bekend probleem in de Deck-webapp kan deze kaart helaas niet worden weergegeven. Meer informatie: %1$s</string>
     <string name="enter_search_term_title">Voer een zoekwoord in</string>
     <string name="enter_search_term_description">Voer een zoekterm in om kaarten in dit bord te vinden</string>
     <string name="no_search_results_title">Geen zoekresultaten</string>
     <string name="no_search_results_description">We hebben geen resultaten gevonden voor de opgegeven zoekterm</string>
+    <string name="label_no_startdate">Geen startdatum</string>
+    <string name="label_dependent_cards">Afhankelijke kaarten</string>
     <string name="label_color">Kleur</string>
+    <string name="label_clear_color">Kleur wissen</string>
+    <string name="choose_color">Kleur kiezen</string>
+
+    <string name="settings_recovery_title">Noodherstel</string>
+    <string name="recovery_deck_server_title">Deck-server herstellen</string>
+    <string name="recovery_deck_android_title">Deck Android herstellen</string>
+    <string name="settings_restore_server_summary">⚠️ GEVAAR: Overschrijft de gegevens op de server met de lokale gegevens. De lokale gegevens zijn maar een deel van alle informatie en missen onder andere bijlagen en activiteiten. Je moet daarna opnieuw inloggen en de app wordt opnieuw gestart.</string>
+    <string name="restore_warning_title">⚠️ GEVAAR: Gegevens op de server overschrijven</string>
     <string name="simple_restore">Herstellen</string>
-    <string name="simple_apply">Pas toe</string>
-    </resources>
+    <string name="simple_apply">Toepassen</string>
+    <string name="backup_restore_warning">Ik ga ermee akkoord dat ik zelf verantwoordelijk ben voor het regelmatig maken van back-ups van mijn gegevens. De onderstaande hulpmiddelen bieden alleen beperkt noodherstel en zijn geen echte back-upoplossing. Ik begrijp dat ik ze alleen moet gebruiken als de ondersteuning dat adviseert.</string>
+
+    <string name="settings_create_local_backup">Momentopname maken</string>
+    <string name="settings_create_local_backup_summary">Maakt een momentopname van de lokale database. Dit is geen back-up: informatie die alleen op je server staat, ontbreekt.</string>
+
+    <string name="settings_restore_local_backup">Momentopname toepassen</string>
+    <string name="settings_restore_local_backup_summary">Vervangt de database van Deck Android door de laatste momentopname en start de app opnieuw.</string>
+    <string name="restore_local_backup_warning_title">⚠️ Let op!</string>
+    <string name="restore_local_backup_warning_message">Wijzigingen die nog niet zijn gesynchroniseerd, gaan definitief verloren. Zorg dat je je lokale wijzigingen hebt genoteerd.</string>
+
+    <string name="restore_local_backup_success">Database hersteld. De app wordt nu opnieuw gestart.</string>
+    <string name="restore_local_backup_failed">Herstellen van de database mislukt.</string>
+
+    <string name="create_local_backup_success">Momentopname gemaakt.</string>
+    <string name="create_local_backup_failed">Momentopname mislukt.</string>
+
+    <string name="settings_export_database">Momentopname exporteren</string>
+    <string name="settings_export_database_summary">Kopieert de laatste momentopname met het SQLite-databasebestand van Deck Android naar een locatie naar keuze. Hierin staat niet alle informatie. Dit is geen echte back-upoplossing.</string>
+    <string name="export_database_failed">Exporteren mislukt.</string>
+    <string name="export_database_success">Momentopname geëxporteerd.</string>
+
+    <string name="restore_warning_message">Hiermee worden alle gegevens van dit account op de server overschreven met je lokale gedeeltelijke kopie, en wordt de app Deck Android opnieuw gestart.\n\nVereisten:\n- Het gebruikersaccount bestaat op de server\n- Alle gebruikers met wie borden zijn gedeeld, bestaan op de server\n- Je bent goed ingelogd in de Nextcloud Files-app\n\nBijlagen, activiteiten en meer:\nNiet alle bijlagen zijn misschien lokaal beschikbaar; die kunnen dan niet naar de nieuwe server worden geüpload. Activiteiten worden normaal alleen door de Deck-server gemaakt. Deze en andere informatie kunnen na het herstellen ontbreken.\n\nGebruikers die op de server moeten bestaan:\n%1$s</string>
+    <string name="restore_backup_failed">Back-up van de database mislukt. Herstellen geannuleerd.</string>
+</resources>
