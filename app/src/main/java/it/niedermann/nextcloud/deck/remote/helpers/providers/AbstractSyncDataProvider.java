@@ -119,11 +119,13 @@ public abstract class AbstractSyncDataProvider<T extends IRemoteEntity> {
 
     public abstract void deleteOnServer(ServerAdapter serverAdapter, long accountId, ResponseCallback<EmptyResponse> callback, T entity, DataBaseAdapter dataBaseAdapter);
 
-    public void childDone(AbstractSyncDataProvider<?> child, ResponseCallback<Boolean> responseCallback, boolean syncChangedSomething) {
+    public final void childDone(AbstractSyncDataProvider<?> child, ResponseCallback<Boolean> responseCallback, boolean syncChangedSomething) {
+        final boolean noChildrenLeft;
         final boolean allDone;
         synchronized (childrenLock) {
             removeChild(child);
-            allDone = !stillGoingDeeper && children.isEmpty();
+            noChildrenLeft = children.isEmpty();
+            allDone = !stillGoingDeeper && noChildrenLeft;
         }
         // Notify outside the lock, so that parent and child locks are never held at the same time.
         if (allDone) {
@@ -132,6 +134,25 @@ public abstract class AbstractSyncDataProvider<T extends IRemoteEntity> {
             } else {
                 responseCallback.onResponse(syncChangedSomething, IResponseCallback.EMPTY_HEADERS);
             }
+        } else if (noChildrenLeft) {
+            onAllChildrenDoneWhileGoingDeeper(responseCallback, syncChangedSomething);
+        }
+    }
+
+    /**
+     * Called (outside of the lock) when the last child has finished, but this provider is still handling the response
+     * of its own request, so it is not done yet. Does nothing by default.
+     */
+    protected void onAllChildrenDoneWhileGoingDeeper(ResponseCallback<Boolean> responseCallback, boolean syncChangedSomething) {
+        // do nothing as a default.
+    }
+
+    /**
+     * @return {@code true} if at least one child of this provider has not finished yet
+     */
+    protected boolean hasChildren() {
+        synchronized (childrenLock) {
+            return !children.isEmpty();
         }
     }
 
@@ -151,6 +172,16 @@ public abstract class AbstractSyncDataProvider<T extends IRemoteEntity> {
     public void goingDeeper() {
         synchronized (childrenLock) {
             stillGoingDeeper = true;
+        }
+    }
+
+    /**
+     * @return {@code true} while this provider is still handling the response of its own request or is waiting for at
+     * least one of its children to finish. A provider which failed or has not received its response yet is not in progress.
+     */
+    public boolean isInProgress() {
+        synchronized (childrenLock) {
+            return stillGoingDeeper || !children.isEmpty();
         }
     }
 

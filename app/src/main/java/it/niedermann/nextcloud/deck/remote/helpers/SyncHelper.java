@@ -146,8 +146,15 @@ public class SyncHelper {
                     }
                 }
                 super.onError(throwable);
-                provider.onError(responseCallback);
-                responseCallback.onError(throwable);
+                // Report the error before the provider is detached from its parent: detaching it may finish the
+                // whole sync, and the error must not reach the callback after the sync has already been reported as
+                // finished. While it is being reported, the provider is still registered, so its root provider is
+                // still in progress (see AbstractSyncDataProvider#isInProgress()).
+                try {
+                    responseCallback.onError(throwable);
+                } finally {
+                    provider.onError(responseCallback);
+                }
             }
         }, lastSync);
     }

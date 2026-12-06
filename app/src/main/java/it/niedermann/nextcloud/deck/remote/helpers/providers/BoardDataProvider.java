@@ -41,7 +41,20 @@ public class BoardDataProvider extends AbstractSyncDataProvider<FullBoard> {
     private boolean isParallel = true;
     private MutableLiveData<Pair<Integer, Integer>> progress = null;
 
+    /**
+     * Guards {@link #stepByStepCallback} and {@link #startingChildrenOfBoard}. Always taken before the lock of the
+     * children (see {@link #hasChildren()}), never the other way round.
+     */
+    private final Object stepLock = new Object();
+    /**
+     * Step-by-step mode only: callback of the board whose children are currently synchronized. {@code null} once it has
+     * been called, so it is called exactly once per board.
+     */
     private ResponseCallback<Boolean> stepByStepCallback;
+    /**
+     * Step-by-step mode only: {@code true} while {@link #goDeeper} is still starting the children of the current board.
+     */
+    private boolean startingChildrenOfBoard = false;
 
     public BoardDataProvider() {
         super(null);
@@ -211,7 +224,10 @@ public class BoardDataProvider extends AbstractSyncDataProvider<FullBoard> {
     @Override
     public void goDeeper(SyncHelper syncHelper, FullBoard existingEntity, FullBoard entityFromServer, ResponseCallback<Boolean> callback) {
         if (!isParallel) {
-            stepByStepCallback = callback;
+            synchronized (stepLock) {
+                stepByStepCallback = callback;
+                startingChildrenOfBoard = true;
+            }
         }
         List<Label> labels = entityFromServer.getLabels();
         if (labels != null && !labels.isEmpty()) {
@@ -231,20 +247,42 @@ public class BoardDataProvider extends AbstractSyncDataProvider<FullBoard> {
         if (entityFromServer.getStacks() != null && !entityFromServer.getStacks().isEmpty()) {
             syncHelper.doSyncFor(new StackDataProvider(this, existingEntity));
         }
+
+        if (!isParallel) {
+            synchronized (stepLock) {
+                startingChildrenOfBoard = false;
+            }
+            // All children may have finished already while they were started (e.g. a board without stacks)
+            finishStepIfAllChildrenAreDone(true);
+        }
     }
 
     @Override
-    public void childDone(AbstractSyncDataProvider<?> child, ResponseCallback<Boolean> responseCallback, boolean syncChangedSomething) {
-        removeChild(child);
-        if (!stillGoingDeeper && children.isEmpty()) {
-            if (parent != null) {
-                parent.childDone(this, responseCallback, syncChangedSomething);
-            } else {
-                responseCallback.onResponse(syncChangedSomething, IResponseCallback.EMPTY_HEADERS);
-            }
-        } else if (!isParallel && children.isEmpty()) {
-            stepByStepCallback.onResponse(syncChangedSomething, IResponseCallback.EMPTY_HEADERS);
+    protected void onAllChildrenDoneWhileGoingDeeper(ResponseCallback<Boolean> responseCallback, boolean syncChangedSomething) {
+        if (!isParallel) {
+            finishStepIfAllChildrenAreDone(syncChangedSomething);
         }
+    }
+
+    /**
+     * Step-by-step mode only: calls the callback of the current board once all of its children have been started
+     * <em>and</em> have finished.
+     * <p>
+     * "No children left" alone does not mean that the board is done: labels and access control are synchronized
+     * without a request, so they finish within {@link #goDeeper} before the stacks have even been started. Releasing
+     * the board at that point would let the next boards start while the stacks and cards of this one are still being
+     * synchronized, so all boards would end up being synchronized in parallel again.
+     */
+    private void finishStepIfAllChildrenAreDone(boolean syncChangedSomething) {
+        final ResponseCallback<Boolean> callback;
+        synchronized (stepLock) {
+            if (startingChildrenOfBoard || stepByStepCallback == null || hasChildren()) {
+                return;
+            }
+            callback = stepByStepCallback;
+            stepByStepCallback = null;
+        }
+        callback.onResponse(syncChangedSomething, IResponseCallback.EMPTY_HEADERS);
     }
 
     @Override

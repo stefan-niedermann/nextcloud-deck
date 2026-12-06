@@ -134,112 +134,125 @@ public class SyncRepository extends BaseRepository {
         executor.submit(() -> serverAdapter.getBoards(callback));
     }
 
+    /**
+     * Synchronizes everything of the account of the given {@param responseCallback}: first from the server to the app
+     * (down-sync), then the local changes from the app to the server (up-sync).
+     * <p>
+     * The {@param responseCallback} receives exactly one result. A failed request does not stop the down-sync of all
+     * other entities, so its error is delivered when the down-sync has finished, not earlier.
+     * If a full synchronization of the same account is already running, no second one is started: the
+     * {@param responseCallback} receives the result of the running one. See {@link FullSynchronization} for why.
+     */
     @AnyThread
     public LiveData<Pair<Integer, Integer>> synchronize(@NonNull ResponseCallback<Boolean> responseCallback) {
-        final var progress$ = new MutableLiveData<Pair<Integer, Integer>>();
-        final var callbackAccount = responseCallback.getAccount();
-        final long callbackAccountId = callbackAccount.getId();
+        final var account = responseCallback.getAccount();
+        return FullSynchronization
+                .startOrJoin(account.getId(), responseCallback, synchronization -> executor.submit(() -> synchronize(account, synchronization)))
+                .getProgress$();
+    }
 
-        executor.submit(() -> {
-            refreshCapabilities(new ResponseCallback<>(responseCallback.getAccount()) {
-                @Override
-                public void onResponse(Capabilities response, Headers headers) {
-                    if (response != null && !response.isMaintenanceEnabled()) {
-                        if (response.getDeckVersion().isSupported()) {
-                            final var lastSyncDate = LastSyncUtil.getLastSyncDate(callbackAccountId);
-                            final var syncHelper = syncHelperFactory.create(serverAdapter, dataBaseAdapter, lastSyncDate);
+    private void synchronize(@NonNull Account account, @NonNull FullSynchronization synchronization) {
+        final long accountId = account.getId();
+        refreshCapabilities(new ResponseCallback<>(account) {
+            @Override
+            public void onResponse(Capabilities response, Headers headers) {
+                if (response != null && !response.isMaintenanceEnabled()) {
+                    if (response.getDeckVersion().isSupported()) {
+                        final var lastSyncDate = LastSyncUtil.getLastSyncDate(accountId);
+                        final var syncHelper = syncHelperFactory.create(serverAdapter, dataBaseAdapter, lastSyncDate);
+                        final var rootProvider = new BoardDataProvider(synchronization.getProgress$(), false);
 
-                            final var callback = new ResponseCallback<Boolean>(callbackAccount) {
+                        final var callback = synchronization.createDownSyncCallback(account, rootProvider, (downSyncResponse, downSyncHeaders) -> {
+                            syncHelper.setResponseCallback(new ResponseCallback<>(account) {
                                 @Override
                                 public void onResponse(Boolean response, Headers headers) {
-                                    syncHelper.setResponseCallback(new ResponseCallback<>(account) {
-                                        @Override
-                                        public void onResponse(Boolean response, Headers headers) {
-                                            LastSyncUtil.setLastSyncDate(callbackAccountId, Instant.now());
-                                            responseCallback.onResponse(response, headers);
-                                        }
-
-                                        @Override
-                                        public void onError(Throwable throwable) {
-                                            super.onError(throwable);
-                                            responseCallback.onResponse(response, headers);
-                                        }
-                                    });
-                                    executor.submit(() -> {
-                                        try {
-                                            syncHelper.doUpSyncFor(new BoardDataProvider(progress$));
-                                        } catch (Throwable e) {
-                                            DeckLog.logError(e);
-                                            responseCallback.onError(e);
-                                        }
-                                    });
-
+                                    LastSyncUtil.setLastSyncDate(accountId, Instant.now());
+                                    synchronization.deliverResponse(response, headers);
                                 }
 
                                 @Override
                                 public void onError(Throwable throwable) {
                                     super.onError(throwable);
-                                    responseCallback.onError(throwable);
+                                    synchronization.deliverResponse(downSyncResponse, downSyncHeaders);
                                 }
-                            };
+                            });
+                            executor.submit(() -> {
+                                try {
+                                    syncHelper.doUpSyncFor(new BoardDataProvider(synchronization.getProgress$()));
+                                } catch (Throwable e) {
+                                    DeckLog.logError(e);
+                                    synchronization.deliverError(e);
+                                }
+                            });
+                        });
 
-                            syncHelper.setResponseCallback(callback);
+                        syncHelper.setResponseCallback(callback);
 
-                            try {
-                                syncHelper.doSyncFor(new BoardDataProvider(progress$, false), false);
-                            } catch (Throwable e) {
-                                DeckLog.logError(e);
-                                responseCallback.onError(e);
-                            }
-                        } else {
-                            DeckLog.warn("No sync. Server version not supported:", response.getDeckVersion().getOriginalVersion());
-                            responseCallback.onResponse(Boolean.FALSE, headers);
+                        try {
+                            syncHelper.doSyncFor(rootProvider, false);
+                        } catch (Throwable e) {
+                            DeckLog.logError(e);
+                            synchronization.deliverError(e);
                         }
                     } else {
-                        responseCallback.onResponse(Boolean.FALSE, headers);
-                        if (response != null) {
-                            DeckLog.warn("No sync. Status maintenance mode:", response.isMaintenanceEnabled());
-                        }
+                        DeckLog.warn("No sync. Server version not supported:", response.getDeckVersion().getOriginalVersion());
+                        synchronization.deliverResponse(Boolean.FALSE, headers);
+                    }
+                } else {
+                    synchronization.deliverResponse(Boolean.FALSE, headers);
+                    if (response != null) {
+                        DeckLog.warn("No sync. Status maintenance mode:", response.isMaintenanceEnabled());
                     }
                 }
+            }
 
-                @SuppressLint("MissingSuperCall")
-                @Override
-                public void onError(Throwable throwable) {
-                    responseCallback.onError(throwable);
-                }
-            });
+            @SuppressLint("MissingSuperCall")
+            @Override
+            public void onError(Throwable throwable) {
+                synchronization.deliverError(throwable);
+            }
         });
-        return progress$;
     }
 
+    /**
+     * Synchronizes the stacks of the given board (and everything in them) from the server to the app.
+     * If a full synchronization of the account is running, its result is delivered instead (see {@link FullSynchronization}).
+     */
     @AnyThread
     public void synchronizeBoard(long localBoardId, @NonNull ResponseCallback<Boolean> responseCallback) {
-        executor.submit(() -> {
-            FullBoard board = dataBaseAdapter.getFullBoardByLocalIdDirectly(responseCallback.getAccount().getId(), localBoardId);
+        final var account = responseCallback.getAccount();
+        FullSynchronization.startPartialOrJoin(account.getId(), responseCallback, synchronization -> executor.submit(() -> {
             try {
+                final FullBoard board = dataBaseAdapter.getFullBoardByLocalIdDirectly(account.getId(), localBoardId);
+                final var rootProvider = new StackDataProvider(null, board);
                 syncHelperFactory.create(serverAdapter, dataBaseAdapter, null)
-                        .setResponseCallback(responseCallback)
-                        .doSyncFor(new StackDataProvider(null, board));
-            } catch (OfflineException e) {
-                responseCallback.onError(e);
+                        .setResponseCallback(synchronization.createDownSyncCallback(account, rootProvider, synchronization::deliverResponse))
+                        .doSyncFor(rootProvider);
+            } catch (Throwable e) {
+                synchronization.deliverError(e);
             }
-        });
+        }));
     }
 
+    /**
+     * Synchronizes the cards of the stack of the given card (and everything in them) from the server to the app.
+     * If a full synchronization of the account is running, its result is delivered instead (see {@link FullSynchronization}).
+     */
     @AnyThread
     public void synchronizeCard(@NonNull ResponseCallback<Boolean> responseCallback, @NonNull Card card) {
-        executor.submit(() -> {
-            FullStack stack = dataBaseAdapter.getFullStackByLocalIdDirectly(card.getStackId());
-            Board board = dataBaseAdapter.getBoardByLocalIdDirectly(stack.getStack().getBoardId());
+        final var account = responseCallback.getAccount();
+        FullSynchronization.startPartialOrJoin(account.getId(), responseCallback, synchronization -> executor.submit(() -> {
             try {
+                final FullStack stack = dataBaseAdapter.getFullStackByLocalIdDirectly(card.getStackId());
+                final Board board = dataBaseAdapter.getBoardByLocalIdDirectly(stack.getStack().getBoardId());
+                final var rootProvider = new CardDataProvider(null, board, stack);
                 syncHelperFactory.create(serverAdapter, dataBaseAdapter, null)
-                        .setResponseCallback(responseCallback)
-                        .doSyncFor(new CardDataProvider(null, board, stack));
-            } catch (OfflineException e) {
-                responseCallback.onError(e);
+                        .setResponseCallback(synchronization.createDownSyncCallback(account, rootProvider, synchronization::deliverResponse))
+                        .doSyncFor(rootProvider);
+            } catch (Throwable e) {
+                synchronization.deliverError(e);
             }
-        });
+        }));
     }
 
 //    private <T extends AbstractRemoteEntity> T applyUpdatesFromRemote(T localEntity, T remoteEntity, Long accountId) {
