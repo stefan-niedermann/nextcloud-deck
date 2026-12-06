@@ -147,6 +147,15 @@ public abstract class AbstractSyncDataProvider<T extends IRemoteEntity> {
         // do nothing as a default.
     }
 
+    /**
+     * @return {@code true} if at least one child of this provider has not finished yet
+     */
+    protected boolean hasChildren() {
+        synchronized (childrenLock) {
+            return !children.isEmpty();
+        }
+    }
+
     protected boolean removeChild(AbstractSyncDataProvider<?> child) {
         synchronized (childrenLock) {
             return children.remove(child);
