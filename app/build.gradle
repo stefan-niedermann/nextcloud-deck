@@ -2,7 +2,7 @@ apply plugin: 'com.android.application'
 apply plugin: 'kotlin-android'
 
 android {
-    compileSdk 37
+    compileSdk = 37
     namespace 'it.niedermann.nextcloud.deck'
 
     defaultConfig {
@@ -75,8 +75,8 @@ dependencies {
     def lifecycleVersion = "2.11.0"
     def roomVersion = "2.8.5"
     def glideVersion = "5.0.9"
-    def nextcloudCommonsVersion = "2.4.1"
-    def androidCommonsVersion = "1.1.1"
+    def nextcloudCommonsVersion = "2.6.0"
+    def androidCommonsVersion = "1.1.4"
 
     implementation project(path: ':cross-tab-drag-and-drop')
     implementation project(path: ':tab-layout-helper')
