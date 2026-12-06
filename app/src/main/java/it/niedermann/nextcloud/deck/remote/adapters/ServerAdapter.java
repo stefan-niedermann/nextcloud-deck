@@ -14,6 +14,7 @@ import com.nextcloud.android.sso.api.EmptyResponse;
 import com.nextcloud.android.sso.model.SingleSignOnAccount;
 
 import java.io.File;
+import java.time.Duration;
 import java.util.List;
 
 import it.niedermann.nextcloud.deck.R;
@@ -50,6 +51,12 @@ import okhttp3.RequestBody;
 import okhttp3.ResponseBody;
 
 public class ServerAdapter {
+
+    /**
+     * Safety net for requests which only read from the server, see {@link RequestHelper#request(java.util.function.Supplier, ResponseCallback, Duration)}.
+     * Generous on purpose: it is only meant to end requests the Files app never answers, not slow ones.
+     */
+    private static final Duration READ_TIMEOUT = Duration.ofMinutes(3);
 
     private final ConnectivityUtil connectivityUtil;
     private final String prefKeyEtags;
@@ -100,7 +107,7 @@ public class ServerAdapter {
     public void getBoards(@NonNull ResponseCallback<List<FullBoard>> responseCallback) {
         this.requestHelper.request(() -> isEtagsEnabled()
                 ? provider.getDeckAPI().getBoards(true, getLastSyncDateFormatted(responseCallback.getAccount().getId()), responseCallback.getAccount().getBoardsEtag())
-                : provider.getDeckAPI().getBoards(true, getLastSyncDateFormatted(responseCallback.getAccount().getId())), responseCallback);
+                : provider.getDeckAPI().getBoards(true, getLastSyncDateFormatted(responseCallback.getAccount().getId())), responseCallback, READ_TIMEOUT);
     }
 
     public boolean isEtagsEnabled() {
@@ -108,27 +115,27 @@ public class ServerAdapter {
     }
 
     public void getCapabilities(String eTag, @NonNull ResponseCallback<Capabilities> responseCallback) {
-        this.requestHelper.request(() -> provider.getNextcloudAPI().getCapabilities(eTag), responseCallback);
+        this.requestHelper.request(() -> provider.getNextcloudAPI().getCapabilities(eTag), responseCallback, READ_TIMEOUT);
     }
 
     public void getProjectsForCard(long remoteCardId, @NonNull ResponseCallback<OcsProjectList> responseCallback) {
-        this.requestHelper.request(() -> provider.getNextcloudAPI().getProjectsForCard(remoteCardId), responseCallback);
+        this.requestHelper.request(() -> provider.getNextcloudAPI().getProjectsForCard(remoteCardId), responseCallback, READ_TIMEOUT);
     }
 
     public void searchUser(String searchTerm, @NonNull ResponseCallback<OcsUserList> responseCallback) {
-        this.requestHelper.request(() -> provider.getNextcloudAPI().searchUser(searchTerm), responseCallback);
+        this.requestHelper.request(() -> provider.getNextcloudAPI().searchUser(searchTerm), responseCallback, READ_TIMEOUT);
     }
 
     public void getSingleUserData(String userUid, @NonNull ResponseCallback<OcsUser> responseCallback) {
-        this.requestHelper.request(() -> provider.getNextcloudAPI().getSingleUserData(userUid), responseCallback);
+        this.requestHelper.request(() -> provider.getNextcloudAPI().getSingleUserData(userUid), responseCallback, READ_TIMEOUT);
     }
 
     public void searchGroupMembers(String groupUID, @NonNull ResponseCallback<GroupMemberUIDs> responseCallback) {
-        this.requestHelper.request(() -> provider.getNextcloudAPI().searchGroupMembers(groupUID), responseCallback);
+        this.requestHelper.request(() -> provider.getNextcloudAPI().searchGroupMembers(groupUID), responseCallback, READ_TIMEOUT);
     }
 
     public void getActivitiesForCard(long cardId, @NonNull ResponseCallback<List<Activity>> responseCallback) {
-        this.requestHelper.request(() -> provider.getNextcloudAPI().getActivitiesForCard(cardId), responseCallback);
+        this.requestHelper.request(() -> provider.getNextcloudAPI().getActivitiesForCard(cardId), responseCallback, READ_TIMEOUT);
     }
 
     public void createBoard(Board board, @NonNull ResponseCallback<FullBoard> responseCallback) {
@@ -156,11 +163,11 @@ public class ServerAdapter {
     }
 
     public void getStacks(long boardId, @NonNull ResponseCallback<List<FullStack>> responseCallback) {
-        this.requestHelper.request(() -> provider.getDeckAPI().getStacks(boardId, getLastSyncDateFormatted(responseCallback.getAccount().getId())), responseCallback);
+        this.requestHelper.request(() -> provider.getDeckAPI().getStacks(boardId, getLastSyncDateFormatted(responseCallback.getAccount().getId())), responseCallback, READ_TIMEOUT);
     }
 
     public void getStack(long boardId, long stackId, @NonNull ResponseCallback<FullStack> responseCallback) {
-        this.requestHelper.request(() -> provider.getDeckAPI().getStack(boardId, stackId, getLastSyncDateFormatted(responseCallback.getAccount().getId())), responseCallback);
+        this.requestHelper.request(() -> provider.getDeckAPI().getStack(boardId, stackId, getLastSyncDateFormatted(responseCallback.getAccount().getId())), responseCallback, READ_TIMEOUT);
     }
 
     public void createStack(Board board, Stack stack, @NonNull ResponseCallback<FullStack> responseCallback) {
@@ -184,7 +191,7 @@ public class ServerAdapter {
                 return provider.getDeckAPI().getCard_1_1(boardId, stackId, cardId, getLastSyncDateFormatted(responseCallback.getAccount().getId()));
             }
             return provider.getDeckAPI().getCard_1_0(boardId, stackId, cardId, getLastSyncDateFormatted(responseCallback.getAccount().getId()));
-        }, responseCallback);
+        }, responseCallback, READ_TIMEOUT);
     }
 
     public void createCard(long boardId, long stackId, Card card, @NonNull ResponseCallback<FullCard> responseCallback) {
@@ -308,7 +315,7 @@ public class ServerAdapter {
     }
 
     public void getCommentsForRemoteCardId(Long remoteCardId, @NonNull ResponseCallback<OcsComment> responseCallback) {
-        this.requestHelper.request(() -> provider.getNextcloudAPI().getCommentsForCard(remoteCardId), responseCallback);
+        this.requestHelper.request(() -> provider.getNextcloudAPI().getCommentsForCard(remoteCardId), responseCallback, READ_TIMEOUT);
     }
 
     public void createCommentForCard(DeckComment comment, @NonNull ResponseCallback<OcsComment> responseCallback) {
