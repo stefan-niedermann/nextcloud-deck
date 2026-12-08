@@ -247,7 +247,7 @@
     <string name="error_action_open_in_browser">Im Browser öffnen</string>
     <string name="error_action_install">Installieren</string>
     <string name="error_action_report_issue">Melden</string>
-    <string name="error_action_update_files_app">Aktualisierung</string>
+    <string name="error_action_update_files_app">Aktualisieren</string>
     <string name="info_box_maintenance_mode">Server befindet sich im Wartungsmodus</string>
     <string name="info_box_version_not_supported">Serverversion %1$s wird nicht unterstützt. Bitte aktualisiere auf %2$s.</string>
     <string name="share_link">Link teilen</string>
