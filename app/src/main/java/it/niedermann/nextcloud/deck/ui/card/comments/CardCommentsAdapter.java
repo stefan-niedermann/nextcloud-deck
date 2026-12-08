@@ -20,6 +20,7 @@ import it.niedermann.nextcloud.deck.model.Account;
 import it.niedermann.nextcloud.deck.model.ocs.comment.full.FullDeckComment;
 import it.niedermann.nextcloud.deck.ui.theme.ThemeUtils;
 import it.niedermann.nextcloud.deck.ui.theme.Themed;
+import it.niedermann.nextcloud.deck.ui.view.InterceptableMarkdownViewer;
 
 public class CardCommentsAdapter extends RecyclerView.Adapter<ItemCommentViewHolder> implements Themed {
 
@@ -41,6 +42,8 @@ public class CardCommentsAdapter extends RecyclerView.Adapter<ItemCommentViewHol
     private final FragmentManager fragmentManager;
     @NonNull
     private final CommentEditedListener editListener;
+    @NonNull
+    private final InterceptableMarkdownViewer.OnImageInterceptedListener imageInterceptedListener;
 
     CardCommentsAdapter(
             @NonNull Context context,
@@ -49,7 +52,8 @@ public class CardCommentsAdapter extends RecyclerView.Adapter<ItemCommentViewHol
             @NonNull CommentDeletedListener deletedListener,
             @NonNull CommentSelectAsReplyListener selectAsReplyListener,
             @NonNull FragmentManager fragmentManager,
-            @NonNull CommentEditedListener editListener
+            @NonNull CommentEditedListener editListener,
+            @NonNull InterceptableMarkdownViewer.OnImageInterceptedListener imageInterceptedListener
     ) {
         this.context = context;
         this.account = account;
@@ -58,6 +62,7 @@ public class CardCommentsAdapter extends RecyclerView.Adapter<ItemCommentViewHol
         this.selectAsReplyListener = selectAsReplyListener;
         this.fragmentManager = fragmentManager;
         this.editListener = editListener;
+        this.imageInterceptedListener = imageInterceptedListener;
         setHasStableIds(true);
     }
 
@@ -80,7 +85,7 @@ public class CardCommentsAdapter extends RecyclerView.Adapter<ItemCommentViewHol
                 DeckLog.info("Toggled checkbox in comment with localId", comment.getLocalId());
                 this.editListener.onCommentEdited(comment.getLocalId(), changedText.toString());
             }
-        });
+        }, imageInterceptedListener);
     }
 
     @Override

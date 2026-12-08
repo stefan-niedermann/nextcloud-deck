@@ -17,6 +17,7 @@
     <string name="pref_key_restore_local_backup" translatable="false">restore_local_backup</string>
     <string name="pref_key_create_local_backup" translatable="false">create_local_backup</string>
     <string name="pref_key_export_database" translatable="false">export_database</string>
+    <string name="pref_key_show_external_images" translatable="false">show_external_images</string>
 
     <string name="pref_value_background_sync_off">off</string>
     <string name="pref_value_background_15_minutes">15_minutes</string>

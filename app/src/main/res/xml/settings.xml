@@ -53,6 +53,15 @@
             app:defaultValue="true" />
     </it.niedermann.nextcloud.deck.ui.theme.ThemedPreferenceCategory>
 
+    <it.niedermann.nextcloud.deck.ui.theme.ThemedPreferenceCategory android:title="@string/simple_behavior">
+        <it.niedermann.nextcloud.deck.ui.theme.ThemedSwitchPreference
+            android:icon="@drawable/ic_eye_24"
+            android:key="@string/pref_key_show_external_images"
+            android:summary="@string/settings_show_external_images_summary"
+            android:title="@string/settings_show_external_images"
+            app:defaultValue="false" />
+    </it.niedermann.nextcloud.deck.ui.theme.ThemedPreferenceCategory>
+
     <it.niedermann.nextcloud.deck.ui.theme.ThemedPreferenceCategory android:title="@string/simple_expert_settings">
 
         <it.niedermann.nextcloud.deck.ui.theme.ThemedSwitchPreference

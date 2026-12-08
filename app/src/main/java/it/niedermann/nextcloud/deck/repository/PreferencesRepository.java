@@ -25,6 +25,7 @@ public class PreferencesRepository {
     private final ExecutorService executor;
     private final String PREF_KEY_THEME;
     private final String PREF_KEY_DEBUGGING;
+    private final String PREF_KEY_SHOW_EXTERNAL_IMAGES;
     private final SharedPreferences sharedPreferences;
     private final Context context;
 
@@ -39,6 +40,7 @@ public class PreferencesRepository {
 
         PREF_KEY_THEME = this.context.getString(R.string.pref_key_dark_theme);
         PREF_KEY_DEBUGGING = this.context.getString(R.string.pref_key_debugging);
+        PREF_KEY_SHOW_EXTERNAL_IMAGES = this.context.getString(R.string.pref_key_show_external_images);
     }
 
     // ---------
@@ -95,5 +97,23 @@ public class PreferencesRepository {
             }
             return Integer.parseInt(mode);
         }, executor);
+    }
+
+    // ---------------
+    // External images
+    // ---------------
+
+    public boolean isAlwaysShowExternalImages() {
+        return sharedPreferences.getBoolean(PREF_KEY_SHOW_EXTERNAL_IMAGES, false);
+    }
+
+    public LiveData<Boolean> isAlwaysShowExternalImages$() {
+        return new SharedPreferenceBooleanLiveData(sharedPreferences, PREF_KEY_SHOW_EXTERNAL_IMAGES, false);
+    }
+
+    public void setAlwaysShowExternalImages(boolean alwaysShow) {
+        sharedPreferences.edit()
+                .putBoolean(PREF_KEY_SHOW_EXTERNAL_IMAGES, alwaysShow)
+                .apply();
     }
 }

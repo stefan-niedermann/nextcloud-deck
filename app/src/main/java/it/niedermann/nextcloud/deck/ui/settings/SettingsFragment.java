@@ -32,6 +32,7 @@ public class SettingsFragment extends PreferenceFragmentCompat {
     private ThemedSwitchPreference compactPref;
     private ThemedSwitchPreference coverImagesPref;
     private ThemedSwitchPreference compressImageAttachmentsPref;
+    private ThemedSwitchPreference showExternalImagesPref;
     private ThemedSwitchPreference debuggingPref;
     private ThemedSwitchPreference eTagPref;
 
@@ -58,6 +59,7 @@ public class SettingsFragment extends PreferenceFragmentCompat {
         coverImagesPref = findPreference(getString(R.string.pref_key_cover_images));
         compactPref = findPreference(getString(R.string.pref_key_compact));
         compressImageAttachmentsPref = findPreference(getString(R.string.pref_key_compress_image_attachments));
+        showExternalImagesPref = findPreference(getString(R.string.pref_key_show_external_images));
         eTagPref = findPreference(getString(R.string.pref_key_etags));
 
         debuggingPref = findPreference(getString(R.string.pref_key_debugging));
@@ -115,7 +117,7 @@ public class SettingsFragment extends PreferenceFragmentCompat {
     public void onViewCreated(@NonNull View view, @Nullable Bundle savedInstanceState) {
         super.onViewCreated(view, savedInstanceState);
 
-        Stream.of(wifiOnlyPref, compactPref, coverImagesPref, compressImageAttachmentsPref, debuggingPref, eTagPref)
+        Stream.of(wifiOnlyPref, compactPref, coverImagesPref, compressImageAttachmentsPref, showExternalImagesPref, debuggingPref, eTagPref)
                 .forEach(pref -> pref.applyTheme(account.getColor()));
     }
 

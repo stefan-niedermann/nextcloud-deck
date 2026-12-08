@@ -6,11 +6,20 @@
     android:layout_height="match_parent"
     android:orientation="vertical">
 
+    <it.niedermann.nextcloud.deck.ui.view.ExternalImagesAlertView
+        android:id="@+id/external_images_alert"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_alignParentTop="true"
+        android:visibility="gone"
+        tools:visibility="visible" />
+
     <androidx.recyclerview.widget.RecyclerView
         android:id="@+id/comments"
         android:layout_width="match_parent"
         android:layout_height="match_parent"
         android:layout_above="@id/addCommentLayout"
+        android:layout_below="@id/external_images_alert"
         android:clipToPadding="false"
         android:scrollbars="vertical"
         app:layoutManager="androidx.recyclerview.widget.LinearLayoutManager"
@@ -21,6 +30,8 @@
         android:id="@+id/empty_content_view"
         android:layout_width="match_parent"
         android:layout_height="match_parent"
+        android:layout_above="@id/addCommentLayout"
+        android:layout_below="@id/external_images_alert"
         android:visibility="gone"
         app:description="@string/no_comments_yet"
         app:image="@drawable/type_comment_36dp"
@@ -53,7 +64,7 @@
                 app:srcCompat="@drawable/ic_reply_24dp"
                 app:tint="?attr/colorSecondary" />
 
-            <it.niedermann.android.markdown.MarkdownViewerImpl
+            <it.niedermann.nextcloud.deck.ui.view.InterceptableMarkdownViewer
                 android:id="@+id/replyCommentText"
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"

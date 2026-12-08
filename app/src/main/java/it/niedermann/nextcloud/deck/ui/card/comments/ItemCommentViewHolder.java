@@ -26,6 +26,7 @@ import it.niedermann.nextcloud.deck.model.Account;
 import it.niedermann.nextcloud.deck.model.enums.DBStatus;
 import it.niedermann.nextcloud.deck.model.ocs.comment.full.FullDeckComment;
 import it.niedermann.nextcloud.deck.ui.theme.ThemeUtils;
+import it.niedermann.nextcloud.deck.ui.view.InterceptableMarkdownViewer;
 import it.niedermann.nextcloud.deck.util.DateUtil;
 
 public class ItemCommentViewHolder extends RecyclerView.ViewHolder {
@@ -39,7 +40,7 @@ public class ItemCommentViewHolder extends RecyclerView.ViewHolder {
         this.binding.message.setMovementMethod(LinkMovementMethod.getInstance());
     }
 
-    public void bind(@NonNull FullDeckComment comment, @NonNull Account account, @Nullable ThemeUtils utils, @NonNull MenuInflater inflater, @NonNull CommentDeletedListener deletedListener, @NonNull CommentSelectAsReplyListener selectAsReplyListener, @NonNull FragmentManager fragmentManager, @NonNull Consumer<CharSequence> editListener) {
+    public void bind(@NonNull FullDeckComment comment, @NonNull Account account, @Nullable ThemeUtils utils, @NonNull MenuInflater inflater, @NonNull CommentDeletedListener deletedListener, @NonNull CommentSelectAsReplyListener selectAsReplyListener, @NonNull FragmentManager fragmentManager, @NonNull Consumer<CharSequence> editListener, @NonNull InterceptableMarkdownViewer.OnImageInterceptedListener imageInterceptedListener) {
         Glide.with(binding.avatar.getContext())
                 .load(account.getAvatarUrl(binding.avatar.getResources().getDimensionPixelSize(R.dimen.avatar_size), comment.getComment().getActorId()))
                 .apply(RequestOptions.circleCropTransform())
@@ -49,6 +50,7 @@ public class ItemCommentViewHolder extends RecyclerView.ViewHolder {
 
         final var ssoAccount = account.getSingleSignOnAccount(itemView.getContext()).orElse(null);
         binding.message.setCurrentSingleSignOnAccount(ssoAccount, account.getColor());
+        binding.message.setOnImageInterceptedListener(imageInterceptedListener);
         binding.message.setMarkdownString(comment.getComment().getMessage());
         binding.message.setMarkdownStringChangedListener(editListener);
         binding.actorDisplayName.setText(comment.getComment().getActorDisplayName());
@@ -116,5 +118,6 @@ public class ItemCommentViewHolder extends RecyclerView.ViewHolder {
     public void unbind() {
         binding.message.setText("");
         binding.message.setMarkdownStringChangedListener(null);
+        binding.message.setOnImageInterceptedListener(null);
     }
 }

@@ -34,18 +34,24 @@ import it.niedermann.nextcloud.deck.model.Account;
 import it.niedermann.nextcloud.deck.model.ocs.comment.DeckComment;
 import it.niedermann.nextcloud.deck.model.ocs.comment.full.FullDeckComment;
 import it.niedermann.nextcloud.deck.remote.api.IResponseCallback;
+import it.niedermann.nextcloud.deck.repository.PreferencesRepository;
 import it.niedermann.nextcloud.deck.repository.SyncRepository;
 import it.niedermann.nextcloud.deck.ui.card.EditActivity;
 import it.niedermann.nextcloud.deck.ui.card.EditCardViewModel;
 import it.niedermann.nextcloud.deck.ui.exception.ExceptionDialogFragment;
 import it.niedermann.nextcloud.deck.ui.theme.ThemeUtils;
 import it.niedermann.nextcloud.deck.ui.theme.Themed;
+import it.niedermann.nextcloud.deck.ui.view.InterceptableMarkdownViewer;
 import it.niedermann.nextcloud.deck.ui.viewmodel.SyncViewModel;
 import it.niedermann.nextcloud.deck.util.CallbackUtil;
+import it.niedermann.nextcloud.deck.util.ExternalImageUtil;
 import it.niedermann.nextcloud.deck.util.KeyboardUtils;
 import okhttp3.Headers;
 
-public class CardCommentsFragment extends Fragment implements Themed, CommentEditedListener, CommentDeletedListener, CommentSelectAsReplyListener {
+public class CardCommentsFragment extends Fragment implements Themed, CommentEditedListener, CommentDeletedListener, CommentSelectAsReplyListener, InterceptableMarkdownViewer.OnImageInterceptedListener {
+
+    private enum HideExternalImages { HIDE, SHOW, ASK }
+    private HideExternalImages hideExternalImages = HideExternalImages.ASK;
 
     private static final String KEY_ACCOUNT = "account";
     private FragmentCardEditTabCommentsBinding binding;
@@ -94,8 +100,16 @@ public class CardCommentsFragment extends Fragment implements Themed, CommentEdi
         }
 
 
-        adapter = new CardCommentsAdapter(requireContext(), editCardViewModel.getAccount(), requireActivity().getMenuInflater(), this, this, getChildFragmentManager(), this);
+        final var preferencesRepository = new PreferencesRepository(requireContext());
+        if (preferencesRepository.isAlwaysShowExternalImages()) {
+            hideExternalImages = HideExternalImages.SHOW;
+        } else {
+            hideExternalImages = HideExternalImages.ASK;
+        }
+
+        adapter = new CardCommentsAdapter(requireContext(), editCardViewModel.getAccount(), requireActivity().getMenuInflater(), this, this, getChildFragmentManager(), this, this);
         binding.comments.setAdapter(adapter);
+        binding.replyCommentText.setOnImageInterceptedListener(this);
         binding.replyCommentCancelButton.setOnClickListener((v) -> commentsViewModel.setReplyToComment(null));
         Glide.with(binding.avatar.getContext())
                 .load(editCardViewModel.getAccount().getAvatarUrl(binding.avatar.getResources().getDimensionPixelSize(R.dimen.icon_size_details)))
@@ -207,7 +221,44 @@ public class CardCommentsFragment extends Fragment implements Themed, CommentEdi
                 binding.mentionProposerIcon
         ).forEach(v -> utils.platform.colorImageView(v, ColorRole.SECONDARY));
 
+        binding.externalImagesAlert.applyTheme(utils);
+
         adapter.applyTheme(color);
+    }
+
+    @Override
+    public boolean onImageIntercepted(@NonNull String url) {
+        return ExternalImageUtil.shouldRenderImage(
+                editCardViewModel != null ? editCardViewModel.getAccount() : null,
+                url,
+                new PreferencesRepository(requireContext()).isAlwaysShowExternalImages(),
+                hideExternalImages == HideExternalImages.SHOW,
+                () -> CallbackUtil.runOnUiThread(this, this::showExternalImagesBanner)
+        );
+    }
+
+    private void showExternalImagesBanner() {
+        if (binding == null) {
+            return;
+        }
+        binding.externalImagesAlert.setVisibility(VISIBLE);
+        binding.externalImagesAlert.setOnShowOnceListener(this::unhideExternalImages);
+        binding.externalImagesAlert.setOnShowAlwaysListener(() -> {
+            new PreferencesRepository(requireContext()).setAlwaysShowExternalImages(true);
+            unhideExternalImages();
+        });
+    }
+
+    private void unhideExternalImages() {
+        if (binding == null) {
+            return;
+        }
+        hideExternalImages = HideExternalImages.SHOW;
+        binding.externalImagesAlert.setVisibility(GONE);
+        binding.replyCommentText.rerender();
+        if (adapter != null) {
+            adapter.notifyDataSetChanged();
+        }
     }
 
     @Override
