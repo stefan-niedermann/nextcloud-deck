@@ -1,0 +1,97 @@
+[versions]
+agp = "9.5.3"
+kotlin = "2.5.0"
+desugarJdkLibs = "2.1.5"
+appcompat = "1.8.0"
+camera = "1.6.1"
+constraintlayout = "2.2.2"
+lifecycle = "2.11.0"
+preferenceKtx = "1.2.1"
+room = "2.8.5"
+coreSplashscreen = "1.2.0"
+swiperefreshlayout = "1.2.0"
+workRuntime = "2.11.2"
+material = "1.14.0"
+glide = "5.0.9"
+compressor = "3.0.1"
+nextcloudSso = "1.3.4"
+nextcloudAndroidCommon = "0.33.2"
+nextcloudCommons = "2.6.0"
+androidCommons = "1.1.4"
+materialdatetimepicker = "4.2.3"
+flexbox = "3.0.0"
+colorpickerview = "2.4.0"
+gson = "2.14.0"
+retrofit = "3.0.0"
+zoomlayout = "1.9.0"
+junit = "4.13.2"
+robolectric = "4.17"
+mockitoCore = "5.23.0"
+androidxTestCore = "1.7.0"
+archCoreTesting = "2.2.0"
+
+[libraries]
+desugar-jdk-libs = { module = "com.android.tools:desugar_jdk_libs", version.ref = "desugarJdkLibs" }
+
+# AndroidX
+androidx-appcompat = { module = "androidx.appcompat:appcompat", version.ref = "appcompat" }
+androidx-camera-camera2 = { module = "androidx.camera:camera-camera2", version.ref = "camera" }
+androidx-camera-lifecycle = { module = "androidx.camera:camera-lifecycle", version.ref = "camera" }
+androidx-camera-view = { module = "androidx.camera:camera-view", version.ref = "camera" }
+androidx-constraintlayout = { module = "androidx.constraintlayout:constraintlayout", version.ref = "constraintlayout" }
+androidx-lifecycle-runtime-ktx = { module = "androidx.lifecycle:lifecycle-runtime-ktx", version.ref = "lifecycle" }
+androidx-lifecycle-viewmodel-ktx = { module = "androidx.lifecycle:lifecycle-viewmodel-ktx", version.ref = "lifecycle" }
+androidx-preference-ktx = { module = "androidx.preference:preference-ktx", version.ref = "preferenceKtx" }
+androidx-room-runtime = { module = "androidx.room:room-runtime", version.ref = "room" }
+androidx-room-compiler = { module = "androidx.room:room-compiler", version.ref = "room" }
+androidx-core-splashscreen = { module = "androidx.core:core-splashscreen", version.ref = "coreSplashscreen" }
+androidx-swiperefreshlayout = { module = "androidx.swiperefreshlayout:swiperefreshlayout", version.ref = "swiperefreshlayout" }
+androidx-work-runtime = { module = "androidx.work:work-runtime", version.ref = "workRuntime" }
+material = { module = "com.google.android.material:material", version.ref = "material" }
+
+# Glide
+glide = { module = "com.github.bumptech.glide:glide", version.ref = "glide" }
+glide-compiler = { module = "com.github.bumptech.glide:compiler", version.ref = "glide" }
+
+# Image compression
+compressor = { module = "id.zelory:compressor", version.ref = "compressor" }
+
+# Single-Sign-On
+nextcloud-sso = { module = "com.github.nextcloud:Android-SingleSignOn", version.ref = "nextcloudSso" }
+nextcloud-android-common = { module = "com.github.nextcloud:android-common", version.ref = "nextcloudAndroidCommon" }
+nextcloud-commons-sso-glide = { module = "com.github.stefan-niedermann.nextcloud-commons:sso-glide", version.ref = "nextcloudCommons" }
+nextcloud-commons-exception = { module = "com.github.stefan-niedermann.nextcloud-commons:exception", version.ref = "nextcloudCommons" }
+nextcloud-commons-markdown = { module = "com.github.stefan-niedermann.nextcloud-commons:markdown", version.ref = "nextcloudCommons" }
+android-commons-util = { module = "com.github.stefan-niedermann.android-commons:util", version.ref = "androidCommons" }
+android-commons-shared-preferences = { module = "com.github.stefan-niedermann.android-commons:shared-preferences", version.ref = "androidCommons" }
+android-commons-reactive-livedata = { module = "com.github.stefan-niedermann.android-commons:reactive-livedata", version.ref = "androidCommons" }
+
+# Custom Date / Time Picker for branding support
+materialdatetimepicker = { module = "com.wdullaer:materialdatetimepicker", version.ref = "materialdatetimepicker" }
+
+# Flexbox
+flexbox = { module = "com.google.android.flexbox:flexbox", version.ref = "flexbox" }
+
+# Custom Color Picker
+colorpickerview = { module = "com.github.skydoves:colorpickerview", version.ref = "colorpickerview" }
+
+# Gson
+gson = { module = "com.google.code.gson:gson", version.ref = "gson" }
+
+# Retrofit
+retrofit = { module = "com.squareup.retrofit2:retrofit", version.ref = "retrofit" }
+
+# Zoom Layout
+zoomlayout = { module = "com.otaliastudios:zoomlayout", version.ref = "zoomlayout" }
+
+# Tests
+junit = { module = "junit:junit", version.ref = "junit" }
+robolectric = { module = "org.robolectric:robolectric", version.ref = "robolectric" }
+mockito-core = { module = "org.mockito:mockito-core", version.ref = "mockitoCore" }
+androidx-test-core = { module = "androidx.test:core", version.ref = "androidxTestCore" }
+androidx-arch-core-testing = { module = "androidx.arch.core:core-testing", version.ref = "archCoreTesting" }
+
+[plugins]
+android-application = { id = "com.android.application", version.ref = "agp" }
+android-library = { id = "com.android.library", version.ref = "agp" }
+kotlin-android = { id = "org.jetbrains.kotlin.android", version.ref = "kotlin" }

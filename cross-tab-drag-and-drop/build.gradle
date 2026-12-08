@@ -1,4 +1,6 @@
-apply plugin: 'com.android.library'
+plugins {
+    alias(libs.plugins.android.library)
+}
 
 android {
     compileSdk 35
@@ -16,5 +18,5 @@ android {
 }
 
 dependencies {
-    implementation "com.google.android.material:material:$rootProject.materialVersion"
+    implementation libs.material
 }
