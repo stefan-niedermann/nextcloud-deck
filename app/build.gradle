@@ -9,7 +9,7 @@ android {
 
     defaultConfig {
         applicationId "it.niedermann.nextcloud.deck"
-        minSdk 24
+        minSdk 26
         targetSdk 37
         versionCode 1027000
         versionName "1.27.0"
