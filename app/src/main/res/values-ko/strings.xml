@@ -10,6 +10,7 @@
     <string name="simple_copy">복사</string>
     <string name="simple_synchronization">동기화</string>
     <string name="simple_appearance">외형</string>
+    <string name="simple_behavior">행동</string>
     <string name="simple_error">오류</string>
     <string name="simple_exception">예외</string>
     <string name="simple_close">닫기</string>

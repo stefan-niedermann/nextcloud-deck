@@ -10,6 +10,7 @@
     <string name="simple_copy">Másolás</string>
     <string name="simple_synchronization">Szinkronizálás</string>
     <string name="simple_appearance">Megjelenés</string>
+    <string name="simple_behavior">Viselkedés</string>
     <string name="simple_error">Hiba</string>
     <string name="simple_exception">Kivétel</string>
     <string name="simple_close">Bezárás</string>

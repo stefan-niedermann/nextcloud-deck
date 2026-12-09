@@ -10,6 +10,7 @@
     <string name="simple_copy">Kopieren</string>
     <string name="simple_synchronization">Synchronisierung</string>
     <string name="simple_appearance">Aussehen</string>
+    <string name="simple_behavior">Verhalten</string>
     <string name="simple_error">Fehler</string>
     <string name="simple_exception">Ausnahme</string>
     <string name="simple_close">Schließen</string>

@@ -10,6 +10,7 @@
     <string name="simple_copy">رونوشت</string>
     <string name="simple_synchronization">هماهنگ سازی</string>
     <string name="simple_appearance">ظاهر</string>
+    <string name="simple_behavior">رفتار</string>
     <string name="simple_error">خطا</string>
     <string name="simple_exception">استثنا</string>
     <string name="simple_close">بسته</string>

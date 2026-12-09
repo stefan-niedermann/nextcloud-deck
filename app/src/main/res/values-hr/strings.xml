@@ -10,6 +10,7 @@
     <string name="simple_copy">Kopiraj</string>
     <string name="simple_synchronization">Sinkronizacija</string>
     <string name="simple_appearance">Izgled</string>
+    <string name="simple_behavior">Ponašanje</string>
     <string name="simple_error">Pogreška</string>
     <string name="simple_exception">Izuzetak</string>
     <string name="simple_close">Zatvori</string>

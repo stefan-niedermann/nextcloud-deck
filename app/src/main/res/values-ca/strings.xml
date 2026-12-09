@@ -88,8 +88,10 @@
     <string name="add_board">Afegeix un tauler</string>
 
     <string name="label_clear_due_date">Esborra la data de venciment</string>
+    <string name="label_clear_start_date">Esborra la data d\'inici</string>
     <string name="label_clear_done">No s\'ha fet</string>
     <string name="label_due_at">Venciment el %1$s</string>
+    <string name="label_start_at">Inici el %1$s</string>
     <string name="label_add">Afegeix %1$s</string>
 
     <string name="card_edit_details">Detalls</string>
@@ -209,7 +211,9 @@
     <string name="error_edit_activity_killed_by_android">L\'Android ha tancat el mode d\'edició perquè necessitava més recursos del sistema per a altres aplicacions.</string>
 
     <string name="error_dialog_title">Oh no! - I ara què? 🙁</string>
+    <string name="error_dialog_tip_parsing_failed">No s\'ha pogut analitzar la resposta del vostre servidor com s\'esperava. Assegureu-vos que heu habilitat l\'aplicació Deck al vostre servidor de Nextcloud.</string>
     <string name="error_dialog_tip_token_mismatch_retry">Si us plau, mireu de forçar el tancament de l\'aplicació i reiniciar-la de nou. Hi deu haver hagut una connexió incorrecta a l\'aplicació Nextcloud.</string>
+    <string name="error_dialog_tip_clear_storage_might_help">Si el problema persisteix, proveu d\'esborrar l\'emmagatzematge de les dues aplicacions, Nextcloud i Nextcloud Deck, i torneu a importar el vostre compte.</string>
     <string name="error_dialog_tip_database_upgrade_failed">Ha fallat l\'actualització de la base de dades. Informeu del problema i esborreu l\'emmagatzematge per utilitzar l\'aplicació normalment.</string>
     <string name="error_dialog_tip_clear_storage">Podeu netejar l\'emmagatzematge obrint la informació de l\'aplicació i seleccionant Emmagatzematge → Neteja l\'emmagatzematge.</string>
     <string name="error_dialog_tip_offline_no_internet">Sembla que heu intentat activar una sincronització sense connexió a Internet.</string>
@@ -226,6 +230,7 @@
     <string name="error_dialog_check_maintenance">Si us plau, comproveu que la vostra instància de Nextcloud no sigui en mode de manteniment.</string>
     <string name="error_dialog_insufficient_storage">A la vostra instància de Nextcloud no li queda espai d\'emmagatzematge lliure. Si us plau, esborreu alguns fitxers per sincronitzar els canvis locals al vostre núvol.</string>
     <string name="error_dialog_we_need_info">Ens cal la següent informació tècnica per poder-vos ajudar:</string>
+    <string name="error_dialog_redirect">El vostre servidor ha respost amb un codi d\'estat HTTP 302, cosa que implica que no teniu instal·lada l\'aplicació Deck al servidor o que alguna cosa no està ben configurada. Això ho poden causar substitucions personalitzades en un fitxer .htaccess o aplicacions de Nextcloud com OID Client.</string>
     <string name="error_dialog_version_not_parsable">No hem pogut determinar la versió de l\'aplicació Deck de la part del servidor. Si us plau, assegureu-vos que està instal·lada i habilitada.</string>
     <string name="error_dialog_account_might_not_be_authorized">És possible que el compte de la vostra aplicació Nextcloud ja no estigui autoritzat.</string>
     <string name="error_dialog_user_not_found_in_database">L’usuari actual no coincideix amb l’usuari que tenim a la nostra base de dades. Si feu servir LDAP a la vostra instància de Nextcloud, és possible que l\'aplicació Nextcloud hagi emmagatzemat un ID d\'usuari antic.</string>
@@ -333,7 +338,40 @@
     <string name="enter_search_term_description">Introduïu el terme de cerca per a trobar les targetes en aquest tauler</string>
     <string name="no_search_results_title">No s\'han trobat resultats</string>
     <string name="no_search_results_description">No s\'ha trobat cap resultat per al terme de cerca indicat</string>
+    <string name="label_no_startdate">Sense data d\'inici</string>
+    <string name="label_dependent_cards">Targetes dependents</string>
     <string name="label_color">Color</string>
+    <string name="label_clear_color">Esborra el color</string>
+    <string name="choose_color">Trieu un color</string>
+
+    <string name="settings_recovery_title">Recuperació d\'emergència</string>
+    <string name="recovery_deck_server_title">Recupera el servidor de Deck</string>
+    <string name="recovery_deck_android_title">Recupera Deck Android</string>
+    <string name="settings_restore_server_summary">⚠️ PERILL: Sobreescriu les dades del servidor amb les dades disponibles localment. Les dades disponibles localment només són una part de la informació disponible i no inclouen els adjunts, les activitats i més. Cal tornar a autenticar-se i reiniciar l\'aplicació.</string>
+    <string name="restore_warning_title">⚠️ PERILL: Sobreescriu les dades del servidor</string>
     <string name="simple_restore">Restaura</string>
     <string name="simple_apply">Aplica</string>
-    </resources>
+    <string name="backup_restore_warning">Accepto que és responsabilitat exclusivament meva fer còpies de seguretat periòdiques de les meves dades. Les eines següents ofereixen capacitats limitades de recuperació d\'emergència i no es poden considerar una solució de còpia de seguretat adequada. Entenc que només s\'han d\'utilitzar quan ho recomani el servei d\'assistència.</string>
+
+    <string name="settings_create_local_backup">Crea una instantània</string>
+    <string name="settings_create_local_backup_summary">Crea una instantània de la base de dades local. No és una còpia de seguretat i no inclou la informació que només està disponible al vostre servidor.</string>
+
+    <string name="settings_restore_local_backup">Aplica la instantània</string>
+    <string name="settings_restore_local_backup_summary">Substitueix la base de dades de Deck Android per l\'última instantània i reinicia l\'aplicació.</string>
+    <string name="restore_local_backup_warning_title">⚠️ Atenció!</string>
+    <string name="restore_local_backup_warning_message">Els canvis encara no sincronitzats es perdran de manera irrecuperable. Assegureu-vos d\'haver pres nota dels vostres canvis locals.</string>
+
+    <string name="restore_local_backup_success">S\'ha restaurat la base de dades. L\'aplicació es reiniciarà ara.</string>
+    <string name="restore_local_backup_failed">No s\'ha pogut restaurar la base de dades.</string>
+
+    <string name="create_local_backup_success">S\'ha creat la instantània correctament.</string>
+    <string name="create_local_backup_failed">No s\'ha pogut crear la instantània.</string>
+
+    <string name="settings_export_database">Exporta la instantània</string>
+    <string name="settings_export_database_summary">Copia l\'última instantània, que conté el fitxer de base de dades SQLite de Deck Android, a la ubicació que vulgueu. No conté tota la informació. No és una solució de còpia de seguretat adequada.</string>
+    <string name="export_database_failed">No s\'ha pogut exportar.</string>
+    <string name="export_database_success">S\'ha exportat la instantània correctament.</string>
+
+    <string name="restore_warning_message">Això sobreescriurà totes les dades del servidor d\'aquest compte amb la vostra còpia local parcial i reiniciarà l\'aplicació Deck Android.\n\nRequisits:\n- El compte d\'usuari existeix al servidor\n- Tots els usuaris amb qui es comparteixen els taulers han d\'existir al servidor\n- Heu iniciat la sessió correctament a l\'aplicació Fitxers de Nextcloud\n\nAdjunts, activitats i més:\nÉs possible que no tots els adjunts estiguin disponibles localment i, per tant, no es podran pujar al servidor nou. Generalment, les activitats només les crea el servidor de Deck. Aquesta i altra informació pot faltar després de fer la restauració.\n\nUsuaris que han d\'existir al servidor:\n%1$s</string>
+    <string name="restore_backup_failed">No s\'ha pogut fer la còpia de seguretat de la base de dades. S\'ha cancel·lat la restauració.</string>
+</resources>

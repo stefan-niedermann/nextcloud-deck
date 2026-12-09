@@ -10,6 +10,7 @@
     <string name="simple_copy">复制</string>
     <string name="simple_synchronization">同步</string>
     <string name="simple_appearance">外观</string>
+    <string name="simple_behavior">行为</string>
     <string name="simple_error">错误</string>
     <string name="simple_exception">异常</string>
     <string name="simple_close">关闭</string>

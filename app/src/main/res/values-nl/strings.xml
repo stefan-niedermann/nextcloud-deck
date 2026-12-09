@@ -10,6 +10,7 @@
     <string name="simple_copy">Kopiëren</string>
     <string name="simple_synchronization">Synchronisatie</string>
     <string name="simple_appearance">Uiterlijk</string>
+    <string name="simple_behavior">Gedrag</string>
     <string name="simple_error">Fout</string>
     <string name="simple_exception">Uitzondering</string>
     <string name="simple_close">Sluiten</string>

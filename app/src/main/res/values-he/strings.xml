@@ -8,6 +8,7 @@
     <string name="simple_copy">העתק</string>
     <string name="simple_synchronization">סנכרון</string>
     <string name="simple_appearance">מראה</string>
+    <string name="simple_behavior">התנהגות</string>
     <string name="simple_error">שגיאה</string>
     <string name="simple_exception">חריגה</string>
     <string name="simple_close">סגירה</string>

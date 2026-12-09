@@ -10,6 +10,7 @@
     <string name="simple_copy">Kopiatu</string>
     <string name="simple_synchronization">Sinkronizazioa</string>
     <string name="simple_appearance">Itxura</string>
+    <string name="simple_behavior">Portaera</string>
     <string name="simple_error">Errorea</string>
     <string name="simple_exception">Salbuespena</string>
     <string name="simple_close">Itxi</string>

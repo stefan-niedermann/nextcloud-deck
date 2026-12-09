@@ -10,6 +10,7 @@
     <string name="simple_copy">Kopija</string>
     <string name="simple_synchronization">Sinchronizacija</string>
     <string name="simple_appearance">Išvaizda</string>
+    <string name="simple_behavior">Funkcionavimas</string>
     <string name="simple_error">Klaida</string>
     <string name="simple_exception">Išimtis</string>
     <string name="simple_close">Užverti</string>

@@ -10,6 +10,7 @@
     <string name="simple_copy">コピー</string>
     <string name="simple_synchronization">同期</string>
     <string name="simple_appearance">表示</string>
+    <string name="simple_behavior">表示形式</string>
     <string name="simple_error">エラー</string>
     <string name="simple_exception">例外</string>
     <string name="simple_close">閉じる</string>

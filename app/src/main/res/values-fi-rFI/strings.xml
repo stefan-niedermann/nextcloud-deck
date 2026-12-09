@@ -8,6 +8,7 @@
     <string name="simple_copy">Kopioi</string>
     <string name="simple_synchronization">Synkronointi</string>
     <string name="simple_appearance">Ulkoasu</string>
+    <string name="simple_behavior">Toiminta</string>
     <string name="simple_error">Virhe</string>
     <string name="simple_exception">Poikkeus</string>
     <string name="simple_close">Sulje</string>

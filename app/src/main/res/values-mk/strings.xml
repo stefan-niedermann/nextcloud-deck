@@ -228,6 +228,7 @@
     <string name="simple_move">Премести</string>
     <string name="clone_cards">Клонирај картици</string>
     <string name="simple_clone">Клонирај</string>
+    <string name="simple_unassign">Неназначена</string>
     <string name="take_photo">Направи фотографија</string>
     <string name="take_photo_switch_camera">Префрли камера</string>
     <string name="show_all_contacts">Прикажи ги сите контакти</string>

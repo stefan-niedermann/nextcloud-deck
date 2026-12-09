@@ -10,6 +10,7 @@
     <string name="simple_copy">Kopyala</string>
     <string name="simple_synchronization">Eşitleme</string>
     <string name="simple_appearance">Görünüm</string>
+    <string name="simple_behavior">Davranış</string>
     <string name="simple_error">Hata</string>
     <string name="simple_exception">İstisna</string>
     <string name="simple_close">Kapat</string>

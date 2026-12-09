@@ -10,6 +10,7 @@
     <string name="simple_copy">Копировать</string>
     <string name="simple_synchronization">Синхронизация</string>
     <string name="simple_appearance">Внешний вид</string>
+    <string name="simple_behavior">Режим</string>
     <string name="simple_error">Ошибка</string>
     <string name="simple_exception">Исключение</string>
     <string name="simple_close">Закрыть</string>

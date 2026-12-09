@@ -10,6 +10,7 @@
     <string name="simple_copy">Копіювати</string>
     <string name="simple_synchronization">Синхронізація</string>
     <string name="simple_appearance">Вигляд</string>
+    <string name="simple_behavior">Поведінка</string>
     <string name="simple_error">Помилка</string>
     <string name="simple_exception">Виняток</string>
     <string name="simple_close">Закрити</string>
