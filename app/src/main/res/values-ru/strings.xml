@@ -10,7 +10,7 @@
     <string name="simple_copy">Копировать</string>
     <string name="simple_synchronization">Синхронизация</string>
     <string name="simple_appearance">Внешний вид</string>
-    <string name="simple_behavior">Режим</string>
+    <string name="simple_behavior">Поведение</string>
     <string name="simple_error">Ошибка</string>
     <string name="simple_exception">Исключение</string>
     <string name="simple_close">Закрыть</string>
@@ -136,6 +136,11 @@
     <string name="settings_compress_image_attachments">Сжимать загружаемые изображения</string>
     <string name="search_in">Поиск: %1$s</string>
     <string name="settings_compress_image_attachments_summary">Быстрее загрузка, ниже качество</string>
+    <string name="settings_show_external_images">Всегда загружать внешние ресурсы</string>
+    <string name="settings_show_external_images_summary">Автоматически загружать внешние изображения в содержимом Markdown</string>
+    <string name="alert_external_images">Внешние изображения скрыты для защиты конфиденциальности</string>
+    <string name="alert_external_images_action_show">Показать в этот раз</string>
+    <string name="alert_external_images_action_always">Показывать всегда</string>
     <string name="pref_value_wifi_and_mobile">Синхронизация по Wi-Fi и мобильной сети</string>
     <string name="pref_value_wifi_only">Синхронизация только по Wi-Fi</string>
     <string-array name="darkmode_entries">
@@ -209,6 +214,7 @@
 
     <string name="error">Произошла ошибка</string>
     <string name="synchronization_failed">Сбой синхронизации</string>
+    <string name="open_board_failed">Не удалось открыть доску</string>
     <string name="operation_not_yet_supported">Ещё не поддерживается</string>
     <string name="error_revoking_ac">Не удалось отозвать доступ %1$s</string>
     <string name="error_create_label">Не удалось создать метку %1$s</string>

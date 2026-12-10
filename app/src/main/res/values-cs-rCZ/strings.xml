@@ -10,6 +10,7 @@
     <string name="simple_copy">Zkopírovat</string>
     <string name="simple_synchronization">Synchronizace</string>
     <string name="simple_appearance">Vzhled</string>
+    <string name="simple_behavior">Chování</string>
     <string name="simple_error">Chyba</string>
     <string name="simple_exception">Výjimka</string>
     <string name="simple_close">Zavřít</string>

@@ -132,6 +132,11 @@
     <string name="settings_compress_image_attachments">Bilder vor dem Hochladen komprimieren</string>
     <string name="search_in">Suche in %1$s</string>
     <string name="settings_compress_image_attachments_summary">Schnelleres hochladen, weniger Qualität</string>
+    <string name="settings_show_external_images">Externe Ressourcen immer laden</string>
+    <string name="settings_show_external_images_summary">Externe Bilder in Markdown-Inhalten automatisch laden</string>
+    <string name="alert_external_images">Externe Bilder werden zum Schutz Ihrer Privatsphäre ausgeblendet</string>
+    <string name="alert_external_images_action_show">Dieses Mal anzeigen</string>
+    <string name="alert_external_images_action_always">Immer anzeigen</string>
     <string name="pref_value_wifi_and_mobile">Über WLAN und mobile Daten synchronisieren</string>
     <string name="pref_value_wifi_only">Nur über WLAN synchronisieren</string>
     <string-array name="darkmode_entries">
@@ -205,6 +210,7 @@
 
     <string name="error">Es ist ein Fehler aufgetreten</string>
     <string name="synchronization_failed">Synchronisierung fehlgeschlagen</string>
+    <string name="open_board_failed">Das Board konnte nicht geöffnet werden</string>
     <string name="operation_not_yet_supported">Wird bislang noch nicht unterstützt</string>
     <string name="error_revoking_ac">Fehler beim Widerruf des Zugriffs für %1$s</string>
     <string name="error_create_label">Fehler beim Erstellen des Labels %1$s</string>

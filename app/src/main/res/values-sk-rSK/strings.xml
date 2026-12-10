@@ -10,7 +10,7 @@
     <string name="simple_copy">Kopírovať</string>
     <string name="simple_synchronization">Synchronizácia</string>
     <string name="simple_appearance">Vzhľad</string>
-    <string name="simple_behavior">Chod</string>
+    <string name="simple_behavior">Správanie</string>
     <string name="simple_error">Chyba</string>
     <string name="simple_exception">Výnimka</string>
     <string name="simple_close">Zatvoriť</string>
@@ -136,6 +136,11 @@
     <string name="settings_compress_image_attachments">Komprimovať obrázky pri nahrávaní</string>
     <string name="search_in">Hľadať v %1$s</string>
     <string name="settings_compress_image_attachments_summary">Rýchlejšie nahrávanie, menšia kvalita</string>
+    <string name="settings_show_external_images">Vždy načítavať externé zdroje</string>
+    <string name="settings_show_external_images_summary">Automaticky načítavať externé obrázky v obsahu Markdownu</string>
+    <string name="alert_external_images">Externé obrázky sú skryté z dôvodu ochrany súkromia</string>
+    <string name="alert_external_images_action_show">Zobraziť tentoraz</string>
+    <string name="alert_external_images_action_always">Zobrazovať vždy</string>
     <string name="pref_value_wifi_and_mobile">Synchronizovať na Wi-Fi a mobilných dátach</string>
     <string name="pref_value_wifi_only">Synchronizovať len na Wi-Fi</string>
     <string-array name="darkmode_entries">
@@ -209,6 +214,7 @@
 
     <string name="error">Vyskytla sa chyba</string>
     <string name="synchronization_failed">Synchronizácia zlyhala</string>
+    <string name="open_board_failed">Nepodarilo sa otvoriť nástenku</string>
     <string name="operation_not_yet_supported">Zatiaľ nepodporované</string>
     <string name="error_revoking_ac">Chyba pri zrušení prístupu pre %1$s</string>
     <string name="error_create_label">Pri vytváraní štítka %1$s sa vyskytla chyba</string>

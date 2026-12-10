@@ -10,6 +10,7 @@
     <string name="simple_copy">Kopeeri</string>
     <string name="simple_synchronization">Sünkroonimine</string>
     <string name="simple_appearance">Välimus</string>
+    <string name="simple_behavior">Käitumine</string>
     <string name="simple_error">Viga</string>
     <string name="simple_exception">Viga</string>
     <string name="simple_close">Sulge</string>
@@ -131,6 +132,11 @@
     <string name="settings_compress_image_attachments">Üleslaadimisel paki pildid kokku</string>
     <string name="search_in">Otsi siin: %1$s</string>
     <string name="settings_compress_image_attachments_summary">Kiirem üleslaadimine, kehvem kvaliteet</string>
+    <string name="settings_show_external_images">Alati luba laadida väliseid ressursse</string>
+    <string name="settings_show_external_images_summary">Laadi automaatselt alla Markdown-sisus leiduvad välised pildid</string>
+    <string name="alert_external_images">Väliste piltide kuvamine pole sinu privaatsuse nimel lubatud</string>
+    <string name="alert_external_images_action_show">Näita sel korral</string>
+    <string name="alert_external_images_action_always">Näita alati</string>
     <string name="pref_value_wifi_and_mobile">Sünkroonimine WiFi ja mobiilse andmeside kaudu</string>
     <string name="pref_value_wifi_only">Sünkroonimine ainult WiFi kaudu</string>
     <string-array name="darkmode_entries">
@@ -204,6 +210,7 @@
 
     <string name="error">Tekkis viga</string>
     <string name="synchronization_failed">Sünkroonimine ei õnnestunud</string>
+    <string name="open_board_failed">Tahvli avamine ei õnnestunud</string>
     <string name="operation_not_yet_supported">Pole veel toetatud</string>
     <string name="error_revoking_ac">%1$s kasutaja ligipääsu eemaldamisel tekkis viga</string>
     <string name="error_create_label">%1$s sildi loomisel tekkis viga</string>
@@ -354,7 +361,7 @@
     <string name="backup_restore_warning">Ma nõustun, et andmete regulaarne varundamine on täielikult minu vastutusel. Allpool loetletud vahendid pakuvad piiratud võimalusi andmete taastamiseks hädaolukorras ning neid ei saa pidada nõuetekohaseks varunduslahenduseks. Ma mõistan, et neid tuleks kasutada ainult siis, kui tugiteenus seda soovitab.</string>
 
     <string name="settings_create_local_backup">Tee hetktõmmis</string>
-    <string name="settings_create_local_backup_summary">Sellega tehakse kohalikust andmekohust hetktõmmis. See pole varukoopia ja sealt on puudu teave, mis leidub vaid serveris.</string>
+    <string name="settings_create_local_backup_summary">Sellega tehakse kohalikust andmekogust hetktõmmis. See pole varukoopia ja sealt on puudu teave, mis leidub vaid serveris.</string>
 
     <string name="settings_restore_local_backup">Võta hetktõmmise andmed kasutusele</string>
     <string name="settings_restore_local_backup_summary">Järgnevaga asendad Kanbani Androidi rakenduse andmebaasi viimase hetktõmmisega ja käivitad rakenduse uuesti.</string>

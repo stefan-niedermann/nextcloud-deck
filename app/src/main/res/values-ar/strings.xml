@@ -10,6 +10,7 @@
     <string name="simple_copy">نسخ</string>
     <string name="simple_synchronization">المزامنة</string>
     <string name="simple_appearance">المظهر</string>
+    <string name="simple_behavior">السلوك</string>
     <string name="simple_error">خطأ</string>
     <string name="simple_exception">استثناء</string>
     <string name="simple_close">إغلاق</string>

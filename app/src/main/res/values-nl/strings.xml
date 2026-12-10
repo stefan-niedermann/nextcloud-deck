@@ -132,6 +132,11 @@
     <string name="settings_compress_image_attachments">Afbeeldingen comprimeren bij uploaden</string>
     <string name="search_in">Zoeken in %1$s</string>
     <string name="settings_compress_image_attachments_summary">Snellere upload, lagere kwaliteit</string>
+    <string name="settings_show_external_images">Externe bronnen altijd laden</string>
+    <string name="settings_show_external_images_summary">Externe afbeeldingen in Markdown-inhoud automatisch laden</string>
+    <string name="alert_external_images">Externe afbeeldingen zijn verborgen voor je privacy</string>
+    <string name="alert_external_images_action_show">Deze keer tonen</string>
+    <string name="alert_external_images_action_always">Altijd tonen</string>
     <string name="pref_value_wifi_and_mobile">Synchroniseren via wifi en mobiele data</string>
     <string name="pref_value_wifi_only">Alleen synchroniseren via wifi</string>
     <string-array name="darkmode_entries">
@@ -205,6 +210,7 @@
 
     <string name="error">Er is een fout verschenen</string>
     <string name="synchronization_failed">Synchronisatie mislukt</string>
+    <string name="open_board_failed">Kan het bord niet openen</string>
     <string name="operation_not_yet_supported">Nog niet ondersteund</string>
     <string name="error_revoking_ac">Fout bij het intrekken van de toegang voor %1$s</string>
     <string name="error_create_label">Fout bij het maken van label %1$s</string>
@@ -270,7 +276,7 @@
     </plurals>
     <string name="simple_report">Rapporteren</string>
     <string name="error_action_open_battery_settings">Batterij-instellingen</string>
-    <string name="move_warning">Bij het verplaatsen van de kaart naar een ander bord kunnen geen opmerkingen of bijlagen worden overgebracht.</string>
+    <string name="move_warning">Bij het verplaatsen van de kaart naar een ander bord kunnen geen reacties of bijlagen worden overgebracht.</string>
     <string name="clone_board">Bord dupliceren</string>
     <string name="cloning_board">%1$s dupliceren…</string>
     <string name="successfully_cloned_board">%1$s gedupliceerd</string>

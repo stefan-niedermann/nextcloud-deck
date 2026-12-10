@@ -10,6 +10,7 @@
     <string name="simple_copy">Kopiér</string>
     <string name="simple_synchronization">Synkronisering</string>
     <string name="simple_appearance">Udseende</string>
+    <string name="simple_behavior">Adfærd</string>
     <string name="simple_error">Fejl</string>
     <string name="simple_exception">Undtagelse</string>
     <string name="simple_close">Luk</string>
@@ -131,6 +132,11 @@
     <string name="settings_compress_image_attachments">Komprimer billeder ved upload</string>
     <string name="search_in">Søg i %1$s</string>
     <string name="settings_compress_image_attachments_summary">Hurtigere upload, lavere kvalitet</string>
+    <string name="settings_show_external_images">Indlæs altid eksterne ressourcer</string>
+    <string name="settings_show_external_images_summary">Indlæs automatisk eksterne billeder i Markdown-indhold</string>
+    <string name="alert_external_images">Eksterne billeder er skjult af hensyn til dit privatliv</string>
+    <string name="alert_external_images_action_show">Vis denne gang</string>
+    <string name="alert_external_images_action_always">Vis altid</string>
     <string name="pref_value_wifi_and_mobile">Synkroniser på Wi-Fi og mobildata</string>
     <string name="pref_value_wifi_only">Synkroniser kun på Wi-Fi</string>
     <string-array name="darkmode_entries">
@@ -204,6 +210,7 @@
 
     <string name="error">Der opstod en fejl</string>
     <string name="synchronization_failed">Synkroniseringen mislykkedes</string>
+    <string name="open_board_failed">Tavlen kunne ikke åbnes</string>
     <string name="operation_not_yet_supported">Understøttes endnu ikke</string>
     <string name="error_revoking_ac">Fejl under tilbagekaldelse af adgang for %1$s</string>
     <string name="error_create_label">Fejl under oprettelse af etiketten %1$s</string>
