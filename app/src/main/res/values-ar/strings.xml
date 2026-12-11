@@ -89,8 +89,10 @@
     <string name="add_board">إضافة لوح</string>
 
     <string name="label_clear_due_date">مسح حسب التاريخ </string>
+    <string name="label_clear_start_date">مسح تاريخ البدء</string>
     <string name="label_clear_done">غير مُنجَزة</string>
     <string name="label_due_at">بسبب: %1$s</string>
+    <string name="label_start_at">يبدأ في: %1$s</string>
     <string name="label_add">اضف %1$s</string>
 
     <string name="card_edit_details">التفاصيل</string>
@@ -138,6 +140,9 @@
     <string name="settings_compress_image_attachments">ضغط الصور عند التحميل</string>
     <string name="search_in">البحث في %1$s</string>
     <string name="settings_compress_image_attachments_summary">تحميل أسرع، بجودة أقل </string>
+    <string name="settings_show_external_images">تحميل الموارد الخارجية دائمًا</string>
+    <string name="alert_external_images_action_show">العرض هذه المرة</string>
+    <string name="alert_external_images_action_always">العرض دائمًا</string>
     <string name="pref_value_wifi_and_mobile">مزامنة على الوايفاي و بيانات الهاتف</string>
     <string name="pref_value_wifi_only">زامن فقط على الوايفاي</string>
     <string-array name="darkmode_entries">
@@ -211,6 +216,7 @@
 
     <string name="error">حدث خطأ</string>
     <string name="synchronization_failed">المزامنة فشلت</string>
+    <string name="open_board_failed">تعذّر فتح اللوحة</string>
     <string name="operation_not_yet_supported">غير مدعوم حتى الآن</string>
     <string name="error_revoking_ac">حدث خطأ أثناء إلغاء الوصول لـ %1$s</string>
     <string name="error_create_label">حدث خطأ أثناء إنشاء علامة %1$s</string>
@@ -351,9 +357,28 @@
     <string name="enter_search_term_description">أدخل عبارة البحث لإيجاد البطاقات على الرقعة</string>
     <string name="no_search_results_title">لا توجد نتائج</string>
     <string name="no_search_results_description">لم يُمكن إيجاد أي نتيجة للعبارة المبحوث عنها</string>
+    <string name="label_no_startdate">لا يوجد تاريخ بدء</string>
+    <string name="label_dependent_cards">البطاقات التابعة</string>
     <string name="label_color">اللون</string>
+    <string name="label_clear_color">مسح اللون</string>
     <string name="choose_color">إختر لوناً</string>
 
+    <string name="settings_recovery_title">الاسترداد الطارئ</string>
+    <string name="recovery_deck_server_title">استرداد خادم Deck</string>
+    <string name="recovery_deck_android_title">استرداد Deck Android</string>
+    <string name="restore_warning_title">⚠️ خطر: الكتابة فوق بيانات الخادم</string>
     <string name="simple_restore">إستعادة </string>
     <string name="simple_apply">حفظ</string>
+    <string name="settings_create_local_backup">إنشاء لقطة</string>
+    <string name="settings_restore_local_backup">تطبيق اللقطة</string>
+    <string name="restore_local_backup_warning_title">⚠️ انتباه!</string>
+    <string name="restore_local_backup_failed">فشلت استعادة قاعدة البيانات.</string>
+
+    <string name="create_local_backup_success">تم إنشاء اللقطة بنجاح.</string>
+    <string name="create_local_backup_failed">فشلت اللقطة.</string>
+
+    <string name="settings_export_database">تصدير اللقطة</string>
+    <string name="export_database_failed">فشل التصدير.</string>
+    <string name="export_database_success">تم تصدير اللقطة بنجاح.</string>
+
     </resources>

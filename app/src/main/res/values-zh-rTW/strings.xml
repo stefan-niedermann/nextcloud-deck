@@ -130,6 +130,11 @@
     <string name="settings_compress_image_attachments">壓縮上傳圖片</string>
     <string name="search_in">在 %1$s 中搜尋</string>
     <string name="settings_compress_image_attachments_summary">上傳速度更快，畫質較差</string>
+    <string name="settings_show_external_images">一律載入外部資源</string>
+    <string name="settings_show_external_images_summary">自動載入 Markdown 內容中的外部影像</string>
+    <string name="alert_external_images">為保護您的隱私，外部影像已被隱藏</string>
+    <string name="alert_external_images_action_show">這次顯示</string>
+    <string name="alert_external_images_action_always">一律顯示</string>
     <string name="pref_value_wifi_and_mobile">使用 Wi-Fi 及行動網路時同步</string>
     <string name="pref_value_wifi_only">只在使用 Wi-Fi 時同步</string>
     <string-array name="darkmode_entries">
@@ -203,6 +208,7 @@
 
     <string name="error">發生錯誤</string>
     <string name="synchronization_failed">同步失敗</string>
+    <string name="open_board_failed">無法開啟看板</string>
     <string name="operation_not_yet_supported">尚未支援</string>
     <string name="error_revoking_ac">撤銷 %1$s 的存取產生錯誤</string>
     <string name="error_create_label">建立標籤 %1$s 產生錯誤</string>

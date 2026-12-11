@@ -89,8 +89,10 @@
     <string name="add_board">Gehitu mahaia</string>
 
     <string name="label_clear_due_date">Ezabatu epe-muga</string>
+    <string name="label_clear_start_date">Ezabatu hasiera-data</string>
     <string name="label_clear_done">Egin gabe</string>
     <string name="label_due_at">Epemuga: %1$s</string>
+    <string name="label_start_at">Hasiera: %1$s</string>
     <string name="label_add">Gehitu %1$s</string>
 
     <string name="card_edit_details">Xehetasunak</string>
@@ -101,7 +103,7 @@
     <string name="attachments">Eranskinak</string>
     <string name="append_to_description">Erantsi deskripzioari</string>
     <string name="no_cards">Ez dago txartelik oraindik</string>
-    <string name="account_already_added">%1$s ontua dagoeneko gehitu da</string>
+    <string name="account_already_added">%1$s kontua dagoeneko gehitu da</string>
     <string name="not_synced_yet">Oraindik sinkronizatu gabe</string>
     <string name="no_lists_yet">Ez dago zerrendarik</string>
     <string name="do_you_want_to_save_your_changes">Zure aldaketak gorde nahi dituzu?</string>
@@ -130,6 +132,11 @@
     <string name="settings_compress_image_attachments">Konprimatu irudiak igotzerakoan</string>
     <string name="search_in">Bilatu %1$s(e)n</string>
     <string name="settings_compress_image_attachments_summary">Igoera arinagoa, kalitate gutxiago</string>
+    <string name="settings_show_external_images">Kargatu beti kanpoko baliabideak</string>
+    <string name="settings_show_external_images_summary">Kargatu automatikoki Markdown edukiko kanpoko irudiak</string>
+    <string name="alert_external_images">Kanpoko irudiak ezkutatuta daude zure pribatutasuna babesteko</string>
+    <string name="alert_external_images_action_show">Erakutsi oraingoan</string>
+    <string name="alert_external_images_action_always">Erakutsi beti</string>
     <string name="pref_value_wifi_and_mobile">Sinkronizatu Wi-Fi eta datu mugikorrekin</string>
     <string name="pref_value_wifi_only">Sinkronizatu Wi-Fiarekin soilik</string>
     <string-array name="darkmode_entries">
@@ -138,9 +145,9 @@
         <item>Iluna</item>
     </string-array>
     <string name="unassigned_user">%1$s esleitu gabe</string>
-    <string name="no_activities">Ez dago jarduerarik karta honetak. Internetera konektatuta egon behar zara jarduerak kargatzeko eta erakusteko.</string>
+    <string name="no_activities">Ez dago jarduerarik txartel honetan. Internetera konektatuta egon behar zara jarduerak kargatzeko eta erakusteko.</string>
     <string name="share_board">Partekatu mahaia</string>
-    <string name="you_are_currently_offline">Offline zaude momentu honetak</string>
+    <string name="you_are_currently_offline">Offline zaude momentu honetan</string>
     <string name="you_have_to_be_connected_to_the_internet_in_order_to_add_an_account">Kontu bat gehitzeko internetera konektatuta egon behar zara.</string>
     <string name="owner">Jabea</string>
     <string name="attachment_delete_message">Honek atxikitutako fitxategiak betirako ezabatuko ditu.</string>
@@ -203,6 +210,7 @@
 
     <string name="error">Errore bat agertu da</string>
     <string name="synchronization_failed">Sinkronizazioak huts egin du</string>
+    <string name="open_board_failed">Ezin izan da mahaia ireki</string>
     <string name="operation_not_yet_supported">Oraingoz ez da onartzen</string>
     <string name="error_revoking_ac">Errorea sarrera %1$s(r)entzako baliogabetzen</string>
     <string name="error_create_label">Errorea %1$s etiketa sortzen</string>
@@ -210,7 +218,9 @@
     <string name="error_edit_activity_killed_by_android">Androidek edizio modua eten du sistemako baliabide gehiago behar dituelako beste aplikazio batzuentzat.</string>
 
     <string name="error_dialog_title">Oh ez - Orain zer? 🙁</string>
+    <string name="error_dialog_tip_parsing_failed">Ezin izan da zure zerbitzariaren erantzuna espero bezala analizatu. Ziurtatu Deck aplikazioa gaituta duzula zure Nextcloud zerbitzarian.</string>
     <string name="error_dialog_tip_token_mismatch_retry">Saia zaitez aplikazioa itxi eta berrabiarazten. Agian Nextcloud aplikazioarekin gaizki konektatzea gertatu da.</string>
+    <string name="error_dialog_tip_clear_storage_might_help">Arazoak jarraitzen badu, saiatu bi aplikazioen biltegia garbitzen (Nextcloud eta Nextcloud Deck) eta inportatu berriro zure kontua.</string>
     <string name="error_dialog_tip_database_upgrade_failed">Datu-basearen bertsio-berritzeak huts egin du. Eman arazoaren berri eta biltegia garbitu aplikazioa normaltasunez erabiltzeko.</string>
     <string name="error_dialog_tip_clear_storage">Biltegia garbi dezakezu aplikazioaren informazioa ireki eta hautatuz: Biltegia → Garbitu biltegia.</string>
     <string name="error_dialog_tip_offline_no_internet">Badirudi internet konexiorik gabe saiatu zarela sinkronizatzen.</string>
@@ -227,11 +237,12 @@
     <string name="error_dialog_check_maintenance">Egiazta ezazu zure Nextcloud instantzia ez dagoela mantentze moduan une honetan.</string>
     <string name="error_dialog_insufficient_storage">Zure Nextcloud instantziak ez du biltegiratze leku libre gehiagorik. Ezabatu fitxategi batzuk, aldaketa lokalak hodeiarekin sinkroniza daitezen.</string>
     <string name="error_dialog_we_need_info">Zuri laguntzeko hurrengo informazio teknikoa behar dugu:</string>
+    <string name="error_dialog_redirect">Zure zerbitzariak HTTP 302 egoera-kodearekin erantzun du; horrek esan nahi du Deck aplikazioa ez dagoela zure zerbitzarian instalatuta edo zerbait gaizki konfiguratuta dagoela. .htaccess fitxategiko gainidazketa pertsonalizatuek edo OID Client bezalako Nextcloud aplikazioek eragin dezakete.</string>
     <string name="error_dialog_version_not_parsable">Ezin izan dugu zerbitzariaren Deck aplikazioaren bertsioa zehaztu. Ziurtatu instalatuta eta gaituta dagoela.</string>
     <string name="error_dialog_account_might_not_be_authorized">Baliteke Nextcloud aplikazioaren kontua baimenduta ez egotea.</string>
     <string name="error_dialog_user_not_found_in_database">Egungo erabiltzailea ez dator bat gure datu-basean daukagun erabiltzailearekin. Zure Nextcloud instantzian LDAP erabiltzen ari bazara, baliteke zure Nextcloud aplikazioak erabiltzaile-ID zahar bat biltegiratu izana.</string>
-    <string name="error_dialog_capabilities_not_parsable">Ezin izan ditugu zure zerbitzariko gaitasunak eskuratu. Ziurtatu zure zerbitzaria badabilela eta beste bezero aplikazioak Nexcloud atzitzeko gai direla.</string>
-    <string name="error_dialog_attachment_upload_failed">Eranskin bat ezin izan da igo. Parteka ezazu beste bide batetik eta emaiguzu akats honen berri, mesedez.</string>
+    <string name="error_dialog_capabilities_not_parsable">Ezin izan ditugu zure zerbitzariko gaitasunak eskuratu. Ziurtatu zure zerbitzaria badabilela eta beste bezero aplikazioak Nextcloud atzitzeko gai direla.</string>
+    <string name="error_dialog_attachment_upload_failed">Eranskin bat ezin izan da igo. Parteka ezazu beste bide batetik eta emaguzu akats honen berri, mesedez.</string>
     <string name="error_dialog_certificate">Badirudi zerbait gaizki dagoela zerbitzariaren ziurtagirian. Informazio gehiagorako, egiaztatu Nextcloud aplikazioko kontu guztiak.</string>
     <string name="error_dialog_tip_disable_battery_optimizations">Desgaitu bateria optimizazio guztiak Nextcloudentzat eta Deck aplikazioarentzat.</string>
     <string name="error_dialog_unknown_error">Badirudi ezin dela zure Nextcloud instantzia atzitu. Mesedez, egiaztatu zure internet konexioa eta zure instantziara nabigatzailearen bidez konektatu ahal zarela.</string>
@@ -292,13 +303,13 @@
     <string name="no_matching_app_installed">Ez dago bat datorren aplikaziorik instalatu</string>
     <string name="clone_cards">Klonatu txartelak</string>
     <string name="simple_clone">Klonatu</string>
-    <string name="user_avatar">Erabltzaile-avatarra</string>
+    <string name="user_avatar">Erabiltzaile-avatarra</string>
     <string name="simple_unassign">Kendu esleipena</string>
     <string name="take_photo">Atera argazki bat</string>
     <string name="take_photo_switch_camera">Aldatu kamera</string>
     <string name="take_photo_toggle_torch">Txandakatu linterna</string>
     <string name="show_all_contacts">Erakutsi kontaktu guztiak</string>
-    <string name="show_all_files">Erakustsi fitxategi guztiak</string>
+    <string name="show_all_files">Erakutsi fitxategi guztiak</string>
     <string name="recent">Azkenak</string>
     <string name="upload_a_new_attachment">Igo eranskin berria</string>
     <string name="camera">Kamera</string>
@@ -334,9 +345,40 @@
     <string name="enter_search_term_description">Sartu bilaketa-terminoa taula honetan txartelak aurkitzeko</string>
     <string name="no_search_results_title">Ez dago bilaketaren emaitzarik</string>
     <string name="no_search_results_description">Ez dugu emaitzarik aurkitu emandako bilaketa-terminoarentzat</string>
+    <string name="label_no_startdate">Hasiera-datarik gabe</string>
+    <string name="label_dependent_cards">Mendeko txartelak</string>
     <string name="label_color">Kolorea</string>
+    <string name="label_clear_color">Kendu kolorea</string>
     <string name="choose_color">Aukeratu kolorea</string>
 
+    <string name="settings_recovery_title">Larrialdiko berreskurapena</string>
+    <string name="recovery_deck_server_title">Berreskuratu Deck zerbitzaria</string>
+    <string name="recovery_deck_android_title">Berreskuratu Deck Android</string>
+    <string name="settings_restore_server_summary">⚠️ ARRISKUA: zerbitzariko datuak lokalean dauden datuekin gainidazten ditu. Lokalean dauden datuak eskuragarri dagoen informazioaren zati bat besterik ez dira, eta eranskinak, jarduerak eta gehiago falta zaizkie. Berriro autentifikatu eta aplikazioa berrabiarazi behar da.</string>
+    <string name="restore_warning_title">⚠️ ARRISKUA: gainidatzi zerbitzariko datuak</string>
     <string name="simple_restore">Leheneratu</string>
     <string name="simple_apply">Aplikatu</string>
-    </resources>
+    <string name="backup_restore_warning">Onartzen dut nire datuen babeskopiak aldizka egitea nire ardura bakarra dela. Beheko tresnek larrialdiko berreskurapen-gaitasun mugatuak eskaintzen dituzte, eta ezin dira babeskopia-irtenbide egokitzat hartu. Ulertzen dut laguntza-zerbitzuak hala gomendatzen duenean bakarrik erabili behar direla.</string>
+
+    <string name="settings_create_local_backup">Sortu argazkia</string>
+    <string name="settings_create_local_backup_summary">Datu-base lokalaren argazki bat sortzen du. Hau ez da babeskopia bat, eta zure zerbitzarian bakarrik dagoen informazioa falta zaio.</string>
+
+    <string name="settings_restore_local_backup">Aplikatu argazkia</string>
+    <string name="settings_restore_local_backup_summary">Deck Android-en datu-basea azken argazkiarekin ordezten du eta aplikazioa berrabiarazten du.</string>
+    <string name="restore_local_backup_warning_title">⚠️ Kontuz!</string>
+    <string name="restore_local_backup_warning_message">Oraindik sinkronizatu gabeko aldaketak betiko galduko dira. Ziurtatu zure aldaketa lokalak idatzita dituzula.</string>
+
+    <string name="restore_local_backup_success">Datu-basea leheneratu da. Aplikazioa orain berrabiaraziko da.</string>
+    <string name="restore_local_backup_failed">Datu-basea leheneratzeak huts egin du.</string>
+
+    <string name="create_local_backup_success">Argazkia behar bezala sortu da.</string>
+    <string name="create_local_backup_failed">Ezin izan da argazkia sortu.</string>
+
+    <string name="settings_export_database">Esportatu argazkia</string>
+    <string name="settings_export_database_summary">Deck Android-en SQLite datu-base fitxategia duen azken argazkia zuk aukeratutako kokaleku batera kopiatzen du. Ez du informazio guztia. Hau ez da babeskopia-irtenbide egokia.</string>
+    <string name="export_database_failed">Esportazioak huts egin du.</string>
+    <string name="export_database_success">Argazkia behar bezala esportatu da.</string>
+
+    <string name="restore_warning_message">Honek zerbitzariko kontu honen datu guztiak zure kopia lokal partzialarekin gainidatziko ditu, eta Deck Android aplikazioa berrabiaraziko du.\n\nBaldintzak:\n- Erabiltzaile-kontua zerbitzarian existitzen da\n- Mahaiak partekatzen zaizkien erabiltzaile guztiek zerbitzarian existitu behar dute\n- Behar bezala autentifikatuta Nextcloud Fitxategiak aplikazioan\n\nEranskinak, jarduerak eta gehiago:\nBaliteke eranskin guztiak lokalean erabilgarri ez egotea, eta, beraz, ezin dira zerbitzari berrira igo. Jarduerak, oro har, Deck zerbitzariak bakarrik sortzen ditu. Informazio hau eta beste batzuk falta daitezke leheneratzea egin ondoren.\n\nZerbitzarian existitu behar duten erabiltzaileak:\n%1$s</string>
+    <string name="restore_backup_failed">Datu-basearen babeskopiak huts egin du. Leheneratzea bertan behera utzi da.</string>
+</resources>
