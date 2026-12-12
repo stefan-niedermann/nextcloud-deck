@@ -10,6 +10,7 @@
     <string name="simple_copy">Copy</string>
     <string name="simple_synchronization">Synchronization</string>
     <string name="simple_appearance">Appearance</string>
+    <string name="simple_behavior">Behavior</string>
     <string name="simple_error">Error</string>
     <string name="simple_exception">Exception</string>
     <string name="simple_close">Close</string>
@@ -131,6 +132,11 @@
     <string name="settings_compress_image_attachments">Compress images on upload</string>
     <string name="search_in">Search in %1$s</string>
     <string name="settings_compress_image_attachments_summary">Faster upload, less quality</string>
+    <string name="settings_show_external_images">Always load external resources</string>
+    <string name="settings_show_external_images_summary">Automatically load external images in Markdown content</string>
+    <string name="alert_external_images">External images are hidden for your privacy</string>
+    <string name="alert_external_images_action_show">Show this time</string>
+    <string name="alert_external_images_action_always">Show always</string>
     <string name="pref_value_wifi_and_mobile">Sync on Wi-Fi and mobile data</string>
     <string name="pref_value_wifi_only">Sync only on Wi-Fi</string>
     <string-array name="darkmode_entries">
@@ -204,6 +210,7 @@
 
     <string name="error">An error appeared</string>
     <string name="synchronization_failed">Synchronization failed</string>
+    <string name="open_board_failed">Could not open the board</string>
     <string name="operation_not_yet_supported">Not yet supported</string>
     <string name="error_revoking_ac">Error while revoking the access for %1$s</string>
     <string name="error_create_label">Error while creating label %1$s</string>

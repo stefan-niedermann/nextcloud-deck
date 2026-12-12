@@ -30,7 +30,7 @@
     <string name="simple_disabled">uitgeschakeld</string>
     <string name="simple_archive">Archiveren</string>
     <string name="simple_unassigned">Niet-toegewezen</string>
-    <string name="hint_error_appeared">Er is een fout verschenen</string>
+    <string name="hint_error_appeared">Er is een fout opgetreden</string>
 
     <string name="edit_board">Bord bewerken</string>
     <string name="archive_board">Bord archiveren</string>
@@ -57,7 +57,7 @@
     <string name="about_icons_disclaimer_title">Pictogrammen</string>
     <string name="about_icons_disclaimer_app_icon">Zie %1$s voor het originele pictogram.</string>
     <string name="about_icons_disclaimer_mdi_icons">Alle andere pictogrammen in deze app zijn %1$s gemaakt door Google Inc. en vallen onder de Apache 2.0-licentie.</string>
-    <string name="about_icons_disclaimer_mdi">Material Design pictogrammen</string>
+    <string name="about_icons_disclaimer_mdi">Material Design-pictogrammen</string>
     <string name="about_credits_tab_title">Credits</string>
     <string name="about_contribution_tab_title">Bijdrage</string>
     <string name="about_license_tab_title">Licentie</string>
@@ -103,7 +103,7 @@
     <string name="attachments">Bijlagen</string>
     <string name="append_to_description">Toevoegen aan beschrijving</string>
     <string name="no_cards">Nog geen kaarten</string>
-    <string name="account_already_added">De account %1$s werd reeds toegevoegd</string>
+    <string name="account_already_added">Het account %1$s is al toegevoegd</string>
     <string name="not_synced_yet">Nog niet gesynchroniseerd</string>
     <string name="no_lists_yet">Nog geen lijsten</string>
     <string name="do_you_want_to_save_your_changes">Wil je de wijzigingen opslaan?</string>
@@ -208,7 +208,7 @@
     <string name="action_board_dearchive">Archiveren van bord ongedaan maken</string>
     <string name="archived_boards">Gearchiveerde borden</string>
 
-    <string name="error">Er is een fout verschenen</string>
+    <string name="error">Er is een fout opgetreden</string>
     <string name="synchronization_failed">Synchronisatie mislukt</string>
     <string name="open_board_failed">Kan het bord niet openen</string>
     <string name="operation_not_yet_supported">Nog niet ondersteund</string>
@@ -227,7 +227,7 @@
     <string name="error_dialog_tip_offline_connection_refused">De verbinding is geweigerd. Controleer of je server bereikbaar is via de webbrowser.</string>
     <string name="error_dialog_tip_offline_connection_timeout">Time-out van de verbinding. Controleer of je met internet bent verbonden. Dit kan ook gebeuren als je server druk bezet is.</string>
     <string name="error_dialog_tip_connection_rejected">De verbinding is geweigerd. Controleer of de server wordt beschermd door een anti-floodingmechanisme. Dit is waarschijnlijk een probleem dat wordt veroorzaakt door Cloudflare-beveiligde servers.</string>
-    <string name="error_dialog_tip_sync_only_on_wifi">Als je de instelling \"Alleen synchroniseren via Wi-Fi\" hebt ingeschakeld, kun je alleen synchroniseren als je met Wi-Fi bent verbonden.</string>
+    <string name="error_dialog_tip_sync_only_on_wifi">Als je de instelling \"Alleen synchroniseren via wifi\" hebt ingeschakeld, kun je alleen synchroniseren als je met wifi bent verbonden.</string>
     <string name="error_dialog_tip_files_force_stop">Er lijkt iets mis te zijn met je Nextcloud-app. Probeer beide apps gedwongen te stoppen: de Nextcloud-app en de app Nextcloud Deck.</string>
     <string name="error_dialog_tip_files_delete_storage">Als gedwongen stoppen niet helpt, kun je proberen de opslag van beide apps te wissen.</string>
     <string name="error_dialog_timeout_instance">De server reageerde niet tijdig. Controleer of de Nextcloud-instantie goed werkt.</string>
@@ -246,7 +246,7 @@
     <string name="error_dialog_certificate">Er lijkt iets mis te zijn met het certificaat van de server. Controleer alle accounts in de Nextcloud-app voor meer informatie.</string>
     <string name="error_dialog_tip_disable_battery_optimizations">Schakel alle batterijoptimalisaties uit voor Nextcloud en de app Deck.</string>
     <string name="error_dialog_unknown_error">Je Nextcloud-instantie lijkt niet bereikbaar. Controleer je internetverbinding en of je via de browser verbinding kunt maken met je instantie.</string>
-    <string name="error_dialog_min_version">De Android Deck app vereist minstens Nextcloud Android app versie 3.18.</string>
+    <string name="error_dialog_min_version">De Deck-app voor Android vereist minimaal versie 3.18 van de Nextcloud-app voor Android.</string>
     <string name="error_action_open_deck_info">App-info openen</string>
     <string name="error_action_open_nextcloud_app">Nextcloud-app openen</string>
     <string name="error_action_open_network">Netwerkinstellingen</string>
@@ -341,7 +341,7 @@
     <string name="card_outdated">De inhoud van deze kaart kan verouderd zijn.</string>
     <string name="show_error">Fout bekijken</string>
     <string name="push_notification_link_empty">Door een bekend probleem in de Deck-webapp kan deze kaart helaas niet worden weergegeven. Meer informatie: %1$s</string>
-    <string name="enter_search_term_title">Voer een zoekwoord in</string>
+    <string name="enter_search_term_title">Zoekterm invoeren</string>
     <string name="enter_search_term_description">Voer een zoekterm in om kaarten in dit bord te vinden</string>
     <string name="no_search_results_title">Geen zoekresultaten</string>
     <string name="no_search_results_description">We hebben geen resultaten gevonden voor de opgegeven zoekterm</string>
