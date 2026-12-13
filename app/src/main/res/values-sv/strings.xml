@@ -132,6 +132,11 @@
     <string name="settings_compress_image_attachments">Komprimera bilder vid uppladdning</string>
     <string name="search_in">Sök i %1$s</string>
     <string name="settings_compress_image_attachments_summary">Snabbare uppladdning, lägre kvalitet</string>
+    <string name="settings_show_external_images">Ladda alltid externa resurser</string>
+    <string name="settings_show_external_images_summary">Ladda automatiskt externa bilder i Markdown-innehåll</string>
+    <string name="alert_external_images">Externa bilder döljs för att skydda din integritet</string>
+    <string name="alert_external_images_action_show">Visa den här gången</string>
+    <string name="alert_external_images_action_always">Visa alltid</string>
     <string name="pref_value_wifi_and_mobile">Synkronisera med Wi-Fi och mobildata</string>
     <string name="pref_value_wifi_only">Synkronisera endast med Wi-Fi</string>
     <string-array name="darkmode_entries">
@@ -205,6 +210,7 @@
 
     <string name="error">Ett fel inträffade</string>
     <string name="synchronization_failed">Synkroniseringen misslyckades</string>
+    <string name="open_board_failed">Det gick inte att öppna tavlan</string>
     <string name="operation_not_yet_supported">Stöds inte än</string>
     <string name="error_revoking_ac">Fel vid återkallande av åtkomst för %1$s</string>
     <string name="error_create_label">Fel vid skapandet av etiketten %1$s</string>

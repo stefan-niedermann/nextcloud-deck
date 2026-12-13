@@ -10,6 +10,7 @@
     <string name="simple_copy">Cóipeáil</string>
     <string name="simple_synchronization">Sioncrónú</string>
     <string name="simple_appearance">Dealramh</string>
+    <string name="simple_behavior">Iompar</string>
     <string name="simple_error">Earráid</string>
     <string name="simple_exception">Eisceacht</string>
     <string name="simple_close">Dún</string>
@@ -137,6 +138,11 @@
     <string name="settings_compress_image_attachments">Comhbhrúigh íomhánna ar uaslódáil</string>
     <string name="search_in">Cuardaigh i %1$s</string>
     <string name="settings_compress_image_attachments_summary">Uaslódáil níos tapúla, níos lú cáilíochta</string>
+    <string name="settings_show_external_images">Luchtaigh acmhainní seachtracha i gcónaí</string>
+    <string name="settings_show_external_images_summary">Lódáil íomhánna seachtracha go huathoibríoch in ábhar Markdown</string>
+    <string name="alert_external_images">Tá íomhánna seachtracha i bhfolach ar mhaithe le do phríobháideachas</string>
+    <string name="alert_external_images_action_show">Taispeáin an t-am seo</string>
+    <string name="alert_external_images_action_always">Taispeáin i gcónaí</string>
     <string name="pref_value_wifi_and_mobile">Sioncronaigh ar Wi-Fi agus sonraí soghluaiste</string>
     <string name="pref_value_wifi_only">Sioncronaigh ar Wi-Fi amháin</string>
     <string-array name="darkmode_entries">
@@ -210,6 +216,7 @@
 
     <string name="error">Tharla earráid</string>
     <string name="synchronization_failed">Theip ar an sioncronú</string>
+    <string name="open_board_failed">Níorbh fhéidir an clár a oscailt</string>
     <string name="operation_not_yet_supported">Gan tacaíocht fós</string>
     <string name="error_revoking_ac">Earráid agus rochtain %1$s á cúlghairm</string>
     <string name="error_create_label">Earráid agus lipéad %1$s á chruthú</string>
