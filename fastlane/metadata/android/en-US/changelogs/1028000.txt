@@ -1,0 +1,7 @@
+- ✨ Offer 'mark as done' action also for closed cards (#1825)
+- 🐞 Fix lifecycle issues that lose user input, leak activities or crash
+- 🐞 Improve synchronization stability and fix race conditions
+- 🐞 Prevent creating boards with empty titles (#1433)
+- 📦 Enable code minification
+- ⚙️ Update dependencies and migrate to Gradle version catalog
+- 🌐 Update translations

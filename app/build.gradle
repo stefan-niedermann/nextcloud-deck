@@ -10,8 +10,8 @@ android {
         applicationId "it.niedermann.nextcloud.deck"
         minSdk 26
         targetSdk 37
-        versionCode 1027000
-        versionName "1.27.0"
+        versionCode 1028000
+        versionName "1.28.0"
         vectorDrawables.useSupportLibrary true
         testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
         javaCompileOptions {
