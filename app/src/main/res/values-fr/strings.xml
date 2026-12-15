@@ -134,6 +134,11 @@
     <string name="settings_compress_image_attachments">Compresser les images lors du téléversement</string>
     <string name="search_in">Rechercher dans %1$s</string>
     <string name="settings_compress_image_attachments_summary">Téléversement plus rapide, qualité moindre</string>
+    <string name="settings_show_external_images">Toujours charger les ressources externes</string>
+    <string name="settings_show_external_images_summary">Charger automatiquement les images externes dans les contenus Markdown</string>
+    <string name="alert_external_images">Les images externes sont cachées pour votre confidentialité</string>
+    <string name="alert_external_images_action_show">Afficher cette fois</string>
+    <string name="alert_external_images_action_always">Toujours afficher</string>
     <string name="pref_value_wifi_and_mobile">Synchroniser en Wi-Fi et avec les données mobiles</string>
     <string name="pref_value_wifi_only">Synchroniser uniquement en Wi-Fi</string>
     <string-array name="darkmode_entries">
@@ -207,6 +212,7 @@
 
     <string name="error">Une erreur est survenue</string>
     <string name="synchronization_failed">Échec de synchronisation</string>
+    <string name="open_board_failed">Impossible d\'ouvrir le tableau</string>
     <string name="operation_not_yet_supported">Non pris en charge actuellement</string>
     <string name="error_revoking_ac">Erreur lors de la suppression de l\'accès pour %1$s</string>
     <string name="error_create_label">Erreur lors de la création de l\'étiquette %1$s</string>

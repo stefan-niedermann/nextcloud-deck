@@ -16,7 +16,7 @@
     <string name="simple_close">Stäng</string>
     <string name="simple_filter">Filter</string>
     <string name="simple_reset">Återställ</string>
-    <string name="simple_discard">Ignorera</string>
+    <string name="simple_discard">Förkasta</string>
     <string name="simple_update">Uppdatera</string>
     <string name="simple_export">Exportera</string>
     <string name="simple_delete">Ta bort</string>
@@ -48,16 +48,16 @@
     <string name="about_source_title">Källkod</string>
     <string name="about_source">Detta projekt finns på GitHub: %1$s</string>
     <string name="about_issues_title">Problem</string>
-    <string name="about_issues">Du kan rapportera fel, förbättringsförslag och funktionsönskningar på problemhanteraren på GitHub: %1$s</string>
+    <string name="about_issues">Du kan rapportera fel, förbättringsförslag och önskemål om nya funktioner i GitHubs ärendehanterare: %1$s</string>
     <string name="about_translate_title">Översätt</string>
-    <string name="about_translate">Gå med i Nextcloud-gruppen på Transifex och hjälp oss översätta denna app: %1$s</string>
+    <string name="about_translate">Gå med i Nextcloud-gemenskapen på Transifex och hjälp oss att översätta den här appen: %1$s</string>
     <string name="about_app_license_title">Appens licens</string>
     <string name="about_app_license">Denna app är licensierad under GNU GENERAL PUBLIC LICENSE v3+.</string>
     <string name="about_app_license_button">Visa licens</string>
     <string name="about_icons_disclaimer_title">Ikoner</string>
     <string name="about_icons_disclaimer_app_icon">För originalikonen, se %1$s.</string>
     <string name="about_icons_disclaimer_mdi_icons">Alla övriga ikoner som används i appen är %1$s och är skapade av Google Inc. och licensierade under Apache 2.0-licensen.</string>
-    <string name="about_icons_disclaimer_mdi">Ikoner ur Material Design</string>
+    <string name="about_icons_disclaimer_mdi">Material Design-ikoner</string>
     <string name="about_credits_tab_title">Tack</string>
     <string name="about_contribution_tab_title">Bidrag</string>
     <string name="about_license_tab_title">Licens</string>
@@ -78,18 +78,18 @@
     <string name="choose_account">Välj konto</string>
     <string name="add_card">Lägg till kort</string>
     <string name="activity">Aktivitet</string>
-    <string name="add_list">Lägg till lista...</string>
+    <string name="add_list">Lägg till lista</string>
     <string name="rename_list">Byt namn på lista</string>
     <string name="delete_list">Ta bort lista</string>
     <string name="label_menu">meny</string>
-    <string name="action_card_assign">Tilldela kort till mig</string>
-    <string name="action_card_unassign">Ta bort kort från mig</string>
+    <string name="action_card_assign">Tilldela kortet till mig</string>
+    <string name="action_card_unassign">Ta bort min tilldelning av kortet</string>
     <string name="action_card_archive">Arkivera kort</string>
     <string name="action_card_delete">Ta bort kort</string>
     <string name="add_board">Lägg till tavla</string>
 
     <string name="label_clear_due_date">Rensa slutdatum</string>
-    <string name="label_clear_start_date">Rensa startdatum</string>
+    <string name="label_clear_start_date">Ta bort startdatum</string>
     <string name="label_clear_done">Inte klar</string>
     <string name="label_due_at">Förfaller: %1$s</string>
     <string name="label_start_at">Startar: %1$s</string>
@@ -101,39 +101,39 @@
     <string name="about_server_app_version_text">Serverns appversion:</string>
     <string name="no_files_attached_to_this_card">Det finns inga filer kopplade till det här kortet.</string>
     <string name="attachments">Bilagor</string>
-    <string name="append_to_description">Lägg till beskrivning</string>
-    <string name="no_cards">Inga kort än</string>
-    <string name="account_already_added">Konto %1$s har redan lagts till</string>
+    <string name="append_to_description">Lägg till i beskrivningen</string>
+    <string name="no_cards">Inga kort ännu</string>
+    <string name="account_already_added">Kontot %1$s har redan lagts till</string>
     <string name="not_synced_yet">Inte synkroniserad än</string>
     <string name="no_lists_yet">Inga listor än</string>
     <string name="do_you_want_to_save_your_changes">Vill du spara dina ändringar?</string>
-    <string name="do_you_want_to_archive_all_cards_of_the_list">Vill du arkivera alla kort av %1$s?</string>
-    <string name="do_you_want_to_archive_all_cards_of_the_filtered_list">Vill du arkivera alla filtrerade kort av %1$s?</string>
+    <string name="do_you_want_to_archive_all_cards_of_the_list">Vill du arkivera alla kort i %1$s?</string>
+    <string name="do_you_want_to_archive_all_cards_of_the_filtered_list">Vill du arkivera alla filtrerade kort i %1$s?</string>
     <plurals name="do_you_want_to_delete_the_current_list">
-        <item quantity="one">Detta kommer att permanent radera %1$d kortet i denna lista.</item>
-        <item quantity="other">Detta kommer att permanent radera alla %1$d kort i denna lista.</item>
+        <item quantity="one">Det här tar permanent bort %1$d kort från listan.</item>
+        <item quantity="other">Det här tar permanent bort %1$d kort från listan.</item>
     </plurals>
     <plurals name="do_you_want_to_delete_the_label">
-        <item quantity="one">Detta kommer att ta bort etiketten från %1$d kortet.</item>
-        <item quantity="other">Detta kommer att ta bort etiketten från %1$d korten.</item>
+        <item quantity="one">Det här tar bort etiketten från %1$d kort.</item>
+        <item quantity="other">Det här tar bort etiketten från %1$d kort.</item>
     </plurals>
-    <string name="add_a_new_list_using_the_button">Lägg till en ny lista med + knappen</string>
-    <string name="add_a_new_card_using_the_button">Lägg till ett nytt kort med + knappen</string>
-    <string name="deck_outdated_please_update">Din Deck-webappversion är för gammal (%1$s). Uppdatera för att använda denna Android-app som klient.</string>
-    <string name="delete_board_message">Detta kommer att permanent radera denna tavla inklusive alla listor och kort.</string>
+    <string name="add_a_new_list_using_the_button">Lägg till en ny lista med plusknappen</string>
+    <string name="add_a_new_card_using_the_button">Lägg till ett nytt kort med plusknappen</string>
+    <string name="deck_outdated_please_update">Versionen av Deck-webbappen är för gammal (%1$s). Uppdatera den för att använda Android-appen som klient.</string>
+    <string name="delete_board_message">Det här tar bort tavlan permanent, inklusive alla listor och kort.</string>
     <string name="settings_theme_title">Tema</string>
     <string name="settings_compact_title">Kompakt läge</string>
     <string name="settings_cover_images_title">Omslagsbilder</string>
-    <string name="settings_debugging">Avbuggningsloggar</string>
-    <string name="settings_etags">Använd ETags</string>
-    <string name="settings_etags_summary">Snabba upp synkroniseringen</string>
+    <string name="settings_debugging">Felsökningsloggar</string>
+    <string name="settings_etags">Använd ETag-värden</string>
+    <string name="settings_etags_summary">Snabbar upp synkroniseringen</string>
     <string name="settings_background_sync">Bakgrundssynkronisering</string>
     <string name="settings_push_notifications">Push-aviseringar</string>
     <string name="settings_compress_image_attachments">Komprimera bilder vid uppladdning</string>
     <string name="search_in">Sök i %1$s</string>
     <string name="settings_compress_image_attachments_summary">Snabbare uppladdning, lägre kvalitet</string>
     <string name="settings_show_external_images">Ladda alltid externa resurser</string>
-    <string name="settings_show_external_images_summary">Ladda automatiskt externa bilder i Markdown-innehåll</string>
+    <string name="settings_show_external_images_summary">Läs in externa bilder automatiskt i Markdown-innehåll</string>
     <string name="alert_external_images">Externa bilder döljs för att skydda din integritet</string>
     <string name="alert_external_images_action_show">Visa den här gången</string>
     <string name="alert_external_images_action_always">Visa alltid</string>
@@ -144,7 +144,7 @@
         <item>Ljust</item>
         <item>Mörkt</item>
     </string-array>
-    <string name="unassigned_user">Tog bort tilldelning %1$s</string>
+    <string name="unassigned_user">Tog bort tilldelningen av %1$s</string>
     <string name="no_activities">Det finns inga aktiviteter på det här kortet. Du måste vara ansluten till internet för att läsa in och visa aktiviteter.</string>
     <string name="share_board">Dela tavla</string>
     <string name="you_are_currently_offline">Du är för närvarande frånkopplad</string>
@@ -152,7 +152,7 @@
     <string name="owner">Ägare</string>
     <string name="attachment_delete_message">Detta kommer att radera den här bilagan permanent.</string>
     <string name="no_content">Inget innehåll än</string>
-    <string name="last_background_sync">Senaste bakgrundssynk:</string>
+    <string name="last_background_sync">Senaste bakgrundssynkroniseringen:</string>
     <string name="simple_off">Av</string>
     <string name="minutes_15">15 minuter</string>
     <string name="hour_1">1 timme</string>
@@ -163,8 +163,8 @@
     <string name="provide_at_least_a_title_or_description">Ange åtminstone en titel eller beskrivning</string>
     <string name="welcome_text">Välkommen till %1$s</string>
     <string name="welcome_text_further_accounts">Lägg till ett annat konto</string>
-    <string name="share_add_to_card">Lägg till i kort</string>
-    <string name="share_success">Lade till %1$s till %2$s</string>
+    <string name="share_add_to_card">Lägg till på kortet</string>
+    <string name="share_success">La till %1$s i %2$s</string>
     <string name="add_comment">Lägg till kommentar</string>
     <string name="card_edit_comments">Kommentarer</string>
     <string name="no_comments_yet">Inga kommentarer än</string>
@@ -172,19 +172,19 @@
     <string name="add_a_new_board_using_the_button">Lägg till en ny tavla med + knappen</string>
     <string name="choose_board">Välj tavla</string>
     <string name="task_count">%1$s/%2$s</string>
-    <string name="open_in_browser">Öppna i webbläsare</string>
-    <string name="updating_card">Uppdaterar kortet...</string>
+    <string name="open_in_browser">Öppna i webbläsaren</string>
+    <string name="updating_card">Uppdaterar kortet…</string>
 
     <string name="move_list_right">Flytta listan åt höger</string>
     <string name="move_list_left">Flytta listan åt vänster</string>
 
     <string name="filter_no_filter">Alla</string>
-    <string name="filter_overdue">Förfallen</string>
+    <string name="filter_overdue">Förfallna</string>
     <string name="filter_today">Idag</string>
     <string name="filter_tomorrow">I morgon</string>
     <string name="filter_week">Nästa 7 dagar</string>
     <string name="filter_month">Nästa 30 dagar</string>
-    <string name="filter_no_due">Inget slutdatum</string>
+    <string name="filter_no_due">Inget förfallodatum</string>
     <string name="filter_later">Senare</string>
 
     <string name="filter_done_no_filter">Alla</string>
@@ -197,12 +197,12 @@
     <string name="manage_tags">Hantera taggar</string>
     <string name="add_tag">Lägg till tagg</string>
     <string name="tag_already_exists">%1$s finns redan</string>
-    <string name="tag_successfully_added">%1$s tillagd</string>
+    <string name="tag_successfully_added">%1$s har lagts till</string>
     <string name="edit_tag">Redigera %1$s</string>
     <string name="mark_as_done">Markera som klar</string>
     <string name="filter_tags_title">Taggar</string>
     <string name="filter_user_title">Användare</string>
-    <string name="filter_duedate_title">Slutdatum</string>
+    <string name="filter_duedate_title">Förfallodatum</string>
     <string name="filter_done_title">Klar</string>
 
     <string name="action_board_dearchive">Ångra tavelarkivering</string>
@@ -213,52 +213,52 @@
     <string name="open_board_failed">Det gick inte att öppna tavlan</string>
     <string name="operation_not_yet_supported">Stöds inte än</string>
     <string name="error_revoking_ac">Fel vid återkallande av åtkomst för %1$s</string>
-    <string name="error_create_label">Fel vid skapandet av etiketten %1$s</string>
-    <string name="maintenance_mode">Server är i underhållsläge</string>
+    <string name="error_create_label">Det gick inte att skapa etiketten %1$s</string>
+    <string name="maintenance_mode">Servern är i underhållsläge</string>
     <string name="error_edit_activity_killed_by_android">Android avslutade redigeringsläget eftersom det behövde mer systemresurser för andra appar.</string>
 
-    <string name="error_dialog_title">Å nej - Vad händer nu?🙁</string>
+    <string name="error_dialog_title">Åh nej, vad händer nu? 🙁</string>
     <string name="error_dialog_tip_parsing_failed">Det gick inte att tolka svaret från servern som förväntat. Kontrollera att Deck-appen är aktiverad på Nextcloud-servern.</string>
     <string name="error_dialog_tip_token_mismatch_retry">Försök att tvångsavsluta appen och starta om den. En felaktig anslutning till Nextcloud-appen kan ha förekommit.</string>
-    <string name="error_dialog_tip_clear_storage_might_help">Om problemet kvarstår, försök att rensa lagringen för båda apparna: Nextcloud och Nextcloud Deck, och importera sedan kontot på nytt.</string>
-    <string name="error_dialog_tip_database_upgrade_failed">Uppgraderingen av databasen misslyckades. Var god anmäl problemet, rensa sedan appens data för att kunna återgå till normal användning.</string>
-    <string name="error_dialog_tip_clear_storage">Du kan rensa diskutrymmet genom att öppna appens info, välj Lagring -> Rensa data</string>
+    <string name="error_dialog_tip_clear_storage_might_help">Om problemet kvarstår kan du försöka rensa lagringen för båda apparna: Nextcloud och Nextcloud Deck. Importera sedan kontot på nytt.</string>
+    <string name="error_dialog_tip_database_upgrade_failed">Databasuppgraderingen misslyckades. Rapportera problemet och rensa appdata för att kunna använda appen igen.</string>
+    <string name="error_dialog_tip_clear_storage">Öppna appinformationen och välj Lagring → Rensa lagring.</string>
     <string name="error_dialog_tip_offline_no_internet">Det ser ut som om du försökte starta en synkronisering utan en internetanslutning.</string>
-    <string name="error_dialog_tip_offline_connection_refused">Anslutningen nekades, kontrollera att din server är nåbar i en webbläsare.</string>
-    <string name="error_dialog_tip_offline_connection_timeout">Anslutningen tog för lång tid, kontrollera om du är ansluten till internet. Detta kan också hända när din server är upptagen.</string>
-    <string name="error_dialog_tip_connection_rejected">Anslutningen avvisades, kontrollera om din server är skyddad av anti-flooding. Detta är troligen ett problem som orsakas av Cloudflare-skyddade servrar.</string>
-    <string name="error_dialog_tip_sync_only_on_wifi">Om du har aktiverat \"Synkronisera enbart med Wi-Fi\" kan du bara synkronisera när du är ansluten till Wi-Fi.</string>
-    <string name="error_dialog_tip_files_force_stop">Något verkar fel med din Nextcloud-app. Försök att tvångsavsluta både Nextcloud och Nextcloud Deck-appen.</string>
-    <string name="error_dialog_tip_files_delete_storage">Om tvångsavslutning ej hjälper kan du försöka rensa datan på båda appar.</string>
+    <string name="error_dialog_tip_offline_connection_refused">Anslutningen nekades. Kontrollera om du kan nå servern i en webbläsare.</string>
+    <string name="error_dialog_tip_offline_connection_timeout">Anslutningen tog för lång tid. Kontrollera att du är ansluten till internet. Det kan också hända när servern är upptagen.</string>
+    <string name="error_dialog_tip_connection_rejected">Anslutningen avvisades. Kontrollera om servern skyddas mot överbelastningsattacker. Det här problemet orsakas ofta av servrar som skyddas av Cloudflare.</string>
+    <string name="error_dialog_tip_sync_only_on_wifi">Om du har aktiverat inställningen ”Synkronisera endast via Wi-Fi” kan du bara synkronisera när du är ansluten till ett Wi-Fi-nätverk.</string>
+    <string name="error_dialog_tip_files_force_stop">Något verkar vara fel med Nextcloud-appen. Försök att tvångsavsluta både Nextcloud-appen och Nextcloud Deck-appen.</string>
+    <string name="error_dialog_tip_files_delete_storage">Om det inte hjälper att tvångsavsluta apparna kan du försöka rensa lagringen för båda apparna.</string>
     <string name="error_dialog_timeout_instance">Din server svarade inte inom den angivna tiden. Kontrollera att den fungerar normalt.</string>
     <string name="error_dialog_timeout_toggle">Kontrollera din nätverksanslutning. Ibland kan det hjälpa att slå av och på mobildata eller Wi-Fi.</string>
-    <string name="error_dialog_check_server">Servern gav ett ogiltigt svar. Kontrollera att du har tillgång till Deck-appen genom din webbläsare.</string>
-    <string name="error_dialog_check_server_logs">Det finns problem med din Nextcloud-installation. Ta gärna en titt i serverns loggfiler. </string>
-    <string name="error_dialog_check_maintenance">Kontrollera att underhållsläget inte är aktivt på din Nextcloud-installation.</string>
-    <string name="error_dialog_insufficient_storage">Din Nextcloud-installation har slut på diskutrymme. Ta bort några filer för att kunna synkronisera ändringar till ditt moln.</string>
-    <string name="error_dialog_we_need_info">Vi behöver följande teknisk information för att kunna hjälpa dig:</string>
-    <string name="error_dialog_redirect">Servern svarade med HTTP-statuskoden 302. Det innebär att Deck-appen inte är installerad på servern eller att något är felkonfigurerat. Det kan orsakas av egna åsidosättningar i en .htaccess-fil eller av Nextcloud-appar som OID Client.</string>
+    <string name="error_dialog_check_server">Servern gav ett ogiltigt svar. Kontrollera om du kan öppna Deck i webbgränssnittet.</string>
+    <string name="error_dialog_check_server_logs">Det är något fel med Nextcloud-installationen. Titta i serverns loggfiler.</string>
+    <string name="error_dialog_check_maintenance">Kontrollera om Nextcloud-instansen är i underhållsläge.</string>
+    <string name="error_dialog_insufficient_storage">Det finns inget ledigt lagringsutrymme kvar på Nextcloud-instansen. Ta bort några filer så att dina lokala ändringar kan synkroniseras med servern.</string>
+    <string name="error_dialog_we_need_info">Vi behöver följande tekniska uppgifter för att kunna hjälpa dig:</string>
+    <string name="error_dialog_redirect">Servern svarade med HTTP-statuskoden 302. Det tyder på att Deck-appen inte är installerad på servern eller att något är felkonfigurerat. Det kan bero på anpassade regler i en .htaccess-fil eller på Nextcloud-appar som OID Client.</string>
     <string name="error_dialog_version_not_parsable">Vi kunde inte avgöra vilken version av Deck-appen som är installerad på servern. Kontrollera att den är installerad och aktiverad.</string>
-    <string name="error_dialog_account_might_not_be_authorized">Ditt Nextcloud-konto är eventuellt inte längre auktoriserat. </string>
-    <string name="error_dialog_user_not_found_in_database">Den nuvarande användaren matchar inte användaren vi har i vår databas. Om ni använder LDAP i er Nextcloud-instans kan din Nextcloud-app ha lagrat ett gammalt användar-ID.</string>
-    <string name="error_dialog_capabilities_not_parsable">Vi kunde inte hämta er servers förmågor. Säkerställ att er server fungerar som den ska och att klient-appar kan komma åt Nextcloud.</string>
-    <string name="error_dialog_attachment_upload_failed">En bifogad fil kunde inte laddas upp. Försök dela den på ett annat sätt och berätta för oss om det här felet.</string>
+    <string name="error_dialog_account_might_not_be_authorized">Kontot i Nextcloud-appen kanske inte längre är auktoriserat.</string>
+    <string name="error_dialog_user_not_found_in_database">Den inloggade användaren stämmer inte med användaren i databasen. Om Nextcloud-instansen använder LDAP kan Nextcloud-appen ha sparat ett gammalt användar-ID.</string>
+    <string name="error_dialog_capabilities_not_parsable">Vi kunde inte hämta information om serverns funktioner. Kontrollera att servern fungerar som den ska och att andra klientappar kan ansluta till Nextcloud.</string>
+    <string name="error_dialog_attachment_upload_failed">Det gick inte att ladda upp bilagan. Försök dela den på ett annat sätt och rapportera gärna felet till oss.</string>
     <string name="error_dialog_certificate">Något är fel med certifikatet på servern. Kontrollera alla konton i Nextcloud-appen för mer information.</string>
-    <string name="error_dialog_tip_disable_battery_optimizations">Stäng av alla batterioptimeringar för Nextcloud och Deck-appen</string>
+    <string name="error_dialog_tip_disable_battery_optimizations">Stäng av alla batterioptimeringar för Nextcloud och Deck-appen.</string>
     <string name="error_dialog_unknown_error">Det går inte att nå din Nextcloud-instans. Kontrollera din internetanslutning och om du kan nå din instans via en webbläsare.</string>
     <string name="error_dialog_min_version">Deck Android-appen kräver att Nextcloud Android-appen är minst version 3.18.</string>
-    <string name="error_action_open_deck_info">Öppna appinformation</string>
+    <string name="error_action_open_deck_info">Öppna appinformationen</string>
     <string name="error_action_open_nextcloud_app">Öppna Nextcloud-appen</string>
     <string name="error_action_open_network">Nätverksinställningar</string>
     <string name="error_action_server_logs">Serverloggar</string>
-    <string name="error_action_open_in_browser">Öppna i webbläsare</string>
+    <string name="error_action_open_in_browser">Öppna i webbläsaren</string>
     <string name="error_action_install">Installera</string>
     <string name="error_action_report_issue">Rapportera</string>
     <string name="error_action_update_files_app">Uppdatera</string>
     <string name="info_box_maintenance_mode">Servern är i underhållsläge</string>
-    <string name="info_box_version_not_supported">Serverversion %1$s stöds inte, uppdatera till %2$s</string>
-    <string name="share_link">Dela länk</string>
-    <string name="share_content">Dela innehåll</string>
+    <string name="info_box_version_not_supported">Serverversion %1$s stöds inte. Uppdatera till %2$s</string>
+    <string name="share_link">Dela länken</string>
+    <string name="share_content">Dela innehållet</string>
     <string name="share_content_duedate">Förfallodag: %1$s</string>
     <string name="share_content_labels">Taggar: %1$s</string>
     <string name="archive_cards">Arkivera kort</string>
@@ -271,21 +271,21 @@
     <string name="add_text_as_comment">Lägg till som kommentar</string>
     <string name="progress_count">%1$d av %2$d</string>
     <plurals name="progress_error_count">
-        <item quantity="one">%1$d fel vid uppladdning</item>
-        <item quantity="other">%1$d fel vid uppladdning</item>
+        <item quantity="one">%1$d uppladdningsfel</item>
+        <item quantity="other">%1$d uppladdningsfel</item>
     </plurals>
     <string name="simple_report">Rapportera</string>
     <string name="error_action_open_battery_settings">Batteriinställningar</string>
-    <string name="move_warning">Varken kommentarer eller bifogade filer följer med när man flyttar kortet till ett annat plank.</string>
-    <string name="clone_board">Kopiera tavla</string>
-    <string name="cloning_board">Klonar %1$s ...</string>
-    <string name="successfully_cloned_board">Lyckades klona %1$s</string>
-    <string name="attachment_does_not_yet_exist">Bifogade filen finns inte ännu i Deck</string>
-    <string name="card_does_not_yet_exist">Kortet finns inte ännu i Deck</string>
+    <string name="move_warning">Varken kommentarer eller bilagor följer med när kortet flyttas till en annan tavla.</string>
+    <string name="clone_board">Duplicera tavla</string>
+    <string name="cloning_board">Duplicerar %1$s…</string>
+    <string name="successfully_cloned_board">%1$s har duplicerats</string>
+    <string name="attachment_does_not_yet_exist">Bilagan finns ännu inte i Deck</string>
+    <string name="card_does_not_yet_exist">Kortet finns ännu inte i Deck</string>
 
     <string name="widget_stack_title">Lista</string>
-    <string name="widget_stack_header_icon">Ikon för widgetens sidhuvud</string>
-    <string name="widget_placeholder_icon">Ikon för widgetens platshållare</string>
+    <string name="widget_stack_header_icon">Ikon i widgetens sidhuvud</string>
+    <string name="widget_placeholder_icon">Platshållarikon för widget</string>
     <string name="project_type_deck_board">Deck-tavla</string>
     <string name="project_type_deck_card">Deck-kort</string>
     <string name="project_type_file">Fil</string>
@@ -294,20 +294,20 @@
         <item quantity="one">%1$d resurs</item>
         <item quantity="other">%1$d resurser</item>
     </plurals>
-    <string name="no_assigned_label">Ingen tilldelad tagg</string>
+    <string name="no_assigned_label">Ingen tagg tilldelad</string>
     <string name="single_card">Enskilt kort</string>
     <string name="project_type_room">Talk-rum</string>
     <string name="simple_move">Flytta</string>
     <string name="cannot_upload_files_without_permission">Kan inte ladda upp filer utan behörighet</string>
     <string name="insufficient_permission">Otillräcklig behörighet</string>
     <string name="no_matching_app_installed">Ingen matchande app installerad</string>
-    <string name="clone_cards">Klona kort</string>
-    <string name="simple_clone">Klona</string>
-    <string name="user_avatar">Användar-avatar</string>
-    <string name="simple_unassign">Ta bort tilldelning</string>
+    <string name="clone_cards">Duplicera kort</string>
+    <string name="simple_clone">Duplicera</string>
+    <string name="user_avatar">Användaravatar</string>
+    <string name="simple_unassign">Ta bort tilldelningen</string>
     <string name="take_photo">Ta en bild</string>
     <string name="take_photo_switch_camera">Växla kamera</string>
-    <string name="take_photo_toggle_torch">Starta lampa</string>
+    <string name="take_photo_toggle_torch">Tänd eller släck ficklampan</string>
     <string name="show_all_contacts">Visa alla kontakter</string>
     <string name="show_all_files">Visa alla filer</string>
     <string name="recent">Senaste</string>
@@ -322,7 +322,7 @@
     <string name="simple_attach">Bifoga</string>
     <string name="add_stack_widget">Lägg till listwidget</string>
     <string name="add_filter_widget">Lägg till filterwidget</string>
-    <string name="simple_order">Ordning</string>
+    <string name="simple_order">Sortering</string>
     <string name="edit_description">Ändra beskrivning</string>
     <string name="widget_upcoming_title">Kommande kort</string>
     <!-- Category header for a section in the settings which contain features for advanced users -->
@@ -330,66 +330,55 @@
     <string name="copy_logs">Kopiera loggar till urklipp</string>
     <string name="app_logo">Appens logotyp</string>
     <string name="log_file">Loggfil</string>
-    <string name="copying_logs_to_file">Kopierar loggar till fil...</string>
-    <string name="account_imported">Importerat konton</string>
+    <string name="copying_logs_to_file">Kopierar loggar till fil…</string>
+    <string name="account_imported">Kontot har importerats</string>
     <string name="simple_search">Sök</string>
     <!-- Label for a title input field that is required to be filled out -->
     <string name="title_mandatory">Titel (obligatorisk)</string>
-    <string name="saving_new_card">Sparar nya kort...</string>
+    <string name="saving_new_card">Sparar ett nytt kort…</string>
     <string name="progress_import">Importerar tavla %1$d av %2$d…</string>
-    <string name="progress_import_indeterminate">Importerar tavlor...</string>
-    <string name="card_outdated">Innehållet på detta kort kan vara inaktuellt.</string>
+    <string name="progress_import_indeterminate">Importerar tavlor…</string>
+    <string name="card_outdated">Kortets innehåll kan vara inaktuellt.</string>
     <string name="show_error">Visa felet</string>
-    <string name="push_notification_link_empty">På grund av ett känt problem i Deck-webbappen kan vi tyvärr inte visa detta kort. För mer information se: %1$s</string>
+    <string name="push_notification_link_empty">Ett känt problem i Deck-webbappen gör att vi tyvärr inte kan visa kortet. Läs mer här: %1$s</string>
     <string name="enter_search_term_title">Ange sökterm</string>
-    <string name="enter_search_term_description">Ange sökterm för att hitta kort i denna tavla</string>
+    <string name="enter_search_term_description">Ange en sökterm för att hitta kort på den här tavlan</string>
     <string name="no_search_results_title">Inga sökresultat</string>
-    <string name="no_search_results_description">Vi har inte hittat något resultat för den givna söktermen</string>
+    <string name="no_search_results_description">Vi hittade inga kort för den angivna söktermen</string>
     <string name="label_no_startdate">Inget startdatum</string>
     <string name="label_dependent_cards">Beroende kort</string>
     <string name="label_color">Färg</string>
-    <string name="label_clear_color">Rensa färg</string>
+    <string name="label_clear_color">Ta bort färg</string>
     <string name="choose_color">Välj färg</string>
 
     <string name="settings_recovery_title">Nödåterställning</string>
     <string name="recovery_deck_server_title">Återställ Deck-servern</string>
     <string name="recovery_deck_android_title">Återställ Deck Android</string>
-    <string name="settings_restore_server_summary">⚠️ FARA: Skriver över serverdata med lokalt tillgängliga data. Lokalt tillgängliga data utgör bara en del av all tillgänglig information och saknar bilagor, aktiviteter med mera. Kräver ny autentisering och omstart av appen.</string>
+    <string name="settings_restore_server_summary">⚠️ FARA: Ersätter data på servern med data som finns lokalt. Lokala data innehåller bara en del av informationen och saknar bland annat bilagor och aktiviteter. Du måste autentisera dig igen och starta om appen.</string>
     <string name="restore_warning_title">⚠️ FARA: Skriv över serverdata</string>
     <string name="simple_restore">Återställ</string>
     <string name="simple_apply">Verkställ</string>
-    <string name="backup_restore_warning">Jag godkänner att det är mitt eget ansvar att regelbundet säkerhetskopiera mina data. Verktygen nedan erbjuder begränsade möjligheter till nödåterställning och kan inte ses som en fullgod säkerhetskopieringslösning. Jag förstår att de endast ska användas när supporten råder mig att göra det.</string>
+    <string name="backup_restore_warning">Jag godtar att det enbart är mitt ansvar att säkerhetskopiera mina data regelbundet. Verktygen nedan erbjuder begränsade möjligheter till återställning i nödfall och är ingen fullgod lösning för säkerhetskopiering. Använd dem bara när supportteamet rekommenderar det.</string>
 
     <string name="settings_create_local_backup">Skapa ögonblicksbild</string>
     <string name="settings_create_local_backup_summary">Skapar en ögonblicksbild av den lokala databasen. Det här är ingen säkerhetskopia och den saknar information som endast är tillgänglig på servern.</string>
 
-    <string name="settings_restore_local_backup">Tillämpa ögonblicksbild</string>
+    <string name="settings_restore_local_backup">Återställ från ögonblicksbild</string>
     <string name="settings_restore_local_backup_summary">Ersätter Deck Androids databas med den senaste ögonblicksbilden och startar om appen.</string>
-    <string name="restore_local_backup_warning_title">⚠️ Observera!</string>
-    <string name="restore_local_backup_warning_message">Ändringar som ännu inte har synkroniserats kommer att gå förlorade oåterkalleligt. Se till att du har antecknat dina lokala ändringar.</string>
+    <string name="restore_local_backup_warning_title">⚠️ Varning!</string>
+    <string name="restore_local_backup_warning_message">Ändringar som inte har synkroniserats än går förlorade och kan inte återskapas. Anteckna dina lokala ändringar innan du fortsätter.</string>
 
-    <string name="restore_local_backup_success">Databasen återställdes. Appen startas nu om.</string>
+    <string name="restore_local_backup_success">Databasen har återställts. Appen startas om nu.</string>
     <string name="restore_local_backup_failed">Det gick inte att återställa databasen.</string>
 
-    <string name="create_local_backup_success">Ögonblicksbild skapades.</string>
+    <string name="create_local_backup_success">Ögonblicksbilden har skapats.</string>
     <string name="create_local_backup_failed">Det gick inte att skapa ögonblicksbilden.</string>
 
     <string name="settings_export_database">Exportera ögonblicksbild</string>
     <string name="settings_export_database_summary">Kopierar den senaste ögonblicksbilden, som innehåller Deck Androids SQLite-databasfil, till en plats som du väljer. Den innehåller inte all information. Det här är ingen fullgod säkerhetskopieringslösning.</string>
     <string name="export_database_failed">Exporten misslyckades.</string>
-    <string name="export_database_success">Ögonblicksbild exporterades.</string>
+    <string name="export_database_success">Ögonblicksbilden har exporterats.</string>
 
-    <string name="restore_warning_message">Detta kommer att skriva över all data på servern för det här kontot med din lokala, ofullständiga kopia och starta om Deck Android-appen.
-
-Krav:
-- Användarkontot finns på servern
-- Alla användare som dina tavlor delas med måste finnas på servern
-- Du är korrekt autentiserad i Nextcloud Files-appen
-
-Bilagor, aktiviteter med mera:
-Alla bilagor finns kanske inte lokalt och kan därför inte laddas upp till den nya servern. Aktiviteter skapas i allmänhet endast av Deck-servern. Den här och annan information kan saknas efter återställningen.
-
-Användare som måste finnas på servern:
-%1$s</string>
+    <string name="restore_warning_message">Det här ersätter alla data på servern för kontot med den ofullständiga kopian som finns lokalt och starta om Deck Android-appen.\n\nKrav:\n- Användarkontot finns på servern\n- Alla användare som du delar tavlorna med måste finnas på servern\n- Du är korrekt autentiserad i Nextcloud Files-appen\n\nBilagor, aktiviteter med mera:\nAlla bilagor finns kanske inte lokalt och kan därför inte laddas upp till den nya servern. Aktiviteter skapas i allmänhet endast av Deck-servern. Den här och annan information kan saknas efter återställningen.\n\nAnvändare som måste finnas på servern:\n%1$s</string>
     <string name="restore_backup_failed">Säkerhetskopiering av databasen misslyckades. Återställningen avbröts.</string>
 </resources>
