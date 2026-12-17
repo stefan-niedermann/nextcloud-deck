@@ -135,8 +135,8 @@
     <string name="settings_show_external_images">Externe bronnen altijd laden</string>
     <string name="settings_show_external_images_summary">Externe afbeeldingen in Markdown-inhoud automatisch laden</string>
     <string name="alert_external_images">Externe afbeeldingen zijn verborgen voor je privacy</string>
-    <string name="alert_external_images_action_show">Deze keer tonen</string>
-    <string name="alert_external_images_action_always">Altijd tonen</string>
+    <string name="alert_external_images_action_show">Deze keer weergeven</string>
+    <string name="alert_external_images_action_always">Altijd weergeven</string>
     <string name="pref_value_wifi_and_mobile">Synchroniseren via wifi en mobiele data</string>
     <string name="pref_value_wifi_only">Alleen synchroniseren via wifi</string>
     <string-array name="darkmode_entries">
