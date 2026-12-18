@@ -15,8 +15,8 @@
     <string name="simple_exception">Uitzondering</string>
     <string name="simple_close">Sluiten</string>
     <string name="simple_filter">Filter</string>
-    <string name="simple_reset">Herstellen</string>
-    <string name="simple_discard">Weggooien</string>
+    <string name="simple_reset">Opnieuw instellen</string>
+    <string name="simple_discard">Negeren</string>
     <string name="simple_update">Bijwerken</string>
     <string name="simple_export">Exporteren</string>
     <string name="simple_delete">Verwijderen</string>
@@ -53,7 +53,7 @@
     <string name="about_translate">Word lid van het Nextcloud-team op Transifex en help ons deze app te vertalen: %1$s</string>
     <string name="about_app_license_title">Applicentie</string>
     <string name="about_app_license">Deze applicatie valt onder de GNU GENERAL PUBLIC LICENSE v3+.</string>
-    <string name="about_app_license_button">Licentie weergeven</string>
+    <string name="about_app_license_button">Licentie bekijken</string>
     <string name="about_icons_disclaimer_title">Pictogrammen</string>
     <string name="about_icons_disclaimer_app_icon">Zie %1$s voor het originele pictogram.</string>
     <string name="about_icons_disclaimer_mdi_icons">Alle andere pictogrammen in deze app zijn %1$s gemaakt door Google Inc. en vallen onder de Apache 2.0-licentie.</string>
@@ -63,7 +63,7 @@
     <string name="about_license_tab_title">Licentie</string>
     <string name="seconds_ago">seconden geleden</string>
     <string name="edit">Bewerken</string>
-    <string name="label_labels">Labels kiezen</string>
+    <string name="label_labels">Labels selecteren</string>
     <string name="label_description">Beschrijving</string>
     <string name="hint_assign_people">Gebruikers toewijzen</string>
     <string name="hint_due_date_date">Vervaldatum</string>
@@ -222,7 +222,7 @@
     <string name="error_dialog_tip_token_mismatch_retry">Probeer de app te sluiten en opnieuw te starten. Er was misschien een onjuiste verbinding met de Nextcloud-app.</string>
     <string name="error_dialog_tip_clear_storage_might_help">Blijft het probleem bestaan, wis dan de opslag van beide apps (Nextcloud en Nextcloud Deck) en importeer je account opnieuw.</string>
     <string name="error_dialog_tip_database_upgrade_failed">Het upgraden van de database is mislukt. Meld het probleem en wis de opslag om de app weer normaal te gebruiken.</string>
-    <string name="error_dialog_tip_clear_storage">Je kunt de opslag wissen door de app-info te openen en Opslag → Opslag wissen te kiezen.</string>
+    <string name="error_dialog_tip_clear_storage">Je kunt de opslag wissen door de app-info te openen en Opslag → Opslag wissen te selecteren.</string>
     <string name="error_dialog_tip_offline_no_internet">Het lijkt erop dat je een synchronisatie probeerde te starten zonder internetverbinding.</string>
     <string name="error_dialog_tip_offline_connection_refused">De verbinding is geweigerd. Controleer of je server bereikbaar is via de webbrowser.</string>
     <string name="error_dialog_tip_offline_connection_timeout">Time-out van de verbinding. Controleer of je met internet bent verbonden. Dit kan ook gebeuren als je server druk bezet is.</string>
