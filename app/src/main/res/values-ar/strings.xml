@@ -141,6 +141,8 @@
     <string name="search_in">البحث في %1$s</string>
     <string name="settings_compress_image_attachments_summary">تحميل أسرع، بجودة أقل </string>
     <string name="settings_show_external_images">تحميل الموارد الخارجية دائمًا</string>
+    <string name="settings_show_external_images_summary">تحميل الصور الخارجية تلقائيًا في محتوى Markdown</string>
+    <string name="alert_external_images">الصور الخارجية مخفية حفاظًا على خصوصيتك</string>
     <string name="alert_external_images_action_show">العرض هذه المرة</string>
     <string name="alert_external_images_action_always">العرض دائمًا</string>
     <string name="pref_value_wifi_and_mobile">مزامنة على الوايفاي و بيانات الهاتف</string>
@@ -224,7 +226,9 @@
     <string name="error_edit_activity_killed_by_android">أنهى Android وضع التحرير لأنه بحاجه إلى المزيد من موارد النظام للتطبيقات الأخرى.</string>
 
     <string name="error_dialog_title">آه لا، ماذا الان؟🙁</string>
+    <string name="error_dialog_tip_parsing_failed">تعذّر تحليل استجابة الخادم كما هو متوقع. تأكد من تفعيل تطبيق Deck على خادم Nextcloud الخاص بك.</string>
     <string name="error_dialog_tip_token_mismatch_retry">الرجاء محاولة إغلاق التطبيق وإعادة تشغيله، ربما هنالك خطأ في الإتصال مع تطبيق نيكست كلاود nextcloud</string>
+    <string name="error_dialog_tip_clear_storage_might_help">إذا استمرت المشكلة، فحاول مسح تخزين كلا التطبيقين: Nextcloud وNextcloud Deck ثم أعد استيراد حسابك.</string>
     <string name="error_dialog_tip_database_upgrade_failed">فشلت ترقية قاعدة البيانات. يرجى الإبلاغ عن المشكلة ومسح التخزين لاستخدام التطبيق مجددًا.</string>
     <string name="error_dialog_tip_clear_storage">يمكنك مسح التخزين عن طريق فتح معلومات التطبيق واختيار التخزين ← مسح التخزين.</string>
     <string name="error_dialog_tip_offline_no_internet">يبدو أنك حاولت البدء بالمزامنة بدون اتصال بالإنترنت.</string>
@@ -241,6 +245,7 @@
     <string name="error_dialog_check_maintenance">يرجى التحقق مما إذا كان خادم Nextcloud الخاص بك ليس في وضع الصيانة حاليًا.</string>
     <string name="error_dialog_insufficient_storage">خادم Nextcloud الخاص بك ليس لديه مساحة تخزين فارغة متبقية. يرجى حذف بعض الملفات لمزامنة التغييرات المحلية الخاصة بك في السحابة الخاصة بك.</string>
     <string name="error_dialog_we_need_info">نحتاج إلى المعلومات الفنية التالية لمساعدتك:</string>
+    <string name="error_dialog_redirect">استجاب الخادم برمز الحالة HTTP 302، ما يعني أن تطبيق Deck غير مثبّت على خادمك أو أن هناك خطأ في التهيئة. قد يكون سبب ذلك تجاوزات مخصصة في ملف .htaccess أو تطبيقات Nextcloud مثل OID Client.</string>
     <string name="error_dialog_version_not_parsable">لم نتمكن من تحديد إصدار تطبيق Deck من ناحية الخادم. يرجى التأكد من تثبيته وتمكينه.</string>
     <string name="error_dialog_account_might_not_be_authorized">ربما حسابك في نكست كلاود لم يعد مصرحًا به </string>
     <string name="error_dialog_user_not_found_in_database">لا يتطابق المستخدم الحالي مع المستخدم الموجود لدينا في قاعدة البيانات. إذا كنت تستخدم بروتوكول الوصول الخفيف إلى الدليل (LDAP) على حالة نكست كلاود الخاص بك، فربما قام تطبيق نكست كلاود بتخزين معرف مستخدم قديم.</string>
@@ -366,19 +371,31 @@
     <string name="settings_recovery_title">الاسترداد الطارئ</string>
     <string name="recovery_deck_server_title">استرداد خادم Deck</string>
     <string name="recovery_deck_android_title">استرداد Deck Android</string>
+    <string name="settings_restore_server_summary">⚠️ خطر: يستبدل بيانات الخادم بالبيانات المتاحة محليًا. البيانات المتاحة محليًا ليست سوى جزء من المعلومات المتاحة وتفتقر إلى المرفقات والأنشطة وغيرها. يتطلب إعادة المصادقة وإعادة تشغيل التطبيق.</string>
     <string name="restore_warning_title">⚠️ خطر: الكتابة فوق بيانات الخادم</string>
     <string name="simple_restore">إستعادة </string>
     <string name="simple_apply">حفظ</string>
+    <string name="backup_restore_warning">أقرّ بأنني المسؤول الوحيد عن إجراء نسخ احتياطية منتظمة لبياناتي. توفر الأدوات أدناه إمكانات محدودة للاسترداد في حالات الطوارئ ولا يمكن اعتبارها حلًا مناسبًا للنسخ الاحتياطي. أفهم أنه يجب استخدامها فقط عندما ينصح الدعم بذلك.</string>
+
     <string name="settings_create_local_backup">إنشاء لقطة</string>
+    <string name="settings_create_local_backup_summary">ينشئ لقطة من قاعدة البيانات المحلية. هذه ليست نسخة احتياطية، وهي تفتقر إلى المعلومات المتاحة على خادمك فقط.</string>
+
     <string name="settings_restore_local_backup">تطبيق اللقطة</string>
+    <string name="settings_restore_local_backup_summary">يستبدل قاعدة بيانات Deck Android بآخر لقطة ويعيد تشغيل التطبيق.</string>
     <string name="restore_local_backup_warning_title">⚠️ انتباه!</string>
+    <string name="restore_local_backup_warning_message">ستُفقد التغييرات غير المتزامنة بعد بشكل نهائي. تأكد من أنك دوّنت تغييراتك المحلية.</string>
+
+    <string name="restore_local_backup_success">تمت استعادة قاعدة البيانات. سيُعاد تشغيل التطبيق الآن.</string>
     <string name="restore_local_backup_failed">فشلت استعادة قاعدة البيانات.</string>
 
     <string name="create_local_backup_success">تم إنشاء اللقطة بنجاح.</string>
     <string name="create_local_backup_failed">فشلت اللقطة.</string>
 
     <string name="settings_export_database">تصدير اللقطة</string>
+    <string name="settings_export_database_summary">ينسخ آخر لقطة تحتوي على ملف قاعدة بيانات SQLite الخاص بـ Deck Android إلى موقع من اختيارك. لا يحتوي ذلك على جميع المعلومات. هذا ليس حلًا مناسبًا للنسخ الاحتياطي.</string>
     <string name="export_database_failed">فشل التصدير.</string>
     <string name="export_database_success">تم تصدير اللقطة بنجاح.</string>
 
-    </resources>
+    <string name="restore_warning_message">سيؤدي هذا إلى استبدال جميع البيانات على الخادم لهذا الحساب بنسختك المحلية الجزئية وإعادة تشغيل تطبيق Deck Android.\n\nالمتطلبات:\n- حساب المستخدم موجود على الخادم\n- جميع المستخدمين الذين تمت مشاركة اللوحات معهم يجب أن يكونوا موجودين على الخادم\n- المصادقة بشكل صحيح في تطبيق Nextcloud Files\n\nالمرفقات والأنشطة وغيرها:\nقد لا تكون جميع المرفقات متاحة محليًا، وبالتالي لا يمكن رفعها إلى الخادم الجديد. لا ينشئ الأنشطة عادةً إلا خادم Deck. قد تكون هذه المعلومات وغيرها مفقودة بعد إجراء الاستعادة.\n\nالمستخدمون الذين يجب أن يكونوا موجودين على الخادم:\n%1$s</string>
+    <string name="restore_backup_failed">فشل النسخ الاحتياطي لقاعدة البيانات. تم إلغاء الاستعادة.</string>
+</resources>

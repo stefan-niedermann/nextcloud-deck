@@ -13,7 +13,7 @@
     <string name="simple_behavior">رفتار</string>
     <string name="simple_error">خطا</string>
     <string name="simple_exception">استثنا</string>
-    <string name="simple_close">بسته</string>
+    <string name="simple_close">بستن</string>
     <string name="simple_filter">فیلتر</string>
     <string name="simple_reset">بازنشاندن</string>
     <string name="simple_discard">لغو تغییرات</string>
@@ -33,13 +33,13 @@
     <string name="hint_error_appeared">خطایی بروز کرد</string>
 
     <string name="edit_board">ویرایش تابلو</string>
-    <string name="archive_board"> بایگانی تابلو</string>
+    <string name="archive_board">بایگانی تابلو</string>
     <string name="delete_board">حذف تابلو</string>
     <string name="delete_something">حذف %1$s</string>
 
     <string name="about">درباره</string>
     <string name="about_version_title">نسخه</string>
-    <string name="about_version"> شما در حال استفاده %1$s هستید</string>
+    <string name="about_version">شما در حال استفاده %1$s هستید</string>
     <string name="about_maintainer_title">نگهدار</string>
     <string name="about_developers_title">توسعه دهندگان</string>
     <string name="about_translators_title">مترجم</string>
@@ -49,7 +49,7 @@
     <string name="about_source">این پروژه در GitHub میزبانی شده است: %1$s</string>
     <string name="about_issues_title">مسائل</string>
     <string name="about_issues">شما می توانید اشکالات ، پیشنهادات پیشرفت و درخواست ویژگی را در ردیاب شماره GitHub گزارش دهید: %1$s</string>
-    <string name="about_translate_title">Translate</string>
+    <string name="about_translate_title">ترجمه</string>
     <string name="about_translate">در Transifex به تیم Nextcloud بپیوندید و در ترجمه این برنامه به ما کمک کنید: %1$s</string>
     <string name="about_app_license_title">مجوز برنامه</string>
     <string name="about_app_license">این برنامه تحت مجوز GNU GENERAL PUBLIC LICENSE v3 + مجاز است.</string>
@@ -74,7 +74,7 @@
     <string name="card_not_found">کارت پیدا نشد</string>
     <string name="card_not_found_message">کارت پیدا نشد شاید اخیراً حذف شده باشد.</string>
 
-    <string name="add_account">ایجاد حساب کاربری</string>
+    <string name="add_account">افزودن حساب کاربری</string>
     <string name="choose_account">حساب کاربری را انتخاب کنید</string>
     <string name="add_card">افزودن برده</string>
     <string name="activity">فعالیت</string>
@@ -84,11 +84,12 @@
     <string name="label_menu">منو</string>
     <string name="action_card_assign">کارت را به من اختصاص دهید</string>
     <string name="action_card_unassign">جدا کردن کارت از من</string>
-    <string name="action_card_archive">کارت بایگانی</string>
+    <string name="action_card_archive">بایگانی کارت</string>
     <string name="action_card_delete">حذف کارت</string>
     <string name="add_board">تخته را اضافه کنید</string>
 
     <string name="label_clear_due_date">تاریخ مقرر را پاک کنید</string>
+    <string name="label_clear_start_date">پاک کردن تاریخ شروع</string>
     <string name="label_clear_done">انجام‌نشده</string>
     <string name="label_due_at">موعد تحویل:%1$s</string>
     <string name="label_start_at">شروع کن در: %1$s</string>
@@ -118,9 +119,9 @@
     </plurals>
     <string name="add_a_new_list_using_the_button">با استفاده از دکمه + لیست جدیدی اضافه کنید</string>
     <string name="add_a_new_card_using_the_button">با استفاده از دکمه + یک کارت جدید اضافه کنید</string>
-    <string name="deck_outdated_please_update">نسخه عرضه شما خیلی قدیمی است لطفا برای استفاده از این برنامه اندرویدی به عنوان مشتری ، بروزرسانی کنید.</string>
+    <string name="deck_outdated_please_update">نسخهٔ برنامهٔ وب Deck شما خیلی قدیمی است (%1$s). لطفاً برای استفاده از این برنامهٔ اندرویدی به‌عنوان کلاینت، آن را به‌روزرسانی کنید.</string>
     <string name="delete_board_message">با این کار این صفحه شامل همه لیست ها و کارت ها برای همیشه حذف می شود.</string>
-    <string name="settings_theme_title">تم تاریک</string>
+    <string name="settings_theme_title">پوسته</string>
     <string name="settings_compact_title">حالت جمع و جور</string>
     <string name="settings_cover_images_title">تصاویر جلد</string>
     <string name="settings_debugging">اشکال‌زدایی گزارش‌ها</string>
@@ -131,14 +132,19 @@
     <string name="settings_compress_image_attachments">فشرده‌سازی تصاویر در زمان بارگذاری</string>
     <string name="search_in">جستجو در %1$s</string>
     <string name="settings_compress_image_attachments_summary">بارگذاری سریع‌تر، کیفیت پایین‌تر</string>
-    <string name="pref_value_wifi_and_mobile">همگام سازی داده های Wi-Fi و تلفن همراه</string>
+    <string name="settings_show_external_images">همیشه منابع خارجی بارگذاری شوند</string>
+    <string name="settings_show_external_images_summary">بارگذاری خودکار تصاویر خارجی در محتوای Markdown</string>
+    <string name="alert_external_images">تصاویر خارجی برای حفظ حریم خصوصی شما پنهان شده‌اند</string>
+    <string name="alert_external_images_action_show">نمایش این بار</string>
+    <string name="alert_external_images_action_always">همیشه نمایش بده</string>
+    <string name="pref_value_wifi_and_mobile">همگام‌سازی با Wi-Fi و دادهٔ تلفن همراه</string>
     <string name="pref_value_wifi_only">همگام سازی فقط در Wi-Fi</string>
     <string-array name="darkmode_entries">
-        <item>ูพ�ุดโูุฑุถ ุณุงูุงูู</item>
-        <item>ุฑูุดู</item>
-        <item>ุชุงุฑ�ฺฉ</item>
+        <item>پیش‌فرض سامانه</item>
+        <item>روشن</item>
+        <item>تاریک</item>
     </string-array>
-    <string name="unassigned_user">دست نخورده %1$s</string>
+    <string name="unassigned_user">تخصیص %1$s لغو شد</string>
     <string name="no_activities">هیچ فعالیتی در این کارت انجام نشده است. برای بارگیری و نمایش فعالیتها باید به اینترنت متصل شوید.</string>
     <string name="share_board">صفحه مشترک</string>
     <string name="you_are_currently_offline">شما در حال حاضر آفلاین هستید</string>
@@ -182,7 +188,7 @@
     <string name="filter_later">بعدا</string>
 
     <string name="filter_done_no_filter">همه</string>
-    <string name="filter_done_done">Done</string>
+    <string name="filter_done_done">انجام‌شده</string>
     <string name="filter_done_undone">انجام‌نشده</string>
 
     <string name="archived_cards">کارت‌های بایگانی شده</string>
@@ -197,20 +203,21 @@
     <string name="filter_tags_title">برچسب ها</string>
     <string name="filter_user_title">کاربران</string>
     <string name="filter_duedate_title">تاریخ سررسید</string>
-    <string name="filter_done_title">Done</string>
+    <string name="filter_done_title">انجام‌شده</string>
 
     <string name="action_board_dearchive">واگرد بایگانی صفحه</string>
     <string name="archived_boards">تابلوهای بایگانی شده</string>
 
     <string name="error">خطایی ظاهر شد</string>
     <string name="synchronization_failed">همگام سازی انجام نشد</string>
+    <string name="open_board_failed">باز کردن تابلو ممکن نشد</string>
     <string name="operation_not_yet_supported">هنوز پشتیبانی نشده است</string>
     <string name="error_revoking_ac">هنگام لغو دسترسی %1$s خطایی رخ داد</string>
     <string name="error_create_label">هنگام ایجاد برچسب %1$s خطایی رخ داد</string>
     <string name="maintenance_mode">کارساز در حالت نگه‌داری است</string>
     <string name="error_edit_activity_killed_by_android">Android حالت ویرایش را به پایان رساند زیرا به منابع سیستم بیشتری برای برنامه های دیگر نیاز داشت.</string>
 
-    <string name="error_dialog_title">اوه نه - حالا نه! 🤦 </string>
+    <string name="error_dialog_title">اوه نه - حالا چه کنیم؟ 🙁</string>
     <string name="error_dialog_tip_parsing_failed">پاسخ سرور شما به صورتی که انتظار میرفت دریافت نشد. مطمئن شوید که اپلیکیشن دِک را روی سرور خود فعال کرده اید.</string>
     <string name="error_dialog_tip_token_mismatch_retry">لطفا سعی کنید برنامه را به زور ببندید و دوباره آن را مجدداً راه اندازی کنید. ممکن است اتصال نادرستی به برنامه ابر سانا وجود داشته باشد.</string>
     <string name="error_dialog_tip_clear_storage_might_help">اگر مشکل همچنان ادامه داشت، سعی کنید فضای ذخیره سازی هر دو برنامه را پاک کنید: نکست کلاود و نکست کلاود دِک و حساب کاربری خود را مجدداً وارد کنید.</string>
@@ -221,7 +228,7 @@
     <string name="error_dialog_tip_offline_connection_timeout">اتصال در زمان مقرر اتفاق نیفتاد؛ لطفا بررسی کنید که آیا به اینترنت متصل هستید یا خیر. این ممکن است زمانی هم اتفاق بیفتد که میزبان شما مشغول است.</string>
     <string name="error_dialog_tip_connection_rejected">اتصال رد شد، لطفاً بررسی کنید که آیا سرور شما توسط مکانیسم ضد سیل محافظت می‌شود یا خیر. این مشکل به احتمال زیاد ناشی از سرورهای محافظت شده Cloudflare است.</string>
     <string name="error_dialog_tip_sync_only_on_wifi">اگر شما گزینه «هم‌گام‌سازی فقط روی وای‌فای» را در تنظیمات فعال کرده باشید، تنها زمانی که به وای‌فای متصل باشید می‌توانید هم‌گام‌سازی کنید.</string>
-    <string name="error_dialog_tip_files_force_stop">به نظر می رسد مشکلی در برنامه ابرسانا شما وجود ندارد. لطفا سعی کنید هر دو برنامه ابرسانا و برنامه کارت‌های سانا را مجبور به توقف کنید.</string>
+    <string name="error_dialog_tip_files_force_stop">به نظر می‌رسد مشکلی در برنامهٔ نکست‌کلود شما وجود دارد. لطفاً هر دو برنامهٔ نکست‌کلود و Nextcloud Deck را به‌اجبار متوقف کنید.</string>
     <string name="error_dialog_tip_files_delete_storage">اگر متوقف کردن اجباری کمکی نکرد، می‌توانید فضای ذخیره‌سازی هر دو برنامه را پاک کنید.</string>
     <string name="error_dialog_timeout_instance">در زمان تعیین شده پاسخی از سرور نمونه شما دریافت نشده است. لطفاً مطمئن شوید که سرور نمونه شما به درستی کار می‌کند.</string>
     <string name="error_dialog_timeout_toggle">اتصال شبکه خود را بررسی کنید. بعضی اوقات خاموش و روشن کردن مجدد داده تلفن همراه یا Wi-Fi می تواند کمک کند.</string>
@@ -270,7 +277,7 @@
     <string name="simple_report">گزارش</string>
     <string name="error_action_open_battery_settings">تنظیمات باتری</string>
     <string name="move_warning">هنگام انتقال کارت به صفحه دیگری ، هیچکدام از نظرات و پیوستها قابل انتقال نیستند.</string>
-    <string name="clone_board">تخته شبیه‌سازی</string>
+    <string name="clone_board">شبیه‌سازی تخته</string>
     <string name="cloning_board">شبیه سازی %1$s…</string>
     <string name="successfully_cloned_board">با موفقیت شبیه‌سازی شد %1$s</string>
     <string name="attachment_does_not_yet_exist">پیوست هنوز در کارتابلوجود ندارد</string>
@@ -292,15 +299,15 @@
     <string name="project_type_room">اتاق گفتگو</string>
     <string name="simple_move">انتقال</string>
     <string name="cannot_upload_files_without_permission">بدون داشتن مجوز، امکان بارگذاری پرونده وجود ندارد</string>
-    <string name="insufficient_permission">Insufficient permission</string>
+    <string name="insufficient_permission">مجوز ناکافی</string>
     <string name="no_matching_app_installed">هیچ برنامه‌ی مشابهی نصب نشده است</string>
     <string name="clone_cards">شبیه سازی کارت</string>
     <string name="simple_clone">شبیه سازی</string>
     <string name="user_avatar">آواتار کاربر</string>
-    <string name="simple_unassign">واگذار نکردن</string>
+    <string name="simple_unassign">لغو تخصیص</string>
     <string name="take_photo">عکس گرفتن</string>
     <string name="take_photo_switch_camera">دوربین را عوض کنید</string>
-    <string name="take_photo_toggle_torch">تغییر مشعل</string>
+    <string name="take_photo_toggle_torch">روشن/خاموش کردن چراغ‌قوه</string>
     <string name="show_all_contacts">نمایش تمام مخاطبین</string>
     <string name="show_all_files">نمایش همه پرونده ها</string>
     <string name="recent">اخیر</string>
@@ -311,7 +318,7 @@
     <string name="files">فایل ها</string>
     <string name="voice_recorder">ضبط کننده صدا</string>
     <string name="gallery">گالری</string>
-    <string name="videos">فیلم ها </string>
+    <string name="videos">فیلم ها</string>
     <string name="simple_attach">ضمیمه کردن</string>
     <string name="add_stack_widget">افزودن ابزارک لیست</string>
     <string name="add_filter_widget">افزودن ابزارک پالایه</string>
@@ -344,6 +351,34 @@
     <string name="label_clear_color">پاک کردن رنگ</string>
     <string name="choose_color">انتخاب رنگ</string>
 
+    <string name="settings_recovery_title">بازیابی اضطراری</string>
+    <string name="recovery_deck_server_title">بازیابی Deck سرور</string>
+    <string name="recovery_deck_android_title">بازیابی Deck Android</string>
+    <string name="settings_restore_server_summary">⚠️ خطر: داده‌های سرور را با داده‌های موجود محلی بازنویسی می‌کند. داده‌های موجود محلی فقط بخشی از اطلاعات موجود است و پیوست‌ها، فعالیت‌ها و موارد دیگر را ندارد. نیاز به احراز هویت مجدد و راه‌اندازی مجدد برنامه دارد.</string>
+    <string name="restore_warning_title">⚠️ خطر: بازنویسی داده‌های سرور</string>
     <string name="simple_restore">بازیابی</string>
     <string name="simple_apply">اعمال</string>
-    </resources>
+    <string name="backup_restore_warning">می‌پذیرم که تهیه پشتیبان منظم از داده‌هایم تنها بر عهده خودم است. ابزارهای زیر قابلیت‌های محدودی برای بازیابی اضطراری فراهم می‌کنند و نمی‌توان آن‌ها را راهکار پشتیبان‌گیری مناسبی دانست. می‌دانم که فقط باید زمانی از آن‌ها استفاده شود که پشتیبانی توصیه کند.</string>
+
+    <string name="settings_create_local_backup">ایجاد تصویر لحظه‌ای</string>
+    <string name="settings_create_local_backup_summary">یک تصویر لحظه‌ای از پایگاه داده محلی ایجاد می‌کند. این یک پشتیبان نیست و اطلاعاتی را که فقط روی سرور شما موجود است ندارد.</string>
+
+    <string name="settings_restore_local_backup">اعمال تصویر لحظه‌ای</string>
+    <string name="settings_restore_local_backup_summary">پایگاه داده Deck Android را با آخرین تصویر لحظه‌ای جایگزین می‌کند و برنامه را مجدداً راه‌اندازی می‌کند.</string>
+    <string name="restore_local_backup_warning_title">⚠️ توجه!</string>
+    <string name="restore_local_backup_warning_message">تغییراتی که هنوز همگام‌سازی نشده‌اند به‌طور غیرقابل بازگشت از بین خواهند رفت. مطمئن شوید که تغییرات محلی خود را یادداشت کرده‌اید.</string>
+
+    <string name="restore_local_backup_success">پایگاه داده بازیابی شد. برنامه اکنون مجدداً راه‌اندازی می‌شود.</string>
+    <string name="restore_local_backup_failed">بازیابی پایگاه داده ناموفق بود.</string>
+
+    <string name="create_local_backup_success">تصویر لحظه‌ای با موفقیت ایجاد شد.</string>
+    <string name="create_local_backup_failed">ایجاد تصویر لحظه‌ای ناموفق بود.</string>
+
+    <string name="settings_export_database">خروجی تصویر لحظه‌ای</string>
+    <string name="settings_export_database_summary">آخرین تصویر لحظه‌ای حاوی فایل پایگاه داده SQLite برنامه Deck Android را در مکانی به انتخاب شما رونوشت می‌کند. این شامل همه اطلاعات نیست. این یک راهکار پشتیبان‌گیری مناسب نیست.</string>
+    <string name="export_database_failed">خروجی گرفتن ناموفق بود.</string>
+    <string name="export_database_success">خروجی تصویر لحظه‌ای با موفقیت انجام شد.</string>
+
+    <string name="restore_warning_message">این کار همه داده‌های این حساب روی سرور را با رونوشت جزئی محلی شما بازنویسی می‌کند و برنامه Deck Android را مجدداً راه‌اندازی می‌کند.\n\nپیش‌نیازها:\n- حساب کاربری روی سرور وجود داشته باشد\n- همه کاربرانی که تابلوها با آن‌ها به اشتراک گذاشته شده‌اند، باید روی سرور وجود داشته باشند\n- احراز هویت صحیح در برنامه Nextcloud Files\n\nپیوست‌ها، فعالیت‌ها و موارد دیگر:\nممکن است همه پیوست‌ها به‌صورت محلی موجود نباشند و در نتیجه نتوان آن‌ها را روی سرور جدید بارگذاری کرد. فعالیت‌ها معمولاً فقط توسط Deck سرور ایجاد می‌شوند. این اطلاعات و اطلاعات دیگر ممکن است پس از انجام بازیابی موجود نباشند.\n\nکاربرانی که باید روی سرور وجود داشته باشند:\n%1$s</string>
+    <string name="restore_backup_failed">پشتیبان‌گیری از پایگاه داده ناموفق بود. بازیابی لغو شد.</string>
+</resources>
