@@ -134,6 +134,11 @@
     <string name="settings_compress_image_attachments">Compactar imagens durante o upload</string>
     <string name="search_in">Pesquisar em %1$s</string>
     <string name="settings_compress_image_attachments_summary">Upload mais rápido, menos qualidade </string>
+    <string name="settings_show_external_images">Sempre carregar recursos externos</string>
+    <string name="settings_show_external_images_summary">Carregar automaticamente imagens externas em conteúdo Markdown</string>
+    <string name="alert_external_images">As imagens externas estão ocultas para proteger sua privacidade</string>
+    <string name="alert_external_images_action_show">Mostrar esta vez</string>
+    <string name="alert_external_images_action_always">Mostrar sempre</string>
     <string name="pref_value_wifi_and_mobile">Sincronizar com Wi-Fi e dados móveis</string>
     <string name="pref_value_wifi_only">Sincronizar apenas com Wi-Fi</string>
     <string-array name="darkmode_entries">
@@ -207,6 +212,7 @@
 
     <string name="error">Ocorreu um erro</string>
     <string name="synchronization_failed">A sincronização falhou</string>
+    <string name="open_board_failed">Não foi possível abrir o quadro</string>
     <string name="operation_not_yet_supported">Ainda não suportado</string>
     <string name="error_revoking_ac">Ocorreu um erro ao revogar o acesso para %1$s</string>
     <string name="error_create_label">Erro ao criar o rótulo %1$s</string>

@@ -28,7 +28,7 @@
     <string name="simple_select">Selecciona</string>
     <string name="simple_comment">Comentari</string>
     <string name="simple_disabled">inhabilitat</string>
-    <string name="simple_archive">Arxiu</string>
+    <string name="simple_archive">Arxiva</string>
     <string name="simple_unassigned">Sense assignar</string>
     <string name="hint_error_appeared">Ha succeït un error</string>
 
@@ -101,7 +101,7 @@
     <string name="about_server_app_version_text">Versió de l\'aplicació del servidor:</string>
     <string name="no_files_attached_to_this_card">No hi ha fitxers adjunts a aquesta targeta.</string>
     <string name="attachments">Adjunts</string>
-    <string name="append_to_description">Apunteu a la descripció</string>
+    <string name="append_to_description">Afegeix a la descripció</string>
     <string name="no_cards">Encara no hi ha cap targeta.</string>
     <string name="account_already_added">Ja s\'ha afegit el compte %1$s </string>
     <string name="not_synced_yet">No sincronitzat encara</string>
@@ -119,7 +119,7 @@
     </plurals>
     <string name="add_a_new_list_using_the_button">Afegiu una nova llista usant el botó +</string>
     <string name="add_a_new_card_using_the_button">Afegiu una targeta nova mitjançant el botó +.</string>
-    <string name="deck_outdated_please_update">La vostra versió del tauler és massa antiga (%1$s). Si us plau, actualitza\'l per poder utilitzar aquesta aplicació d\'Android com a client.</string>
+    <string name="deck_outdated_please_update">La vostra versió de l\'aplicació web Deck és massa antiga (%1$s). Si us plau, actualitza-la per poder utilitzar aquesta aplicació d\'Android com a client.</string>
     <string name="delete_board_message">Això suprimirà permanentment aquest tauler, incloent-hi totes les llistes i targetes.</string>
     <string name="settings_theme_title">Tema</string>
     <string name="settings_compact_title">Mode compacte</string>
@@ -128,10 +128,15 @@
     <string name="settings_etags">Useu ETags</string>
     <string name="settings_etags_summary">Augmenta la velocitat de sincronització</string>
     <string name="settings_background_sync">Sincronització en segon pla</string>
-    <string name="settings_push_notifications">Notificacions forçades</string>
+    <string name="settings_push_notifications">Notificacions automàtiques</string>
     <string name="settings_compress_image_attachments">Comprimeix les imatges en la pujada</string>
     <string name="search_in">Cerca a %1$s</string>
     <string name="settings_compress_image_attachments_summary">Pujada més ràpida, menor qualitat</string>
+    <string name="settings_show_external_images">Carrega sempre els recursos externs</string>
+    <string name="settings_show_external_images_summary">Carrega automàticament les imatges externes al contingut Markdown</string>
+    <string name="alert_external_images">Les imatges externes estan amagades per a protegir la vostra privadesa</string>
+    <string name="alert_external_images_action_show">Mostra-les aquesta vegada</string>
+    <string name="alert_external_images_action_always">Mostra-les sempre</string>
     <string name="pref_value_wifi_and_mobile">Sincronitza per Wi-Fi i dades mòbils</string>
     <string name="pref_value_wifi_only">Sincronitza només per Wi-Fi</string>
     <string-array name="darkmode_entries">
@@ -183,7 +188,7 @@
     <string name="filter_later">Més tard</string>
 
     <string name="filter_done_no_filter">Totes</string>
-    <string name="filter_done_done">Desat</string>
+    <string name="filter_done_done">Fet</string>
     <string name="filter_done_undone">No s\'ha fet</string>
 
     <string name="archived_cards">Targetes arxivades</string>
@@ -198,13 +203,14 @@
     <string name="filter_tags_title">Etiquetes</string>
     <string name="filter_user_title">Usuaris</string>
     <string name="filter_duedate_title">Data de venciment</string>
-    <string name="filter_done_title">Desat</string>
+    <string name="filter_done_title">Fet</string>
 
     <string name="action_board_dearchive">Desfés l\'arxivament del tauler</string>
     <string name="archived_boards">Taulers arxivats</string>
 
     <string name="error">S\'ha produït un error</string>
     <string name="synchronization_failed">Ha fallat la sincronització</string>
+    <string name="open_board_failed">No s\'ha pogut obrir el tauler</string>
     <string name="operation_not_yet_supported">Encara no està suportat</string>
     <string name="error_revoking_ac">S\'ha produït un error revocant l\'accés per a %1$s</string>
     <string name="error_create_label">S\'ha produït un error quan es creava l\'etiqueta %1$s</string>
@@ -220,7 +226,7 @@
     <string name="error_dialog_tip_offline_no_internet">Sembla que heu intentat activar una sincronització sense connexió a Internet.</string>
     <string name="error_dialog_tip_offline_connection_refused">S\'ha denegat la connexió, comproveu si el vostre servidor és accessible a través del navegador web.</string>
     <string name="error_dialog_tip_offline_connection_timeout">La connexió ha excedit el temps, si us plau comproveu si esteu connectat a Internet. Això també pot passar quan el vostre servidor està ocupat.</string>
-    <string name="error_dialog_tip_connection_rejected">S\'ha rebutjat la connexió. Comproveu que el servidor estigui protegit per un mecanisme contra atacs flood. Probablement això és un problema causat pels servidors protegits de Cloudflare.</string>
+    <string name="error_dialog_tip_connection_rejected">S\'ha rebutjat la connexió. Comproveu si el servidor està protegit per un mecanisme contra atacs flood. Probablement això és un problema causat pels servidors protegits de Cloudflare.</string>
     <string name="error_dialog_tip_sync_only_on_wifi">Si heu habilitat el paràmetre de \"Sync només en Wi-Fi\", només podeu sincronitzar quan esteu connectat a una Wi-Fi.</string>
     <string name="error_dialog_tip_files_force_stop">Sembla que alguna cosa està malament a la vostra aplicació Nextcloud. Si us plau, intenteu forçar l\'aturada tant de l\'aplicació Nextcloud com de l\'aplicació Nextcloud Deck.</string>
     <string name="error_dialog_tip_files_delete_storage">Si l\'aturada forçada no ajuda, podeu provar de netejar l\'emmagatzematge d\'ambdues aplicacions.</string>
@@ -253,14 +259,14 @@
     <string name="info_box_version_not_supported">La versió del servidor %1$s no està suportada, si us plau, actualitzeu a %2$s.</string>
     <string name="share_link">Enllaç de compartició</string>
     <string name="share_content">Compartir contingut</string>
-    <string name="share_content_duedate">Data de caducitat%1$s</string>
+    <string name="share_content_duedate">Data de venciment: %1$s</string>
     <string name="share_content_labels">Etiquetes: %1$s</string>
     <string name="archive_cards">Arxiva les targetes</string>
 
     <string name="manage_accounts">Gestiona els comptes</string>
     <string name="manage_list">Gestiona la llista</string>
     <string name="simple_reply">Respon</string>
-    <string name="append_text_to_description">Apunteu a la descripció</string>
+    <string name="append_text_to_description">Afegeix a la descripció</string>
     <string name="append_text_as_task">Afegeix a la descripció com a tasca</string>
     <string name="add_text_as_comment">Afegir com a comentari</string>
     <string name="progress_count">%1$d de %2$d</string>
@@ -297,8 +303,8 @@
     <string name="no_matching_app_installed">No s\'ha instal·lat cap aplicació coincident</string>
     <string name="clone_cards">Clonar targetes</string>
     <string name="simple_clone">Clonar</string>
-    <string name="user_avatar">Utilitzar avatar</string>
-    <string name="simple_unassign">No ho assignis</string>
+    <string name="user_avatar">Avatar de l\'usuari</string>
+    <string name="simple_unassign">Desassigna</string>
     <string name="take_photo">Prendre una fotografia</string>
     <string name="take_photo_switch_camera">Canviar la càmera</string>
     <string name="take_photo_toggle_torch">Commuta la llanterna</string>
@@ -331,7 +337,7 @@
     <string name="title_mandatory">Títol (necessari)</string>
     <string name="saving_new_card">Desant una nova targeta…</string>
     <string name="progress_import">S\'està important el tauler %1$d/%2$d…</string>
-    <string name="progress_import_indeterminate">Important taules…</string>
+    <string name="progress_import_indeterminate">Important taulers…</string>
     <string name="card_outdated">El contingut d\'aquesta targeta pot estar obsolet.</string>
     <string name="show_error">Mostra l\'error</string>
     <string name="push_notification_link_empty">A causa d\'un error conegut en l\'aplicació web Tauler, lamentablement no podem mostrar aquesta targeta. Per a més informació vegeu: %1$s</string>
