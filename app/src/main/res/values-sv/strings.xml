@@ -16,7 +16,7 @@
     <string name="simple_close">Stäng</string>
     <string name="simple_filter">Filter</string>
     <string name="simple_reset">Återställ</string>
-    <string name="simple_discard">Kasta</string>
+    <string name="simple_discard">Förkasta</string>
     <string name="simple_update">Uppdatera</string>
     <string name="simple_export">Exportera</string>
     <string name="simple_delete">Ta bort</string>
@@ -83,7 +83,7 @@
     <string name="delete_list">Ta bort lista</string>
     <string name="label_menu">meny</string>
     <string name="action_card_assign">Tilldela kortet till mig</string>
-    <string name="action_card_unassign">Ta bort tilldelningen av kortet till mig</string>
+    <string name="action_card_unassign">Ta bort mig som ansvarig för kortet</string>
     <string name="action_card_archive">Arkivera kort</string>
     <string name="action_card_delete">Ta bort kort</string>
     <string name="add_board">Lägg till tavla</string>
@@ -110,8 +110,8 @@
     <string name="do_you_want_to_archive_all_cards_of_the_list">Vill du arkivera alla kort i %1$s?</string>
     <string name="do_you_want_to_archive_all_cards_of_the_filtered_list">Vill du arkivera alla filtrerade kort i %1$s?</string>
     <plurals name="do_you_want_to_delete_the_current_list">
-        <item quantity="one">Det här tar permanent bort %1$d kort från listan.</item>
-        <item quantity="other">Det här tar permanent bort alla %1$d kort från listan.</item>
+        <item quantity="one">Det här raderar permanent %1$d kort från listan.</item>
+        <item quantity="other">Det här raderar permanent alla %1$d kort från listan.</item>
     </plurals>
     <plurals name="do_you_want_to_delete_the_label">
         <item quantity="one">Det här tar bort etiketten från %1$d kort.</item>
@@ -120,7 +120,7 @@
     <string name="add_a_new_list_using_the_button">Lägg till en ny lista med plusknappen</string>
     <string name="add_a_new_card_using_the_button">Lägg till ett nytt kort med plusknappen</string>
     <string name="deck_outdated_please_update">Versionen av Deck-webbappen är för gammal (%1$s). Uppdatera den för att använda Android-appen som klient.</string>
-    <string name="delete_board_message">Det här tar permanent bort tavlan, inklusive alla listor och kort.</string>
+    <string name="delete_board_message">Det här raderar tavlan permanent, inklusive alla listor och kort.</string>
     <string name="settings_theme_title">Tema</string>
     <string name="settings_compact_title">Kompakt läge</string>
     <string name="settings_cover_images_title">Omslagsbilder</string>
@@ -150,7 +150,7 @@
     <string name="you_are_currently_offline">Du är för närvarande frånkopplad</string>
     <string name="you_have_to_be_connected_to_the_internet_in_order_to_add_an_account">Du måste vara ansluten till internet för att lägga till ett konto.</string>
     <string name="owner">Ägare</string>
-    <string name="attachment_delete_message">Det här tar permanent bort bilagan.</string>
+    <string name="attachment_delete_message">Det här raderar bilagan permanent.</string>
     <string name="no_content">Inget innehåll än</string>
     <string name="last_background_sync">Senaste bakgrundssynkroniseringen:</string>
     <string name="simple_off">Av</string>
@@ -300,7 +300,7 @@
     <string name="simple_move">Flytta</string>
     <string name="cannot_upload_files_without_permission">Kan inte ladda upp filer utan behörighet</string>
     <string name="insufficient_permission">Otillräcklig behörighet</string>
-    <string name="no_matching_app_installed">Ingen lämplig app installerad</string>
+    <string name="no_matching_app_installed">Ingen kompatibel app är installerad</string>
     <string name="clone_cards">Duplicera kort</string>
     <string name="simple_clone">Duplicera</string>
     <string name="user_avatar">Användaravatar</string>
@@ -357,7 +357,7 @@
     <string name="settings_restore_server_summary">⚠️ FARA: Ersätter data på servern med data som finns lokalt. Lokala data innehåller bara en del av informationen och saknar bland annat bilagor och aktiviteter. Du måste autentisera dig igen och starta om appen.</string>
     <string name="restore_warning_title">⚠️ FARA: Skriv över serverdata</string>
     <string name="simple_restore">Återställ</string>
-    <string name="simple_apply">Tillämpa</string>
+    <string name="simple_apply">Verkställ</string>
     <string name="backup_restore_warning">Jag godtar att det enbart är mitt ansvar att säkerhetskopiera mina data regelbundet. Verktygen nedan erbjuder begränsade möjligheter till återställning i nödfall och är ingen fullgod lösning för säkerhetskopiering. Jag förstår att de endast bör användas på uppmaning av supporten.</string>
 
     <string name="settings_create_local_backup">Skapa ögonblicksbild</string>
@@ -379,17 +379,6 @@
     <string name="export_database_failed">Exporten misslyckades.</string>
     <string name="export_database_success">Ögonblicksbilden har exporterats.</string>
 
-    <string name="restore_warning_message">Det här skriver över alla data på servern för kontot med den ofullständiga lokala kopian och startar om Deck-appen för Android.
-
-Krav:
-- Användarkontot finns på servern
-- Alla användare som tavlorna delas med måste finnas på servern
-- Du är korrekt autentiserad i Nextcloud Files-appen
-
-Bilagor, aktiviteter med mera:
-Alla bilagor kanske inte finns lokalt och kan därför inte laddas upp till den nya servern. Aktiviteter skapas vanligtvis bara av Deck-servern. Den här och annan information kan saknas efter återställningen.
-
-Användare som måste finnas på servern:
-%1$s</string>
+    <string name="restore_warning_message">Det här skriver över alla data på servern för kontot med den ofullständiga lokala kopian och startar om Deck-appen för Android.\n\nKrav:\n- Användarkontot finns på servern\n- Alla användare som tavlorna delas med måste finnas på servern\n- Du är korrekt autentiserad i Nextcloud Files-appen\n\nBilagor, aktiviteter med mera:\nAlla bilagor kanske inte finns lokalt och kan därför inte laddas upp till den nya servern. Aktiviteter skapas vanligtvis bara av Deck-servern. Den här och annan information kan saknas efter återställningen.\n\nAnvändare som måste finnas på servern:\n%1$s</string>
     <string name="restore_backup_failed">Säkerhetskopiering av databasen misslyckades. Återställningen avbröts.</string>
 </resources>
