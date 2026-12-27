@@ -245,7 +245,7 @@
     <string name="error_dialog_attachment_upload_failed">No s\'ha pogut carregar un fitxer adjunt. Proveu de compartir-ho d’una altra manera i informeu-nos d’aquest error.</string>
     <string name="error_dialog_certificate">Sembla que alguna cosa no funciona amb el certificat del servidor. Comproveu tots els comptes de l\'aplicació Nextcloud per obtenir més informació.</string>
     <string name="error_dialog_tip_disable_battery_optimizations">Desactiveu totes les optimitzacions de bateries de Nextcloud i l\'aplicació Deck.</string>
-    <string name="error_dialog_unknown_error">La vostra instància de Nextcloud sembla no accessible. Comproveu la connexió a Internet i si podeu connecta r-vos a la vostra instància a través del navegador.</string>
+    <string name="error_dialog_unknown_error">Sembla que no es pot accedir a la vostra instància de Nextcloud. Comproveu la connexió a Internet i si us podeu connectar a la instància des del navegador.</string>
     <string name="error_dialog_min_version">L\'aplicació Tauler Android requereix que l\'aplicació Nextcloud Android sigui com a mínim la versió 3.18.</string>
     <string name="error_action_open_deck_info">Obre la informació de l\'aplicació</string>
     <string name="error_action_open_nextcloud_app">Obrir l\'aplicació Nextcloud</string>
