@@ -1,0 +1,1 @@
+- 🐞 Drag and Drop crash caused by code minification since 1.28.0
