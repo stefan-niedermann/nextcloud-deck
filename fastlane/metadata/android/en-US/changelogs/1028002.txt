@@ -1,0 +1,1 @@
+- Optimize R8 minification and obfuscation rules

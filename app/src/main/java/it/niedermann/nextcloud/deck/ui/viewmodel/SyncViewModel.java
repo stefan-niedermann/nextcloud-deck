@@ -60,7 +60,7 @@ public abstract class SyncViewModel extends BaseViewModel {
         @NonNull
         @Override
         public <T extends ViewModel> T get(@NonNull Class<T> modelClass) {
-            return get(modelClass.getCanonicalName() + "@" + account.getName(), modelClass);
+            return get(modelClass.getName() + "@" + account.getName(), modelClass);
         }
     }
 
