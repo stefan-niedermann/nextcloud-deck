@@ -19,7 +19,7 @@
     <string name="simple_discard">Descarta\'l</string>
     <string name="simple_update">Actualitza</string>
     <string name="simple_export">Exporta</string>
-    <string name="simple_delete">Eliminar</string>
+    <string name="simple_delete">Suprimeix</string>
     <string name="simple_rename">Canvia\'n el nom</string>
     <string name="simple_settings">Paràmetres</string>
     <string name="simple_undo">Desfés</string>
@@ -236,7 +236,7 @@
     <string name="error_dialog_check_server_logs">Hi ha un problema amb el vostre arranjament del Nextcloud. Si us plau, mireu-vos els fitxers de bitàcola del servidor.</string>
     <string name="error_dialog_check_maintenance">Si us plau, comproveu que la vostra instància de Nextcloud no sigui en mode de manteniment.</string>
     <string name="error_dialog_insufficient_storage">A la vostra instància de Nextcloud no li queda espai d\'emmagatzematge lliure. Si us plau, esborreu alguns fitxers per sincronitzar els canvis locals al vostre núvol.</string>
-    <string name="error_dialog_we_need_info">Ens cal la següent informació tècnica per poder-vos ajudar:</string>
+    <string name="error_dialog_we_need_info">Ens cal la informació tècnica següent per a poder-vos ajudar:</string>
     <string name="error_dialog_redirect">El vostre servidor ha respost amb un codi d\'estat HTTP 302, cosa que implica que no teniu instal·lada l\'aplicació Deck al servidor o que alguna cosa no està ben configurada. Això ho poden causar substitucions personalitzades en un fitxer .htaccess o aplicacions de Nextcloud com OID Client.</string>
     <string name="error_dialog_version_not_parsable">No hem pogut determinar la versió de l\'aplicació Deck de la part del servidor. Si us plau, assegureu-vos que està instal·lada i habilitada.</string>
     <string name="error_dialog_account_might_not_be_authorized">És possible que el compte de la vostra aplicació Nextcloud ja no estigui autoritzat.</string>

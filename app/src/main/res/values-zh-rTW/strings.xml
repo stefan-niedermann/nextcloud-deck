@@ -14,7 +14,7 @@
     <string name="simple_error">錯誤</string>
     <string name="simple_exception">例外</string>
     <string name="simple_close">關閉</string>
-    <string name="simple_filter">過濾</string>
+    <string name="simple_filter">篩選</string>
     <string name="simple_reset">重設</string>
     <string name="simple_discard">放棄</string>
     <string name="simple_update">更新</string>
@@ -229,7 +229,7 @@
     <string name="error_dialog_tip_files_force_stop">您的 Nextcloud 應用程式似乎有問題。請嘗試強制停止 Nextcloud 應用程式和 Nextcloud Deck 應用程式。</string>
     <string name="error_dialog_tip_files_delete_storage">如果強制停止沒有幫助，請試著清除這兩個應用程式的儲存區。</string>
     <string name="error_dialog_timeout_instance">在指定的時間內，您的伺服器沒有回應。請確保您的 站台正常運作。</string>
-    <string name="error_dialog_timeout_toggle">檢查您的網絡連線。有時候，切換行動數據或 Wi-Fi 可能會有所幫助。</string>
+    <string name="error_dialog_timeout_toggle">檢查您的網路連線。有時候，切換行動數據或 Wi-Fi 可能會有所幫助。</string>
     <string name="error_dialog_check_server">您伺服器的回應不正確。請檢查您是否可以通過 web 界面存取看板應用程式。</string>
     <string name="error_dialog_check_server_logs">您的 Nextcloud 設定有問題，請查看您的伺服器記錄檔。</string>
     <string name="error_dialog_check_maintenance">請確認您的 Nextcloud 現在不是處於維護模式。</string>
@@ -239,7 +239,7 @@
     <string name="error_dialog_version_not_parsable">我們無法確定伺服器端 Deck 應用程式的版本。請確保已安裝並啟用它。</string>
     <string name="error_dialog_account_might_not_be_authorized">您的 Nextcloud 應用程式帳號可能不再被授權。</string>
     <string name="error_dialog_user_not_found_in_database">目前使用者與我們資料庫中的使用者不符。如果您在 Nextcloud 實例上使用 LDAP，則 Nextcloud APP 可能已存儲了舊的使用者 ID。</string>
-    <string name="error_dialog_capabilities_not_parsable">我們無法取得您的伺服器功能。請確保您的伺服器運行良好，並且其他客戶端應用程式能夠訪問 Nextcloud。</string>
+    <string name="error_dialog_capabilities_not_parsable">我們無法取得您的伺服器功能。請確保您的伺服器運行良好，並且其他用戶端應用程式能夠訪問 Nextcloud。</string>
     <string name="error_dialog_attachment_upload_failed">無法上傳附件。請嘗試以其他方式分享它，並讓我們知道此錯誤。</string>
     <string name="error_dialog_certificate">伺服器的憑證似乎有問題。請檢查 Nextcloud APP 中的所有帳號，以取得更多資訊。</string>
     <string name="error_dialog_tip_disable_battery_optimizations">請停用 Nextcloud 和 Deck 應用程式的電池最佳化。</string>

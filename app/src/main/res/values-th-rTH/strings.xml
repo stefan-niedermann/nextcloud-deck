@@ -1,6 +1,6 @@
 <resources>
-    <string name="navigation_drawer_open">เปิดแถบนำทางด้านข้าง</string>
-    <string name="navigation_drawer_close">ปิดแถบนำทางด้านข้าง</string>
+    <string name="navigation_drawer_open">เปิดลิ้นชักนำทาง</string>
+    <string name="navigation_drawer_close">ปิดลิ้นชักนำทาง</string>
     <string name="hint_search_deck">ค้นหาชุด</string>
 
     <string name="simple_add">เพิ่ม</string>
@@ -10,13 +10,13 @@
     <string name="simple_copy">คัดลอก</string>
     <string name="simple_synchronization">การซิงโครไนซ์</string>
     <string name="simple_appearance">ลักษณะที่ปรากฏ</string>
-    <string name="simple_behavior">พฤติกรรมการทำงาน</string>
+    <string name="simple_behavior">ลักษณะการทำงาน</string>
     <string name="simple_error">ข้อผิดพลาด</string>
     <string name="simple_exception">ข้อยกเว้น</string>
     <string name="simple_close">ปิด</string>
     <string name="simple_filter">ตัวกรอง</string>
     <string name="simple_reset">รีเซ็ต</string>
-    <string name="simple_discard">ละทิ้ง</string>
+    <string name="simple_discard">ทิ้ง</string>
     <string name="simple_update">อัปเดต</string>
     <string name="simple_export">ส่งออก</string>
     <string name="simple_delete">ลบ</string>
@@ -29,11 +29,11 @@
     <string name="simple_comment">แสดงความคิดเห็น</string>
     <string name="simple_disabled">ปิดใช้งาน</string>
     <string name="simple_archive">เก็บถาวร</string>
-    <string name="simple_unassigned">ยังไม่ได้มอบหมาย</string>
+    <string name="simple_unassigned">ไม่ได้มอบหมาย</string>
     <string name="hint_error_appeared">มีข้อผิดพลาดปรากฏ</string>
 
     <string name="edit_board">แก้ไขกระดาน</string>
-    <string name="archive_board">เก็บกระดานเข้าคลังถาวร</string>
+    <string name="archive_board">เก็บกระดานเข้าคลัง</string>
     <string name="delete_board">ลบกระดาน</string>
     <string name="delete_something">ลบ %1$s</string>
 
@@ -48,7 +48,7 @@
     <string name="about_source_title">โค้ดต้นฉบับ</string>
     <string name="about_source">โครงการนี้โฮสต์อยู่บน GitHub: %1$s</string>
     <string name="about_issues_title">ปัญหา</string>
-    <string name="about_issues">คุณสามารถรายงานข้อบกพร่อง ข้อเสนอแนะการปรับปรุง และขอฟีเจอร์ใหม่ได้ที่ระบบติดตามปัญหาบน GitHub: %1$s</string>
+    <string name="about_issues">คุณรายงานข้อบกพร่อง ข้อเสนอปรับปรุง และคำขอคุณสมบัติได้ที่ระบบติดตามปัญหาบน GitHub: %1$s</string>
     <string name="about_translate_title">แปล</string>
     <string name="about_translate">เข้าร่วมทีม Nextcloud บน Transifex และช่วยเราแปลแอปนี้: %1$s</string>
     <string name="about_app_license_title">สัญญาอนุญาตแอป</string>
@@ -56,9 +56,9 @@
     <string name="about_app_license_button">ดูสัญญาอนุญาต</string>
     <string name="about_icons_disclaimer_title">ไอคอน</string>
     <string name="about_icons_disclaimer_app_icon">สำหรับไอคอนต้นฉบับ ดู %1$s</string>
-    <string name="about_icons_disclaimer_mdi_icons">ไอคอนอื่น ๆ ทั้งหมดที่ใช้ในแอปนี้คือ %1$s สร้างสรรค์โดย Google Inc. และเผยแพร่ภายใต้สัญญาอนุญาต Apache 2.0</string>
+    <string name="about_icons_disclaimer_mdi_icons">ไอคอนอื่นทั้งหมดที่แอปนี้ใช้เป็น %1$s ซึ่งสร้างโดย Google Inc. และเผยแพร่ภายใต้ Apache 2.0 License</string>
     <string name="about_icons_disclaimer_mdi">Material Design Icons</string>
-    <string name="about_credits_tab_title">กิตติกรรมประกาศ</string>
+    <string name="about_credits_tab_title">เครดิต</string>
     <string name="about_contribution_tab_title">การมีส่วนร่วม</string>
     <string name="about_license_tab_title">สัญญาอนุญาต</string>
     <string name="seconds_ago">วินาทีที่แล้ว</string>
@@ -68,7 +68,7 @@
     <string name="hint_assign_people">จัดสรรให้ผู้ใช้</string>
     <string name="hint_due_date_date">วันที่ครบกำหนด</string>
     <string name="hint_due_date_time">เวลา</string>
-    <string name="hint_start_date_date">วันที่เริ่มต้น</string>
+    <string name="hint_start_date_date">วันเริ่มต้น</string>
     <string name="hint_start_date_time">เวลา</string>
 
     <string name="card_not_found">ไม่พบการ์ด</string>
@@ -84,56 +84,56 @@
     <string name="label_menu">เมนู</string>
     <string name="action_card_assign">มอบหมายการ์ดให้ฉัน</string>
     <string name="action_card_unassign">ยกเลิกการมอบหมายการ์ดจากฉัน</string>
-    <string name="action_card_archive">เก็บการ์ดเข้าคลังถาวร</string>
+    <string name="action_card_archive">เก็บการ์ดเข้าคลัง</string>
     <string name="action_card_delete">ลบการ์ด</string>
     <string name="add_board">เพิ่มกระดาน</string>
 
-    <string name="label_clear_due_date">ล้างวันที่ครบกำหนด</string>
-    <string name="label_clear_start_date">ล้างวันที่เริ่มต้น</string>
+    <string name="label_clear_due_date">ล้างวันครบกำหนด</string>
+    <string name="label_clear_start_date">ล้างวันเริ่มต้น</string>
     <string name="label_clear_done">ยังไม่เสร็จ</string>
-    <string name="label_due_at">ครบกำหนด: %1$s</string>
-    <string name="label_start_at">เริ่มต้น: %1$s</string>
+    <string name="label_due_at">ครบกำหนดเมื่อ: %1$s</string>
+    <string name="label_start_at">เริ่มเมื่อ: %1$s</string>
     <string name="label_add">เพิ่ม %1$s</string>
 
     <string name="card_edit_details">รายละเอียด</string>
     <string name="card_edit_attachments">ไฟล์แนบ</string>
     <string name="card_edit_activity">กิจกรรม</string>
-    <string name="about_server_app_version_text">รุ่นของแอปบนเซิร์ฟเวอร์:</string>
+    <string name="about_server_app_version_text">เวอร์ชันแอปบนเซิร์ฟเวอร์:</string>
     <string name="no_files_attached_to_this_card">ไม่มีไฟล์แนบในการ์ดนี้</string>
     <string name="attachments">ไฟล์แนบ</string>
-    <string name="append_to_description">ต่อท้ายในรายละเอียด</string>
+    <string name="append_to_description">ต่อท้ายคำอธิบาย</string>
     <string name="no_cards">ยังไม่มีการ์ด</string>
     <string name="account_already_added">เพิ่มบัญชี %1$s ไว้แล้ว</string>
     <string name="not_synced_yet">ยังไม่ได้ซิงค์</string>
     <string name="no_lists_yet">ยังไม่มีรายการ</string>
-    <string name="do_you_want_to_save_your_changes">คุณต้องการบันทึกการเปลี่ยนแปลงของคุณหรือไม่?</string>
-    <string name="do_you_want_to_archive_all_cards_of_the_list">คุณต้องการเก็บการ์ดทั้งหมดใน %1$s เข้าคลังถาวรหรือไม่?</string>
-    <string name="do_you_want_to_archive_all_cards_of_the_filtered_list">คุณต้องการเก็บการ์ดที่กรองไว้ทั้งหมดใน %1$s เข้าคลังถาวรหรือไม่?</string>
+    <string name="do_you_want_to_save_your_changes">คุณต้องการบันทึกการเปลี่ยนแปลงหรือไม่</string>
+    <string name="do_you_want_to_archive_all_cards_of_the_list">คุณต้องการเก็บการ์ดทั้งหมดของ %1$s เข้าคลังหรือไม่</string>
+    <string name="do_you_want_to_archive_all_cards_of_the_filtered_list">คุณต้องการเก็บการ์ดทั้งหมดที่กรองไว้ของ %1$s เข้าคลังหรือไม่</string>
     <plurals name="do_you_want_to_delete_the_current_list">
-        <item quantity="other">การดำเนินการนี้จะลบการ์ดทั้งหมด %1$d ใบในรายการนี้อย่างถาวร</item>
+        <item quantity="other">การดำเนินการนี้จะลบการ์ดทั้งหมด %1$d ใบของรายการนี้อย่างถาวร</item>
     </plurals>
     <plurals name="do_you_want_to_delete_the_label">
-        <item quantity="other">การดำเนินการนี้จะนำแท็กออกจากการ์ด %1$d ใบ</item>
+        <item quantity="other">การดำเนินการนี้จะนำป้ายกำกับออกจากการ์ด %1$d ใบ</item>
     </plurals>
-    <string name="add_a_new_list_using_the_button">เพิ่มรายการใหม่โดยกดปุ่ม +</string>
-    <string name="add_a_new_card_using_the_button">เพิ่มการ์ดใหม่โดยกดปุ่ม +</string>
-    <string name="deck_outdated_please_update">แอป Deck บนเว็บของคุณเป็นรุ่นเก่าเกินไป (%1$s) โปรดอัปเดตก่อนจึงจะใช้งานร่วมกับแอป Android นี้ได้</string>
-    <string name="delete_board_message">การดำเนินการนี้จะลบกระดานนี้รวมถึงรายการและการ์ดทั้งหมดข้างในอย่างถาวร</string>
+    <string name="add_a_new_list_using_the_button">เพิ่มรายการใหม่โดยใช้ปุ่ม +</string>
+    <string name="add_a_new_card_using_the_button">เพิ่มการ์ดใหม่โดยใช้ปุ่ม +</string>
+    <string name="deck_outdated_please_update">เว็บแอป Deck ของคุณเป็นเวอร์ชันเก่าเกินไป (%1$s) โปรดอัปเดตเพื่อใช้แอป Android นี้เป็นไคลเอ็นต์</string>
+    <string name="delete_board_message">การดำเนินการนี้จะลบกระดานนี้อย่างถาวร รวมถึงรายการและการ์ดทั้งหมด</string>
     <string name="settings_theme_title">ธีม</string>
     <string name="settings_compact_title">โหมดกะทัดรัด</string>
-    <string name="settings_cover_images_title">รูปภาพปก</string>
-    <string name="settings_debugging">บันทึกการดีบัก (Debug logs)</string>
+    <string name="settings_cover_images_title">รูปภาพหน้าปก</string>
+    <string name="settings_debugging">บันทึกดีบัก</string>
     <string name="settings_etags">ใช้ ETags</string>
-    <string name="settings_etags_summary">ช่วยให้ซิงค์ข้อมูลได้เร็วขึ้น</string>
+    <string name="settings_etags_summary">ช่วยให้ซิงค์เร็วขึ้น</string>
     <string name="settings_background_sync">ซิงโครไนซ์บนพื้นหลัง</string>
-    <string name="settings_push_notifications">การแจ้งเตือนพุช</string>
+    <string name="settings_push_notifications">การแจ้งเตือนแบบพุช</string>
     <string name="settings_compress_image_attachments">บีบอัดรูปภาพเมื่ออัปโหลด</string>
     <string name="search_in">ค้นหาใน %1$s</string>
-    <string name="settings_compress_image_attachments_summary">อัปโหลดเร็วขึ้นแต่ความละเอียดลดลง</string>
+    <string name="settings_compress_image_attachments_summary">อัปโหลดเร็วขึ้น คุณภาพลดลง</string>
     <string name="settings_show_external_images">โหลดทรัพยากรภายนอกเสมอ</string>
-    <string name="settings_show_external_images_summary">โหลดรูปภาพจากลิงก์ภายนอกในเนื้อหา Markdown โดยอัตโนมัติ</string>
-    <string name="alert_external_images">ซ่อนรูปภาพจากภายนอกไว้เพื่อความเป็นส่วนตัวของคุณ</string>
-    <string name="alert_external_images_action_show">แสดงในครั้งนี้</string>
+    <string name="settings_show_external_images_summary">โหลดรูปภาพภายนอกในเนื้อหา Markdown โดยอัตโนมัติ</string>
+    <string name="alert_external_images">รูปภาพภายนอกถูกซ่อนไว้เพื่อความเป็นส่วนตัวของคุณ</string>
+    <string name="alert_external_images_action_show">แสดงครั้งนี้</string>
     <string name="alert_external_images_action_always">แสดงเสมอ</string>
     <string name="pref_value_wifi_and_mobile">ซิงค์ผ่าน Wi-Fi และข้อมูลมือถือ</string>
     <string name="pref_value_wifi_only">ซิงค์บน Wi-Fi เท่านั้น</string>
@@ -143,31 +143,31 @@
         <item>มืด</item>
     </string-array>
     <string name="unassigned_user">ยกเลิกการมอบหมาย %1$s แล้ว</string>
-    <string name="no_activities">ยังไม่มีกิจกรรมในการ์ดนี้ คุณต้องเชื่อมต่ออินเทอร์เน็ตเพื่อโหลดและแสดงกิจกรรม</string>
+    <string name="no_activities">ไม่มีกิจกรรมในการ์ดนี้ คุณต้องเชื่อมต่ออินเทอร์เน็ตจึงจะโหลดและแสดงกิจกรรมได้</string>
     <string name="share_board">แชร์กระดาน</string>
     <string name="you_are_currently_offline">ขณะนี้คุณออฟไลน์อยู่</string>
     <string name="you_have_to_be_connected_to_the_internet_in_order_to_add_an_account">คุณต้องเชื่อมต่ออินเทอร์เน็ตเพื่อเพิ่มบัญชี</string>
     <string name="owner">เจ้าของ</string>
     <string name="attachment_delete_message">การดำเนินการนี้จะลบไฟล์แนบนี้อย่างถาวร</string>
     <string name="no_content">ยังไม่มีเนื้อหา</string>
-    <string name="last_background_sync">ซิงค์ในพื้นหลังล่าสุด:</string>
+    <string name="last_background_sync">การซิงค์เบื้องหลังครั้งล่าสุด:</string>
     <string name="simple_off">ปิด</string>
     <string name="minutes_15">15 นาที</string>
     <string name="hour_1">1 ชั่วโมง</string>
     <string name="hours_6">6 ชั่วโมง</string>
     <string name="action_card_move">ย้ายการ์ด</string>
     <string name="action_card_move_title">ย้าย %1$s</string>
-    <string name="title_is_mandatory">จำเป็นต้องระบุหัวข้อ</string>
-    <string name="provide_at_least_a_title_or_description">โปรดระบุอย่างน้อยชื่อเรื่องหรือรายละเอียด</string>
+    <string name="title_is_mandatory">จำเป็นต้องมีชื่อเรื่อง</string>
+    <string name="provide_at_least_a_title_or_description">ระบุชื่อเรื่องหรือคำอธิบายอย่างน้อยหนึ่งอย่าง</string>
     <string name="welcome_text">ยินดีต้อนรับสู่ %1$s</string>
     <string name="welcome_text_further_accounts">เพิ่มบัญชีอื่น</string>
     <string name="share_add_to_card">เพิ่มลงในการ์ด</string>
-    <string name="share_success">เพิ่ม %1$s ลงใน %2$s สำเร็จแล้ว</string>
+    <string name="share_success">เพิ่ม %1$s ลงใน %2$s เรียบร้อยแล้ว</string>
     <string name="add_comment">เพิ่มความคิดเห็น</string>
     <string name="card_edit_comments">ความคิดเห็น</string>
     <string name="no_comments_yet">ยังไม่มีความคิดเห็น</string>
     <string name="no_boards">ยังไม่มีกระดาน</string>
-    <string name="add_a_new_board_using_the_button">เพิ่มกระดานใหม่โดยกดปุ่ม +</string>
+    <string name="add_a_new_board_using_the_button">เพิ่มกระดานใหม่โดยใช้ปุ่ม +</string>
     <string name="choose_board">เลือกกระดาน</string>
     <string name="task_count">%1$s/%2$s</string>
     <string name="open_in_browser">เปิดในเบราว์เซอร์</string>
@@ -180,22 +180,22 @@
     <string name="filter_overdue">เกินกำหนด</string>
     <string name="filter_today">วันนี้</string>
     <string name="filter_tomorrow">พรุ่งนี้</string>
-    <string name="filter_week">7 วันข้างหน้า</string>
-    <string name="filter_month">30 วันข้างหน้า</string>
+    <string name="filter_week">7 วันถัดไป</string>
+    <string name="filter_month">30 วันถัดไป</string>
     <string name="filter_no_due">ไม่มีวันครบกำหนด</string>
-    <string name="filter_later">หลังจากนั้น</string>
+    <string name="filter_later">ภายหลัง</string>
 
     <string name="filter_done_no_filter">ทั้งหมด</string>
     <string name="filter_done_done">เสร็จสิ้น</string>
     <string name="filter_done_undone">ยังไม่เสร็จ</string>
 
-    <string name="archived_cards">การ์ดที่เก็บถาวร</string>
+    <string name="archived_cards">การ์ดที่เก็บเข้าคลัง</string>
     <string name="attachment_already_exists">มีไฟล์แนบนี้อยู่แล้ว</string>
     <string name="pick_custom_color">เลือกสีกำหนดเอง</string>
     <string name="manage_tags">จัดการแท็ก</string>
     <string name="add_tag">เพิ่มแท็ก</string>
-    <string name="tag_already_exists">มีแท็ก %1$s อยู่แล้ว</string>
-    <string name="tag_successfully_added">เพิ่มแท็ก %1$s สำเร็จแล้ว</string>
+    <string name="tag_already_exists">มี %1$s อยู่แล้ว</string>
+    <string name="tag_successfully_added">เพิ่ม %1$s เรียบร้อยแล้ว</string>
     <string name="edit_tag">แก้ไข %1$s</string>
     <string name="mark_as_done">ทำเครื่องหมายว่าเสร็จแล้ว</string>
     <string name="filter_tags_title">แท็ก</string>
@@ -203,69 +203,69 @@
     <string name="filter_duedate_title">วันที่ครบกำหนด</string>
     <string name="filter_done_title">เสร็จสิ้น</string>
 
-    <string name="action_board_dearchive">นำกระดานออกจากคลังถาวร</string>
-    <string name="archived_boards">กระดานที่เก็บถาวร</string>
+    <string name="action_board_dearchive">เลิกทำการเก็บกระดานเข้าคลัง</string>
+    <string name="archived_boards">กระดานที่เก็บเข้าคลัง</string>
 
     <string name="error">มีข้อผิดพลาดปรากฏ</string>
     <string name="synchronization_failed">การซิงโครไนซ์ผิดพลาด</string>
     <string name="open_board_failed">ไม่สามารถเปิดกระดานได้</string>
     <string name="operation_not_yet_supported">ยังไม่รองรับ</string>
-    <string name="error_revoking_ac">เกิดข้อผิดพลาดขณะเพิกถอนสิทธิ์ของ %1$s</string>
-    <string name="error_create_label">เกิดข้อผิดพลาดขณะสร้างแท็ก %1$s</string>
+    <string name="error_revoking_ac">เกิดข้อผิดพลาดขณะเพิกถอนสิทธิ์เข้าถึงของ %1$s</string>
+    <string name="error_create_label">เกิดข้อผิดพลาดขณะสร้างป้ายกำกับ %1$s</string>
     <string name="maintenance_mode">เซิร์ฟเวอร์อยู่ในโหมดการบำรุงรักษา</string>
-    <string name="error_edit_activity_killed_by_android">ระบบ Android ปิดหน้าแก้ไขเพื่อดึงทรัพยากรระบบไปใช้กับแอปอื่น</string>
+    <string name="error_edit_activity_killed_by_android">Android จบโหมดแก้ไขเพราะต้องการทรัพยากรระบบเพิ่มสำหรับแอปอื่น</string>
 
     <string name="error_dialog_title">โอ้ ไม่นะ ทำยังไงต่อ? 🙁</string>
-    <string name="error_dialog_tip_parsing_failed">ไม่สามารถอ่านข้อมูลตอบกลับจากเซิร์ฟเวอร์ได้ตามปกติ โปรดตรวจสอบว่าได้เปิดใช้งานแอป Deck บนเซิร์ฟเวอร์ Nextcloud ของคุณแล้ว</string>
-    <string name="error_dialog_tip_token_mismatch_retry">โปรดลองบังคับปิดแอปแล้วเปิดใหม่อีกครั้ง อาจเกิดปัญหาการเชื่อมต่อกับแอป Nextcloud ไม่สมบูรณ์</string>
-    <string name="error_dialog_tip_clear_storage_might_help">หากปัญหายังคงอยู่ โปรดลองล้างข้อมูลพื้นที่จัดเก็บของทั้งสองแอป (Nextcloud และ Nextcloud Deck) แล้วนำเข้าบัญชีของคุณใหม่อีกครั้ง</string>
-    <string name="error_dialog_tip_database_upgrade_failed">การอัปเกรดฐานข้อมูลล้มเหลว โปรดรายงานปัญหาและล้างข้อมูลพื้นที่จัดเก็บของแอปเพื่อกลับมาใช้งานตามปกติ</string>
-    <string name="error_dialog_tip_clear_storage">คุณสามารถล้างข้อมูลได้โดยเปิดหน้าข้อมูลแอป แล้วเลือก ที่เก็บข้อมูล → ล้างข้อมูลจัดเก็บ</string>
-    <string name="error_dialog_tip_offline_no_internet">ดูเหมือนว่าคุณพยายามสั่งซิงค์ข้อมูลโดยไม่มีการเชื่อมต่ออินเทอร์เน็ต</string>
-    <string name="error_dialog_tip_offline_connection_refused">การเชื่อมต่อถูกปฏิเสธ โปรดตรวจสอบว่าสามารถเข้าถึงเซิร์ฟเวอร์ผ่านเว็บเบราว์เซอร์ได้หรือไม่</string>
-    <string name="error_dialog_tip_offline_connection_timeout">หมดเวลาการเชื่อมต่อ โปรดตรวจสอบว่าอุปกรณ์เชื่อมต่ออินเทอร์เน็ตอยู่หรือไม่ ซึ่งอาจเกิดขึ้นได้เมื่อเซิร์ฟเวอร์ทำงานหนักด้วยเช่นกัน</string>
-    <string name="error_dialog_tip_connection_rejected">การเชื่อมต่อถูกปฏิเสธ โปรดตรวจสอบว่าเซิร์ฟเวอร์มีการป้องกันการเรียกซ้ำถี่เกินไปหรือไม่ (มักพบในเซิร์ฟเวอร์ที่อยู่หลัง Cloudflare)</string>
-    <string name="error_dialog_tip_sync_only_on_wifi">หากคุณเปิดตั้งค่า \"ซิงค์บน Wi-Fi เท่านั้น\" ไว้ คุณจะซิงค์ข้อมูลได้เฉพาะเมื่อเชื่อมต่อ Wi-Fi อยู่เท่านั้น</string>
-    <string name="error_dialog_tip_files_force_stop">ดูเหมือนจะมีบางอย่างผิดปกติกับแอป Nextcloud ของคุณ โปรดลองบังคับหยุดการทำงานทั้งแอป Nextcloud และแอป Nextcloud Deck</string>
-    <string name="error_dialog_tip_files_delete_storage">หากการบังคับหยุดยังไม่ช่วยแก้ปัญหา คุณสามารถลองล้างข้อมูลพื้นที่จัดเก็บของทั้งสองแอปได้</string>
-    <string name="error_dialog_timeout_instance">ไม่มีการตอบกลับจากเซิร์ฟเวอร์ภายในเวลาที่กำหนด โปรดตรวจสอบว่าเซิร์ฟเวอร์ของคุณทำงานเป็นปกติ</string>
-    <string name="error_dialog_timeout_toggle">ตรวจสอบการเชื่อมต่อเครือข่ายของคุณ บางครั้งการปิดและเปิดข้อมูลมือถือหรือ Wi-Fi ใหม่อาจช่วยแก้ปัญหาได้</string>
-    <string name="error_dialog_check_server">ข้อมูลตอบกลับจากเซิร์ฟเวอร์ไม่ถูกต้อง โปรดตรวจสอบว่าคุณสามารถเข้าใช้งานแอป Deck ผ่านหน้าเว็บได้ตามปกติหรือไม่</string>
-    <string name="error_dialog_check_server_logs">พบปัญหาในการตั้งค่า Nextcloud ของคุณ โปรดตรวจสอบไฟล์บันทึกของเซิร์ฟเวอร์ (Server logs)</string>
-    <string name="error_dialog_check_maintenance">โปรดตรวจสอบว่าเซิร์ฟเวอร์ Nextcloud ของคุณไม่ได้อยู่ในโหมดบำรุงรักษา</string>
-    <string name="error_dialog_insufficient_storage">พื้นที่จัดเก็บบน Nextcloud ของคุณเต็มแล้ว โปรดลบไฟล์บางส่วนออกเพื่อให้ซิงค์การเปลี่ยนแปลงจากเครื่องขึ้นคลาวด์ได้</string>
-    <string name="error_dialog_we_need_info">เราจำเป็นต้องใช้ข้อมูลทางเทคนิคต่อไปนี้เพื่อช่วยเหลือคุณ:</string>
-    <string name="error_dialog_redirect">เซิร์ฟเวอร์ตอบกลับด้วยรหัสสถานะ HTTP 302 ซึ่งหมายความว่ายังไม่ได้ติดตั้งแอป Deck บนเซิร์ฟเวอร์หรือมีการตั้งค่าผิดพลาด (อาจเกิดจากการตั้งค่าในไฟล์ .htaccess หรือแอปอย่าง OID Client)</string>
-    <string name="error_dialog_version_not_parsable">ไม่สามารถตรวจสอบรุ่นของแอป Deck บนเซิร์ฟเวอร์ได้ โปรดตรวจสอบว่าได้ติดตั้งและเปิดใช้งานเรียบร้อยแล้ว</string>
-    <string name="error_dialog_account_might_not_be_authorized">บัญชีในแอป Nextcloud ของคุณอาจหมดสิทธิ์การอนุญาตแล้ว</string>
-    <string name="error_dialog_user_not_found_in_database">ผู้ใช้ปัจจุบันไม่ตรงกับผู้ใช้ในฐานข้อมูล หากเซิร์ฟเวอร์ Nextcloud ของคุณใช้ LDAP แอป Nextcloud อาจจำรหัสผู้ใช้เดิมไว้</string>
-    <string name="error_dialog_capabilities_not_parsable">ไม่สามารถดึงข้อมูลความสามารถของเซิร์ฟเวอร์ได้ โปรดตรวจสอบว่าเซิร์ฟเวอร์ทำงานปกติและแอปไคลเอ็นต์อื่นสามารถเข้าถึง Nextcloud ได้</string>
+    <string name="error_dialog_tip_parsing_failed">ไม่สามารถแยกวิเคราะห์การตอบกลับของเซิร์ฟเวอร์ตามที่คาดไว้ได้ โปรดตรวจสอบว่าคุณเปิดใช้แอป Deck บนเซิร์ฟเวอร์ Nextcloud แล้ว</string>
+    <string name="error_dialog_tip_token_mismatch_retry">โปรดลองบังคับปิดแอปแล้วเริ่มใหม่ การเชื่อมต่อกับแอป Nextcloud อาจไม่ถูกต้อง</string>
+    <string name="error_dialog_tip_clear_storage_might_help">หากปัญหายังคงอยู่ ลองล้างพื้นที่จัดเก็บของทั้งสองแอป: Nextcloud และ Nextcloud Deck แล้วนำเข้าบัญชีของคุณอีกครั้ง</string>
+    <string name="error_dialog_tip_database_upgrade_failed">อัปเกรดฐานข้อมูลไม่สำเร็จ โปรดรายงานปัญหาและล้างพื้นที่จัดเก็บเพื่อใช้แอปได้ตามปกติ</string>
+    <string name="error_dialog_tip_clear_storage">คุณล้างพื้นที่จัดเก็บได้โดยเปิดข้อมูลแอปแล้วเลือก พื้นที่เก็บข้อมูล → ล้างพื้นที่เก็บข้อมูล</string>
+    <string name="error_dialog_tip_offline_no_internet">ดูเหมือนคุณพยายามเริ่มการซิงค์โดยไม่มีการเชื่อมต่ออินเทอร์เน็ต</string>
+    <string name="error_dialog_tip_offline_connection_refused">การเชื่อมต่อถูกปฏิเสธ โปรดตรวจสอบว่าเข้าถึงเซิร์ฟเวอร์ของคุณผ่านเว็บเบราว์เซอร์ได้</string>
+    <string name="error_dialog_tip_offline_connection_timeout">การเชื่อมต่อหมดเวลา โปรดตรวจสอบว่าคุณเชื่อมต่ออินเทอร์เน็ตอยู่ อาจเกิดขึ้นได้เมื่อเซิร์ฟเวอร์ของคุณมีงานมาก</string>
+    <string name="error_dialog_tip_connection_rejected">การเชื่อมต่อถูกปฏิเสธ โปรดตรวจสอบว่าเซิร์ฟเวอร์ของคุณมีกลไกป้องกันการท่วมคำขอหรือไม่ ปัญหานี้น่าจะเกิดจากเซิร์ฟเวอร์ที่ป้องกันด้วย Cloudflare</string>
+    <string name="error_dialog_tip_sync_only_on_wifi">หากคุณเปิดการตั้งค่า \"ซิงค์ผ่าน Wi-Fi เท่านั้น\" จะซิงค์ได้เฉพาะเมื่อเชื่อมต่อกับ Wi-Fi</string>
+    <string name="error_dialog_tip_files_force_stop">ดูเหมือนแอป Nextcloud ของคุณมีบางอย่างผิดปกติ โปรดลองบังคับหยุดทั้งแอป Nextcloud และแอป Nextcloud Deck</string>
+    <string name="error_dialog_tip_files_delete_storage">หากการบังคับหยุดไม่ช่วย ลองล้างพื้นที่จัดเก็บของทั้งสองแอป</string>
+    <string name="error_dialog_timeout_instance">ไม่มีการตอบกลับจากเซิร์ฟเวอร์ภายในเวลาที่กำหนด โปรดตรวจสอบว่าอินสแตนซ์ของคุณทำงานปกติ</string>
+    <string name="error_dialog_timeout_toggle">ตรวจสอบการเชื่อมต่อเครือข่าย บางครั้งการปิดแล้วเปิดข้อมูลมือถือหรือ Wi-Fi ใหม่อาจช่วยได้</string>
+    <string name="error_dialog_check_server">การตอบกลับจากเซิร์ฟเวอร์ของคุณไม่ถูกต้อง โปรดตรวจสอบว่าเข้าถึงแอป Deck ผ่านเว็บอินเทอร์เฟซได้หรือไม่</string>
+    <string name="error_dialog_check_server_logs">การตั้งค่า Nextcloud ของคุณมีปัญหา โปรดดูไฟล์บันทึกของเซิร์ฟเวอร์</string>
+    <string name="error_dialog_check_maintenance">โปรดตรวจสอบว่าอินสแตนซ์ Nextcloud ของคุณไม่ได้อยู่ในโหมดบำรุงรักษา</string>
+    <string name="error_dialog_insufficient_storage">อินสแตนซ์ Nextcloud ของคุณไม่มีพื้นที่จัดเก็บว่างเหลือ โปรดลบไฟล์บางส่วนเพื่อซิงค์การเปลี่ยนแปลงในเครื่องไปยังคลาวด์</string>
+    <string name="error_dialog_we_need_info">เราต้องการข้อมูลทางเทคนิคต่อไปนี้เพื่อช่วยเหลือคุณ:</string>
+    <string name="error_dialog_redirect">เซิร์ฟเวอร์ของคุณตอบกลับด้วยรหัสสถานะ HTTP 302 ซึ่งหมายความว่าคุณไม่ได้ติดตั้งแอป Deck บนเซิร์ฟเวอร์ หรือมีบางอย่างกำหนดค่าผิด อาจเกิดจากการเขียนทับที่กำหนดเองในไฟล์ .htaccess หรือจากแอป Nextcloud เช่น OID Client</string>
+    <string name="error_dialog_version_not_parsable">เราไม่สามารถระบุเวอร์ชันของแอป Deck ฝั่งเซิร์ฟเวอร์ได้ โปรดตรวจสอบว่าติดตั้งและเปิดใช้แล้ว</string>
+    <string name="error_dialog_account_might_not_be_authorized">บัญชีในแอป Nextcloud ของคุณอาจไม่ได้รับอนุญาตอีกต่อไป</string>
+    <string name="error_dialog_user_not_found_in_database">ผู้ใช้ปัจจุบันไม่ตรงกับผู้ใช้ในฐานข้อมูลของเรา หากคุณใช้ LDAP บนอินสแตนซ์ Nextcloud แอป Nextcloud ของคุณอาจเก็บ ID ผู้ใช้เก่าไว้</string>
+    <string name="error_dialog_capabilities_not_parsable">เราไม่สามารถดึงข้อมูลความสามารถของเซิร์ฟเวอร์ของคุณได้ โปรดตรวจสอบว่าเซิร์ฟเวอร์ทำงานปกติและแอปไคลเอ็นต์อื่นเข้าถึง Nextcloud ได้</string>
     <string name="error_dialog_attachment_upload_failed">ไม่สามารถอัปโหลดไฟล์แนบได้ โปรดลองแชร์ด้วยวิธีอื่นและแจ้งข้อบกพร่องนี้ให้เราทราบ</string>
-    <string name="error_dialog_certificate">พบปัญหากับใบรับรองความปลอดภัยของเซิร์ฟเวอร์ โปรดตรวจสอบบัญชีทั้งหมดในแอป Nextcloud เพื่อดูข้อมูลเพิ่มเติม</string>
-    <string name="error_dialog_tip_disable_battery_optimizations">โปรดปิดการเพิ่มประสิทธิภาพแบตเตอรี่ทั้งหมดสำหรับแอป Nextcloud และแอป Deck</string>
-    <string name="error_dialog_unknown_error">ไม่สามารถติดต่อเซิร์ฟเวอร์ Nextcloud ของคุณได้ โปรดตรวจสอบการเชื่อมต่ออินเทอร์เน็ตและลองเข้าผ่านเว็บเบราว์เซอร์</string>
-    <string name="error_dialog_min_version">แอป Deck สำหรับ Android ต้องใช้งานร่วมกับแอป Nextcloud สำหรับ Android รุ่น 3.18 ขึ้นไป</string>
+    <string name="error_dialog_certificate">ใบรับรองของเซิร์ฟเวอร์ดูเหมือนมีบางอย่างผิดปกติ โปรดตรวจสอบบัญชีทั้งหมดในแอป Nextcloud เพื่อดูข้อมูลเพิ่มเติม</string>
+    <string name="error_dialog_tip_disable_battery_optimizations">โปรดปิดการเพิ่มประสิทธิภาพแบตเตอรี่ทั้งหมดสำหรับ Nextcloud และแอป Deck</string>
+    <string name="error_dialog_unknown_error">ดูเหมือนจะเข้าถึงอินสแตนซ์ Nextcloud ของคุณไม่ได้ โปรดตรวจสอบการเชื่อมต่ออินเทอร์เน็ตและว่าคุณเชื่อมต่อกับอินสแตนซ์ผ่านเบราว์เซอร์ได้หรือไม่</string>
+    <string name="error_dialog_min_version">แอป Deck บน Android ต้องใช้แอป Nextcloud บน Android เวอร์ชัน 3.18 ขึ้นไป</string>
     <string name="error_action_open_deck_info">เปิดข้อมูลแอป</string>
     <string name="error_action_open_nextcloud_app">เปิดแอป Nextcloud</string>
     <string name="error_action_open_network">การตั้งค่าเครือข่าย</string>
-    <string name="error_action_server_logs">บันทึกของเซิร์ฟเวอร์</string>
+    <string name="error_action_server_logs">บันทึกระบบของเซิร์ฟเวอร์</string>
     <string name="error_action_open_in_browser">เปิดในเบราว์เซอร์</string>
     <string name="error_action_install">ติดตั้ง</string>
     <string name="error_action_report_issue">รายงาน</string>
     <string name="error_action_update_files_app">อัปเดต</string>
     <string name="info_box_maintenance_mode">เซิร์ฟเวอร์อยู่ในโหมดการบำรุงรักษา</string>
-    <string name="info_box_version_not_supported">ไม่รองรับเซิร์ฟเวอร์รุ่น %1$s โปรดอัปเดตเป็นรุ่น %2$s</string>
+    <string name="info_box_version_not_supported">ไม่รองรับเซิร์ฟเวอร์เวอร์ชัน %1$s โปรดอัปเดตเป็น %2$s</string>
     <string name="share_link">แชร์ลิงก์</string>
     <string name="share_content">แชร์เนื้อหา</string>
-    <string name="share_content_duedate">วันที่ครบกำหนด: %1$s</string>
+    <string name="share_content_duedate">วันครบกำหนด: %1$s</string>
     <string name="share_content_labels">แท็ก: %1$s</string>
-    <string name="archive_cards">เก็บการ์ดเข้าคลังถาวร</string>
+    <string name="archive_cards">เก็บการ์ดเข้าคลัง</string>
 
     <string name="manage_accounts">จัดการบัญชี</string>
     <string name="manage_list">จัดการรายการ</string>
     <string name="simple_reply">ตอบกลับ</string>
-    <string name="append_text_to_description">ต่อท้ายในรายละเอียด</string>
-    <string name="append_text_as_task">เพิ่มต่อท้ายในรายละเอียดเป็นรายการงาน</string>
+    <string name="append_text_to_description">ต่อท้ายคำอธิบาย</string>
+    <string name="append_text_as_task">ต่อท้ายคำอธิบายเป็นงาน</string>
     <string name="add_text_as_comment">เพิ่มเป็นความคิดเห็น</string>
     <string name="progress_count">%1$d จาก %2$d</string>
     <plurals name="progress_error_count">
@@ -273,56 +273,56 @@
     </plurals>
     <string name="simple_report">รายงาน</string>
     <string name="error_action_open_battery_settings">การตั้งค่าแบตเตอรี่</string>
-    <string name="move_warning">ไม่สามารถโอนย้ายความคิดเห็นและไฟล์แนบตามไปด้วยได้เมื่อย้ายการ์ดไปยังกระดานอื่น</string>
-    <string name="clone_board">ทำสำเนากระดาน</string>
-    <string name="cloning_board">กำลังทำสำเนา %1$s…</string>
-    <string name="successfully_cloned_board">ทำสำเนา %1$s สำเร็จแล้ว</string>
+    <string name="move_warning">ไม่สามารถโอนความคิดเห็นและไฟล์แนบได้เมื่อย้ายการ์ดไปยังกระดานอื่น</string>
+    <string name="clone_board">โคลนกระดาน</string>
+    <string name="cloning_board">กำลังโคลน %1$s…</string>
+    <string name="successfully_cloned_board">โคลน %1$s เรียบร้อยแล้ว</string>
     <string name="attachment_does_not_yet_exist">ยังไม่มีไฟล์แนบนี้ใน Deck</string>
     <string name="card_does_not_yet_exist">ยังไม่มีการ์ดนี้ใน Deck</string>
 
     <string name="widget_stack_title">รายการ</string>
-    <string name="widget_stack_header_icon">ไอคอนส่วนหัวของวิดเจ็ต</string>
-    <string name="widget_placeholder_icon">ไอคอนตัวอย่างของวิดเจ็ต</string>
+    <string name="widget_stack_header_icon">ไอคอนส่วนหัววิดเจ็ต</string>
+    <string name="widget_placeholder_icon">ไอคอนตัวยึดของวิดเจ็ต</string>
     <string name="project_type_deck_board">กระดาน Deck</string>
     <string name="project_type_deck_card">การ์ด Deck</string>
     <string name="project_type_file">ไฟล์</string>
-    <string name="projects_title">โปรเจกต์</string>
+    <string name="projects_title">โครงการ</string>
     <plurals name="resources_count">
         <item quantity="other">%1$d ทรัพยากร</item>
     </plurals>
     <string name="no_assigned_label">ไม่มีแท็กที่กำหนด</string>
     <string name="single_card">การ์ดเดี่ยว</string>
-    <string name="project_type_room">ห้องสนทนา Talk</string>
+    <string name="project_type_room">ห้อง Talk</string>
     <string name="simple_move">ย้าย</string>
-    <string name="cannot_upload_files_without_permission">ไม่สามารถอัปโหลดไฟล์ได้หากไม่ได้รับสิทธิ์</string>
+    <string name="cannot_upload_files_without_permission">ไม่สามารถอัปโหลดไฟล์ได้หากไม่มีสิทธิ์</string>
     <string name="insufficient_permission">สิทธิ์ไม่เพียงพอ</string>
-    <string name="no_matching_app_installed">ไม่มีแอปที่รองรับติดตั้งอยู่</string>
-    <string name="clone_cards">ทำสำเนาการ์ด</string>
-    <string name="simple_clone">ทำสำเนา</string>
-    <string name="user_avatar">ภาพแทนตัวผู้ใช้</string>
-    <string name="simple_unassign">ยกเลิกการมอบหมาย</string>
+    <string name="no_matching_app_installed">ไม่ได้ติดตั้งแอปที่รองรับ</string>
+    <string name="clone_cards">โคลนการ์ด</string>
+    <string name="simple_clone">โคลน</string>
+    <string name="user_avatar">รูปประจำตัวผู้ใช้</string>
+    <string name="simple_unassign">ยกเลิกการกำหนด</string>
     <string name="take_photo">ถ่ายภาพ</string>
     <string name="take_photo_switch_camera">สลับกล้อง</string>
     <string name="take_photo_toggle_torch">เปิด/ปิดไฟฉาย</string>
-    <string name="show_all_contacts">แสดงรายชื่อทั้งหมด</string>
+    <string name="show_all_contacts">แสดงรายชื่อผู้ติดต่อทั้งหมด</string>
     <string name="show_all_files">แสดงไฟล์ทั้งหมด</string>
     <string name="recent">ล่าสุด</string>
     <string name="upload_a_new_attachment">อัปโหลดไฟล์แนบใหม่</string>
-    <string name="camera">กล้องถ่ายรูป</string>
+    <string name="camera">กล้อง</string>
     <string name="contacts">รายชื่อผู้ติดต่อ</string>
     <string name="downloads">ดาวน์โหลด</string>
     <string name="files">ไฟล์</string>
     <string name="voice_recorder">เครื่องบันทึกเสียง</string>
     <string name="gallery">แกลเลอรี</string>
     <string name="videos">วิดีโอ</string>
-    <string name="simple_attach">แนบไฟล์</string>
+    <string name="simple_attach">แนบ</string>
     <string name="add_stack_widget">เพิ่มวิดเจ็ตรายการ</string>
     <string name="add_filter_widget">เพิ่มวิดเจ็ตตัวกรอง</string>
     <string name="simple_order">ลำดับ</string>
-    <string name="edit_description">แก้ไขรายละเอียด</string>
-    <string name="widget_upcoming_title">การ์ดที่กำลังจะถึงกำหนด</string>
+    <string name="edit_description">แก้ไขคำอธิบาย</string>
+    <string name="widget_upcoming_title">การ์ดที่กำลังจะมาถึง</string>
     <!-- Category header for a section in the settings which contain features for advanced users -->
-    <string name="simple_expert_settings">การตั้งค่าขั้นสูง</string>
+    <string name="simple_expert_settings">การตั้งค่าผู้เชี่ยวชาญ</string>
     <string name="copy_logs">คัดลอกบันทึกไปยังคลิปบอร์ด</string>
     <string name="app_logo">โลโก้แอป</string>
     <string name="log_file">ไฟล์บันทึก</string>
@@ -332,49 +332,60 @@
     <!-- Label for a title input field that is required to be filled out -->
     <string name="title_mandatory">ชื่อเรื่อง (จำเป็น)</string>
     <string name="saving_new_card">กำลังบันทึกการ์ดใหม่…</string>
-    <string name="progress_import">กำลังนำเข้ากระดานที่ %1$d จาก %2$d…</string>
+    <string name="progress_import">กำลังนำเข้ากระดาน %1$d จาก %2$d…</string>
     <string name="progress_import_indeterminate">กำลังนำเข้ากระดาน…</string>
-    <string name="card_outdated">เนื้อหาของการ์ดนี้อาจไม่ใช่ข้อมูลล่าสุด</string>
+    <string name="card_outdated">เนื้อหาของการ์ดนี้อาจไม่เป็นปัจจุบัน</string>
     <string name="show_error">แสดงข้อผิดพลาด</string>
-    <string name="push_notification_link_empty">เนื่องจากข้อจำกัดที่พบในแอป Deck บนเว็บ จึงไม่สามารถเปิดแสดงการ์ดใบนี้ได้ ดูข้อมูลเพิ่มเติมที่: %1$s</string>
+    <string name="push_notification_link_empty">เนื่องจากปัญหาที่ทราบแล้วในเว็บแอป Deck เราจึงไม่สามารถแสดงการ์ดนี้ได้ ดูข้อมูลเพิ่มเติมได้ที่: %1$s</string>
     <string name="enter_search_term_title">ป้อนคำค้นหา</string>
     <string name="enter_search_term_description">ป้อนคำค้นหาเพื่อค้นหาการ์ดในกระดานนี้</string>
-    <string name="no_search_results_title">ไม่พบผลการค้นหา</string>
-    <string name="no_search_results_description">ไม่พบผลลัพธ์ใด ๆ ที่ตรงกับคำค้นหาที่ระบุ</string>
-    <string name="label_no_startdate">ไม่มีวันที่เริ่มต้น</string>
-    <string name="label_dependent_cards">การ์ดที่เชื่อมโยงกัน</string>
+    <string name="no_search_results_title">ไม่มีผลการค้นหา</string>
+    <string name="no_search_results_description">ไม่พบผลลัพธ์สำหรับคำค้นหาที่ระบุ</string>
+    <string name="label_no_startdate">ไม่มีวันเริ่มต้น</string>
+    <string name="label_dependent_cards">การ์ดที่ขึ้นต่อกัน</string>
     <string name="label_color">สี</string>
     <string name="label_clear_color">ล้างสี</string>
     <string name="choose_color">เลือกสี</string>
 
     <string name="settings_recovery_title">การกู้คืนฉุกเฉิน</string>
-    <string name="recovery_deck_server_title">กู้คืนข้อมูลไปยังเซิร์ฟเวอร์ Deck</string>
-    <string name="recovery_deck_android_title">กู้คืนฐานข้อมูลแอป Deck Android</string>
-    <string name="settings_restore_server_summary">⚠️ อันตราย: เขียนทับข้อมูลบนเซิร์ฟเวอร์ด้วยข้อมูลที่มีอยู่ในเครื่อง ข้อมูลในเครื่องเป็นเพียงข้อมูลบางส่วนซึ่งไม่มีไฟล์แนบ ประวัติกิจกรรม และข้อมูลอื่น ๆ จำเป็นต้องยืนยันตัวตนใหม่และรีสตาร์ทแอป</string>
+    <string name="recovery_deck_server_title">กู้คืนเซิร์ฟเวอร์ Deck</string>
+    <string name="recovery_deck_android_title">กู้คืน Deck บน Android</string>
+    <string name="settings_restore_server_summary">⚠️ อันตราย: เขียนทับข้อมูลบนเซิร์ฟเวอร์ด้วยข้อมูลที่มีในเครื่อง ข้อมูลในเครื่องเป็นเพียงส่วนหนึ่งของข้อมูลทั้งหมดและไม่มีไฟล์แนบ กิจกรรม และอื่น ๆ ต้องยืนยันตัวตนใหม่และเริ่มแอปใหม่</string>
     <string name="restore_warning_title">⚠️ อันตราย: เขียนทับข้อมูลบนเซิร์ฟเวอร์</string>
-    <string name="simple_restore">คืนค่า</string>
+    <string name="simple_restore">กู้คืน</string>
     <string name="simple_apply">นำไปใช้</string>
-    <string name="backup_restore_warning">ฉันยอมรับว่าการสำรองข้อมูลอย่างสม่ำเสมอเป็นความรับผิดชอบของฉันเอง เครื่องมือด้านล่างนี้มีไว้เพื่อการกู้คืนฉุกเฉินในวงจำกัดเท่านั้น ไม่สามารถใช้แทนระบบสำรองข้อมูลปกติได้ และควรใช้เฉพาะเมื่อได้รับคำแนะนำจากฝ่ายสนับสนุนเท่านั้น</string>
+    <string name="backup_restore_warning">ฉันยอมรับว่าการสำรองข้อมูลอย่างสม่ำเสมอเป็นความรับผิดชอบของฉันแต่เพียงผู้เดียว เครื่องมือด้านล่างมีความสามารถในการกู้คืนฉุกเฉินอย่างจำกัด และไม่ถือเป็นวิธีสำรองข้อมูลที่เหมาะสม ฉันเข้าใจว่าควรใช้เฉพาะเมื่อฝ่ายสนับสนุนแนะนำเท่านั้น</string>
 
-    <string name="settings_create_local_backup">สร้างสแนปชอต (Snapshot)</string>
-    <string name="settings_create_local_backup_summary">สร้างสแนปชอตของฐานข้อมูลในเครื่อง ซึ่งไม่ใช่การสำรองข้อมูลเต็มรูปแบบและไม่มีข้อมูลบางส่วนที่อยู่บนเซิร์ฟเวอร์เท่านั้น</string>
+    <string name="settings_create_local_backup">สร้างสแนปช็อต</string>
+    <string name="settings_create_local_backup_summary">สร้างสแนปช็อตของฐานข้อมูลในเครื่อง สิ่งนี้ไม่ใช่ข้อมูลสำรอง และไม่มีข้อมูลที่มีอยู่เฉพาะบนเซิร์ฟเวอร์ของคุณ</string>
 
-    <string name="settings_restore_local_backup">นำสแนปชอตมาใช้</string>
-    <string name="settings_restore_local_backup_summary">แทนที่ฐานข้อมูลของ Deck Android ด้วยสแนปชอตล่าสุดและรีสตาร์ทแอป</string>
+    <string name="settings_restore_local_backup">ใช้สแนปช็อต</string>
+    <string name="settings_restore_local_backup_summary">แทนที่ฐานข้อมูลของ Deck บน Android ด้วยสแนปช็อตล่าสุดและเริ่มแอปใหม่</string>
     <string name="restore_local_backup_warning_title">⚠️ โปรดระวัง!</string>
-    <string name="restore_local_backup_warning_message">การเปลี่ยนแปลงที่ยังไม่ได้ซิงค์จะสูญหายอย่างถาวร โปรดจดบันทึกการแก้ไขในเครื่องไว้ก่อนดำเนินการ</string>
+    <string name="restore_local_backup_warning_message">การเปลี่ยนแปลงที่ยังไม่ได้ซิงค์จะสูญหายโดยกู้คืนไม่ได้ ตรวจสอบให้แน่ใจว่าคุณจดบันทึกการเปลี่ยนแปลงในเครื่องไว้แล้ว</string>
 
-    <string name="restore_local_backup_success">กู้คืนฐานข้อมูลแล้ว แอปจะรีสตาร์ทในขณะนี้</string>
+    <string name="restore_local_backup_success">กู้คืนฐานข้อมูลแล้ว แอปจะเริ่มใหม่ทันที</string>
     <string name="restore_local_backup_failed">กู้คืนฐานข้อมูลไม่สำเร็จ</string>
 
-    <string name="create_local_backup_success">สร้างสแนปชอตสำเร็จแล้ว</string>
-    <string name="create_local_backup_failed">สร้างสแนปชอตไม่สำเร็จ</string>
+    <string name="create_local_backup_success">สร้างสแนปช็อตเรียบร้อยแล้ว</string>
+    <string name="create_local_backup_failed">สร้างสแนปช็อตไม่สำเร็จ</string>
 
-    <string name="settings_export_database">ส่งออกสแนปชอต</string>
-    <string name="settings_export_database_summary">คัดลอกสแนปชอตล่าสุดซึ่งเป็นไฟล์ฐานข้อมูล SQLite ของ Deck Android ไปยังตำแหน่งที่คุณเลือก ไฟล์นี้มีข้อมูลไม่ครบถ้วนและไม่ใช่วิธีสำรองข้อมูลมาตรฐาน</string>
+    <string name="settings_export_database">ส่งออกสแนปช็อต</string>
+    <string name="settings_export_database_summary">คัดลอกสแนปช็อตล่าสุดซึ่งมีไฟล์ฐานข้อมูล SQLite ของ Deck บน Android ไปยังตำแหน่งที่คุณเลือก สแนปช็อตนี้ไม่มีข้อมูลทั้งหมด และไม่ใช่วิธีสำรองข้อมูลที่เหมาะสม</string>
     <string name="export_database_failed">ส่งออกไม่สำเร็จ</string>
-    <string name="export_database_success">ส่งออกสแนปชอตสำเร็จแล้ว</string>
+    <string name="export_database_success">ส่งออกสแนปช็อตเรียบร้อยแล้ว</string>
 
-    <string name="restore_warning_message">การดำเนินการนี้จะเขียนทับข้อมูลทั้งหมดบนเซิร์ฟเวอร์ของบัญชีนี้ด้วยสำเนาข้อมูลบางส่วนในเครื่อง และรีสตาร์ทแอป Deck Android\n\nข้อกำหนด:\n- ต้องมีบัญชีผู้ใช้อยู่บนเซิร์ฟเวอร์\n- ผู้ใช้ทุกคนที่ร่วมแชร์กระดานต้องมีบัญชีอยู่บนเซิร์ฟเวอร์\n- ยืนยันตัวตนในแอป Nextcloud Files เรียบร้อยแล้ว\n\nไฟล์แนบ กิจกรรม และข้อมูลอื่น ๆ:\nไฟล์แนบบางรายการอาจไม่ได้ถูกดาวน์โหลดไว้ในเครื่องจึงไม่สามารถอัปโหลดไปยังเซิร์ฟเวอร์ใหม่ได้ และประวัติกิจกรรมมักสร้างโดยเซิร์ฟเวอร์ Deck เท่านั้น ข้อมูลเหล่านี้อาจขาดหายไปหลังการกู้คืน\n\nรายชื่อผู้ใช้ที่ต้องมีอยู่บนเซิร์ฟเวอร์:\n%1$s</string>
+    <string name="restore_warning_message">การดำเนินการนี้จะเขียนทับข้อมูลทั้งหมดบนเซิร์ฟเวอร์ของบัญชีนี้ด้วยสำเนาบางส่วนในเครื่องของคุณ และเริ่มแอป Deck บน Android ใหม่
+
+ข้อกำหนด:
+- มีบัญชีผู้ใช้อยู่บนเซิร์ฟเวอร์
+- ผู้ใช้ทุกคนที่กระดานแชร์ด้วยต้องมีอยู่บนเซิร์ฟเวอร์
+- ยืนยันตัวตนอย่างถูกต้องในแอป Nextcloud Files
+
+ไฟล์แนบ กิจกรรม และอื่น ๆ:
+ไฟล์แนบบางรายการอาจไม่มีในเครื่อง จึงอัปโหลดไปยังเซิร์ฟเวอร์ใหม่ไม่ได้ โดยทั่วไปกิจกรรมจะสร้างโดยเซิร์ฟเวอร์ Deck เท่านั้น ข้อมูลเหล่านี้และข้อมูลอื่นอาจขาดหายหลังการกู้คืน
+
+ผู้ใช้ที่ต้องมีอยู่บนเซิร์ฟเวอร์:
+%1$s</string>
     <string name="restore_backup_failed">สำรองฐานข้อมูลไม่สำเร็จ ยกเลิกการกู้คืนแล้ว</string>
 </resources>
