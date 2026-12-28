@@ -9,18 +9,11 @@
 # Nextcloud SSO communicates with the Nextcloud Android App (proxy) via AIDL IPC.
 # All AIDL interfaces, stubs, proxies, parcelables, models, and exceptions must be
 # kept completely intact to guarantee cross-process IPC and serialization work.
--keep class com.nextcloud.android.sso.** { *; }
--keep interface com.nextcloud.android.sso.** { *; }
+-keep class com.nextcloud.** { *; }
+-keep interface com.nextcloud.** { *; }
 
 # Nextcloud & Niedermann support libraries
--keep class com.nextcloud.android.common.** { *; }
--keep class it.niedermann.nextcloud.sso.** { *; }
--keep class it.niedermann.nextcloud.exception.** { *; }
--keep class it.niedermann.nextcloud.ocs.** { *; }
--keep class it.niedermann.nextcloud.commons.** { *; }
--keep class it.niedermann.android.commons.** { *; }
--keep class it.niedermann.android.crosstabdnd.** { *; }
--keep class it.niedermann.android.tablayouthelper.** { *; }
+-keep class it.niedermann.** { *; }
 
 # ------------------------------------------------------------------------------
 # Data Models & Serialization (Gson, Retrofit, Room)
@@ -30,6 +23,10 @@
 
 # Gson rules
 -keepattributes Signature, *Annotation*, EnclosingMethod, InnerClasses
+-keep class * extends com.google.gson.reflect.TypeToken
+-keep class * implements com.google.gson.TypeAdapterFactory
+-keep class * implements com.google.gson.JsonSerializer
+-keep class * implements com.google.gson.JsonDeserializer
 -keepclassmembers class * {
     @com.google.gson.annotations.SerializedName <fields>;
 }
@@ -54,6 +51,20 @@
 -keep @androidx.room.Dao interface * { *; }
 -keepclassmembers class * {
     @androidx.room.TypeConverter *;
+}
+
+# ------------------------------------------------------------------------------
+# ViewModels & Architecture Components
+# ------------------------------------------------------------------------------
+-keep class * extends androidx.lifecycle.ViewModel {
+    public <init>(...);
+}
+
+# ------------------------------------------------------------------------------
+# WorkManager Workers
+# ------------------------------------------------------------------------------
+-keep class * extends androidx.work.ListenableWorker {
+    public <init>(android.content.Context, androidx.work.WorkerParameters);
 }
 
 # ------------------------------------------------------------------------------
@@ -97,13 +108,13 @@
 }
 
 # Custom Views & Preferences referenced in XML
--keepclassmembers class * extends android.view.View {
+-keep class * extends android.view.View {
     public <init>(android.content.Context);
     public <init>(android.content.Context, android.util.AttributeSet);
     public <init>(android.content.Context, android.util.AttributeSet, int);
     public void set*(...);
 }
--keepclassmembers class * extends androidx.preference.Preference {
+-keep class * extends androidx.preference.Preference {
     public <init>(android.content.Context, android.util.AttributeSet);
     public <init>(android.content.Context, android.util.AttributeSet, int);
 }
@@ -111,3 +122,4 @@
 # Stack traces in production builds
 -renamesourcefileattribute SourceFile
 -keepattributes SourceFile,LineNumberTable
+
