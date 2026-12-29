@@ -72,7 +72,7 @@
     <string name="hint_start_date_time">Tid</string>
 
     <string name="card_not_found">Kortet hittades inte</string>
-    <string name="card_not_found_message">Kortet kunde inte hittas. Kanske har det tagits bort nyligen.</string>
+    <string name="card_not_found_message">Kortet hittades inte. Kanske har det tagits bort nyligen.</string>
 
     <string name="add_account">Lägg till konto</string>
     <string name="choose_account">Välj konto</string>
@@ -212,14 +212,14 @@
     <string name="synchronization_failed">Synkroniseringen misslyckades</string>
     <string name="open_board_failed">Det gick inte att öppna tavlan</string>
     <string name="operation_not_yet_supported">Stöds inte än</string>
-    <string name="error_revoking_ac">Fel vid återkallande av åtkomst för %1$s</string>
+    <string name="error_revoking_ac">Fel när åtkomsten för %1$s återkallades</string>
     <string name="error_create_label">Det gick inte att skapa etiketten %1$s</string>
     <string name="maintenance_mode">Servern är i underhållsläge</string>
-    <string name="error_edit_activity_killed_by_android">Android avslutade redigeringsläget eftersom det behövde mer systemresurser för andra appar.</string>
+    <string name="error_edit_activity_killed_by_android">Android avslutade redigeringsläget eftersom systemet behövde mer resurser för andra appar.</string>
 
     <string name="error_dialog_title">Åh nej, vad händer nu? 🙁</string>
     <string name="error_dialog_tip_parsing_failed">Det gick inte att tolka svaret från servern som förväntat. Kontrollera att Deck-appen är aktiverad på Nextcloud-servern.</string>
-    <string name="error_dialog_tip_token_mismatch_retry">Försök att tvångsavsluta appen och starta om den. En felaktig anslutning till Nextcloud-appen kan ha förekommit.</string>
+    <string name="error_dialog_tip_token_mismatch_retry">Tvångsavsluta appen och starta om den. Anslutningen till Nextcloud-appen kan ha misslyckats.</string>
     <string name="error_dialog_tip_clear_storage_might_help">Om problemet kvarstår kan du försöka rensa lagringen för båda apparna: Nextcloud och Nextcloud Deck. Importera sedan kontot på nytt.</string>
     <string name="error_dialog_tip_database_upgrade_failed">Databasuppgraderingen misslyckades. Rapportera problemet och rensa appdata för att kunna använda appen igen.</string>
     <string name="error_dialog_tip_clear_storage">Öppna appinformationen och välj Lagring → Rensa lagring.</string>
@@ -234,7 +234,7 @@
     <string name="error_dialog_timeout_toggle">Kontrollera din nätverksanslutning. Ibland kan det hjälpa att slå av och på mobildata eller Wi-Fi.</string>
     <string name="error_dialog_check_server">Servern gav ett ogiltigt svar. Kontrollera om du kan öppna Deck i webbgränssnittet.</string>
     <string name="error_dialog_check_server_logs">Det är något fel med Nextcloud-installationen. Titta i serverns loggfiler.</string>
-    <string name="error_dialog_check_maintenance">Kontrollera om Nextcloud-instansen är i underhållsläge.</string>
+    <string name="error_dialog_check_maintenance">Kontrollera att Nextcloud-instansen inte är i underhållsläge.</string>
     <string name="error_dialog_insufficient_storage">Det finns inget ledigt lagringsutrymme kvar på Nextcloud-instansen. Ta bort några filer så att dina lokala ändringar kan synkroniseras med servern.</string>
     <string name="error_dialog_we_need_info">Vi behöver följande tekniska uppgifter för att kunna hjälpa dig:</string>
     <string name="error_dialog_redirect">Servern svarade med HTTP-statuskoden 302. Det tyder på att Deck-appen inte är installerad på servern eller att något är felkonfigurerat. Det kan bero på anpassade regler i en .htaccess-fil eller på Nextcloud-appar som OID Client.</string>
@@ -244,7 +244,7 @@
     <string name="error_dialog_capabilities_not_parsable">Vi kunde inte hämta information om serverns funktioner. Kontrollera att servern fungerar som den ska och att andra klientappar kan ansluta till Nextcloud.</string>
     <string name="error_dialog_attachment_upload_failed">Det gick inte att ladda upp bilagan. Försök dela den på ett annat sätt och rapportera felet till oss.</string>
     <string name="error_dialog_certificate">Något är fel med certifikatet på servern. Kontrollera alla konton i Nextcloud-appen för mer information.</string>
-    <string name="error_dialog_tip_disable_battery_optimizations">Stäng av alla batterioptimeringar för Nextcloud och Deck-appen.</string>
+    <string name="error_dialog_tip_disable_battery_optimizations">Stäng av all batterioptimering för Nextcloud och Deck-appen.</string>
     <string name="error_dialog_unknown_error">Det går inte att nå din Nextcloud-instans. Kontrollera din internetanslutning och om du kan nå din instans via en webbläsare.</string>
     <string name="error_dialog_min_version">Deck-appen för Android kräver Nextcloud-appen för Android i minst version 3.18.</string>
     <string name="error_action_open_deck_info">Öppna appinformationen</string>
@@ -375,7 +375,7 @@
     <string name="create_local_backup_failed">Det gick inte att skapa ögonblicksbilden.</string>
 
     <string name="settings_export_database">Exportera ögonblicksbild</string>
-    <string name="settings_export_database_summary">Kopierar den senaste ögonblicksbilden, som innehåller Deck Androids SQLite-databasfil, till en plats som du väljer. Den innehåller inte all information. Det här är ingen fullgod säkerhetskopieringslösning.</string>
+    <string name="settings_export_database_summary">Kopierar den senaste ögonblicksbilden med SQLite-databasfilen för Deck på Android till en plats som du väljer. Den innehåller inte all information. Det här är ingen fullgod säkerhetskopieringslösning.</string>
     <string name="export_database_failed">Exporten misslyckades.</string>
     <string name="export_database_success">Ögonblicksbilden har exporterats.</string>
 
