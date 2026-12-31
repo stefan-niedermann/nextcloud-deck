@@ -123,7 +123,7 @@
     <string name="delete_board_message">Dit verwijdert dit bord definitief, inclusief alle lijsten en kaarten.</string>
     <string name="settings_theme_title">Thema</string>
     <string name="settings_compact_title">Compacte modus</string>
-    <string name="settings_cover_images_title">Coverafbeeldingen</string>
+    <string name="settings_cover_images_title">Omslagafbeeldingen</string>
     <string name="settings_debugging">Foutopsporingslogboeken</string>
     <string name="settings_etags">ETags gebruiken</string>
     <string name="settings_etags_summary">Versnelt het synchroniseren</string>
