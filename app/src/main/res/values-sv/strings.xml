@@ -239,7 +239,7 @@
     <string name="error_dialog_we_need_info">Vi behöver följande tekniska uppgifter för att kunna hjälpa dig:</string>
     <string name="error_dialog_redirect">Servern svarade med HTTP-statuskoden 302. Det tyder på att Deck-appen inte är installerad på servern eller att något är felkonfigurerat. Det kan bero på anpassade regler i en .htaccess-fil eller på Nextcloud-appar som OID Client.</string>
     <string name="error_dialog_version_not_parsable">Vi kunde inte avgöra vilken version av Deck-appen som är installerad på servern. Kontrollera att den är installerad och aktiverad.</string>
-    <string name="error_dialog_account_might_not_be_authorized">Kontot för din Nextcloud-app kanske inte längre är behörigt. </string>
+    <string name="error_dialog_account_might_not_be_authorized">Kontot i din Nextcloud-app kanske inte längre är godkänt för åtkomst.</string>
     <string name="error_dialog_user_not_found_in_database">Den inloggade användaren stämmer inte med användaren i databasen. Om Nextcloud-instansen använder LDAP kan Nextcloud-appen ha sparat ett gammalt användar-ID.</string>
     <string name="error_dialog_capabilities_not_parsable">Vi kunde inte hämta information om serverns funktioner. Kontrollera att servern fungerar som den ska och att andra klientappar kan ansluta till Nextcloud.</string>
     <string name="error_dialog_attachment_upload_failed">Det gick inte att ladda upp bilagan. Försök dela den på ett annat sätt och rapportera felet till oss.</string>
@@ -380,5 +380,5 @@
     <string name="export_database_success">Ögonblicksbilden har exporterats.</string>
 
     <string name="restore_warning_message">Det här skriver över alla data på servern för kontot med den ofullständiga lokala kopian och startar om Deck-appen för Android.\n\nKrav:\n- Användarkontot finns på servern\n- Alla användare som tavlorna delas med måste finnas på servern\n- Du är korrekt autentiserad i Nextcloud Files-appen\n\nBilagor, aktiviteter med mera:\nAlla bilagor kanske inte finns lokalt och kan därför inte laddas upp till den nya servern. Aktiviteter skapas vanligtvis bara av Deck-servern. Den här och annan information kan saknas efter återställningen.\n\nAnvändare som måste finnas på servern:\n%1$s</string>
-    <string name="restore_backup_failed">Kontot finns redan när ett nytt konto skapas</string>
+    <string name="restore_backup_failed">Säkerhetskopiering av databasen misslyckades. Återställningen avbröts.</string>
 </resources>
