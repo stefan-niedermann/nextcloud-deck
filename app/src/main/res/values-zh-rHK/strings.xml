@@ -323,7 +323,7 @@
     <string name="widget_upcoming_title">接下來的 cards</string>
     <!-- Category header for a section in the settings which contain features for advanced users -->
     <string name="simple_expert_settings">專家設定</string>
-    <string name="copy_logs">將記錄複製到剪貼板</string>
+    <string name="copy_logs">將記錄複製到剪貼簿</string>
     <string name="app_logo">應用程式標識</string>
     <string name="log_file">記錄檔案</string>
     <string name="copying_logs_to_file">將記錄複製到檔案…</string>
